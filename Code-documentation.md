@@ -3,22 +3,29 @@ Code documentation
 
 A more thorough documentation of the individual functions and sections of the code.
 
-Functions and semi-global variables
------------------------------------
+The settings array (var defaults)
+---------------------------------
 
-### var defaults ###
+Semi-global variable containing the default settings. Each setting can be overridden upon instantiation. See in-code documentation for more on each of the individual settings and what they mean.
 
-Semi-global variable containing the default settings. See in-code documentation for more on each of the individual settings and what they mean.
+Public functions
+----------------
 
+Private helper functions
+------------------------
 
-nearViewport(pageID):
-	give it the page ID it should check for viewport nearness
-	it will obtain the height above that page, and the vertical scroll
-	if the heightAbovePage is within the viewport (+100 above and below), return 1
-	same for bottomOfPage
-	else, return 0
+###nearViewport(pageID)###
+
+*    **Parameters**: 1
+    *    **pageID**:The "pageID" of the page to check (i.e. index in the array of pages, 0 to n-1 where n is the number of pages total)
+*    **Return type**: boolean
+*    **Function**: Given a page number, it will check if that page is near the viewport or not. 
+    *    it will obtain the height above that page, and the vertical scroll
+    *    if the heightAbovePage is within the viewport (+100 above and below), return 1
+    *    same for bottomOfPage
+    *    else, return 0
 	
-pageLoaded(pageID):
+###pageLoaded(pageID)###
 	helper function to check if a page is loaded or not
 
 pageExists(pageID):
