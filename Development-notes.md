@@ -7,9 +7,9 @@ Here are some notes related to the development of the document viewer.
 
 The console is a great developer's tool - just do `console.log("Testing to see if this prints out");` to print debugging statements as you would in other languages. However, some browsers that don't have a console (such as Firefox when Firebug is not opened) may refuse to run the Javascript at all if `console` is referenced, so make sure console is opened if you're doing any debugging. Pretty obvious, but easy to forget.
 
-### JSON-outputting server ###
+### Same-origin policy for AJAX requests ###
 
-Some browsers (Firefox, Chrome among them) will not perform an AJAX request if the request is cross-domain. A workaround would be needed (later) to accomplish this. Safari, however, should not have any problems with this.
+In general, the AJAX request needs to be made within the same domain. For instance, if your document viewer is located at http://www.yourdomain.com/viewer.php, then the JSON-outputting script must also be on the http://www.yourdomain.com domain. There are, however, workarounds for this. For instance, the use of proxy_pass (within your webserver) to proxy all requests for a certain URI (for example, /ajax/) to a different domain should generally work. Other workarounds are possible as well and will be provided later (for those who don't have the viewer client and the script returning the image data on the same server/port). The use of a JSONP callback was also considered but then dropped because it led to truncating data, which broke the viewer. 
 
 ### DragScrollable plugin ###
 
@@ -31,12 +31,11 @@ extending jQuery namespace thing, so non-global vars etc, link to blog post
 
 ### Data received through AJAX request ###
 
-the information being passed to through the ajax request
-	i don't actually use page ID at all
-	and the total number of tiles is useless ... get rid of that?
-	and the heightAbovePages uses the ID to keep track of the height above each page
-		done this way so we don't have to do further calculations to scroll down to a page
-		and it means getting the height above the page in O(1) time or whatever
-	but by ID i mean the number I assigned it, between 0 to n-1 where n is the number of pages
-		during the initial ajax request function crap
-		
+**write this later**
+
+*	i don't actually use page ID at all
+*	and the total number of tiles is useless ... get rid of that?
+*	and the heightAbovePages uses the ID to keep track of the height above each page
+*	done this way so we don't have to do further calculations to scroll down to a page
+*	and it means getting the height above the page in O(1) time
+*	but by ID i mean the number I assigned it, between 0 to n-1 where n is the number of pages
