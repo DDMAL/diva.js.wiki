@@ -14,36 +14,78 @@ Public functions
 Private helper functions
 ------------------------
 
-###nearViewport(pageID)###
+###<span id="nearViewport">nearViewport(pageID)</span>###
 
 *    **Parameters**: 1
-    *    **pageID**:The "pageID" of the page to check (i.e. index in the array of pages, 0 to n-1 where n is the number of pages total)
+    *    **pageID**: The `pageID` of the page to check (i.e. index in the array of pages, 0 to n-1 where n is the number of pages total)
 *    **Return type**: boolean
-*    **Function**: Given a page number, it will check if that page is near the viewport or not. 
-    *    it will obtain the height above that page, and the vertical scroll
-    *    if the heightAbovePage is within the viewport (+100 above and below), return 1
-    *    same for bottomOfPage
-    *    else, return 0
-	
-###pageLoaded(pageID)###
-	helper function to check if a page is loaded or not
+*    **Called by**: `attemptPageShow(pageID, direction)`, `ajaxRequest(zoomLevel)`
 
-pageExists(pageID):
-	helper function for loadPage to check if a page has been created or not
+Given a page number, it will check if that page is near the viewport or not, returning true if it is and false if it is not. Viewport-nearness is determined based on where the user is in the document (through the vertical scroll), and whether or not any part of the page (determined using the heightAbovePages array) is within the viewport. This function is called on any page that is to be loaded, to ensure that it should be loaded - in particular, [`attemptPageShow`](Code-documentation#attemptPageShow) will call it on any page it attempts to show, and when [`ajaxRequest`](Code-documentation#ajaxRequest) loops through each page in the data array initially, it calls this function on each page to determine if it should be appended or not.
+
+###<span id="isPageLoaded">isPageLoaded(pageID)</span>###
+
+*    **Parameters**: 1
+    *    **pageID**: The `pageID` of the page to check (i.e. index in the array of pages, 0 to n-1 where n is the number of pages total)
+*    **Return type**: boolean
+*    **Called by**: `appendPage(pageID)`, `deletePage(pageID)`
+
+Checks if a page has been appended to the DOM or not. Since diva.js uses virtual rendering techniques (later)
+
+###<span id="appendPage">pageExists(pageID)</span>###
+
+*    **Parameters**: 1
+    *    **pageID**:
+*    **Return type**: 
+*    **Called by**: 
+
+will append a page in the DOM (only done if it doesn't already exist)
 	
-pageToAppend(filename, rows, cols, width, height):
-	will append a page in the DOM (only done if it doesn't already exist)
-	
-loadPage(pageID):
-	give it the page ID that it should try to load
-	it will check if it's near the viewport first
-	if it is:
-		if it already exists, it will just change the background-image property (if not loaded)
-		if it does not already exist, it will append it, class loaded
-		return 1 in either case
-	if it is not:
-		if a blank page already exists, do nothing, return 0
-		if a blank page does NOT exist, append it, return 0
+###<span id="deletePage">deletePage(pageID)</span>###
+
+*    **Parameters**: 1
+    *    **pageID**:
+*    **Return type**: 
+*    **Called by**: 
+
+give it the page ID that it should try to load.
+
+###<span id="inRange">inRange(pageID)</span>###
+
+*    **Parameters**: 1
+    *    **pageID**:
+*    **Return type**: 
+*    **Called by**: 
+
+###<span id="aboveViewport>aboveViewport(pageID)</span>###
+
+*    **Parameters**: 1
+    *    **pageID**:
+*    **Return type**: 
+*    **Called by**: 
+
+###<span id="belowViewport">belowViewport(pageID)</span>###
+
+*    **Parameters**: 1
+    *    **pageID**:
+*    **Return type**: 
+*    **Called by**: 
+
+###<span id="attemptPageShow">attemptPageShow(pageID, direction)</span>###
+
+*    **Parameters**: 2
+    *    **pageID**:
+    *    **direction**:
+*    **Return type**: 
+*    **Called by**: 
+
+###<span id="attemptPageHide">attemptPageHide(pageID, direction)</span>###
+
+*    **Parameters**: 2
+    *    **pageID**:
+    *    **direction**:
+*    **Return type**: 
+*    **Called by**: 
 
 scrollAfterRequest():
 	To take care of vertical and horizontal scrolling after an ajax request
