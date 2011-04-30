@@ -3,41 +3,43 @@ Code documentation
 
 A more thorough documentation of the individual functions and sections of the code.
 
-*    Non-overrideable settings
-    *    pages
-    *    heightAbovePages
-*    Overrideable settings
-    *    iipServerBaseUrl
-    *    backendServer
-    *    zoomSlider
-    *    gotoPage
-    *    paddingPerPage
-    *    minZoomLevel
-    *    maxZoomLevel
-*    Private functions
-    *    nearViewport(pageID)
-    *    isPageLoaded(pageID)
-    *    appendPage(pageID)
-    *    deletePage(pageID)
-    *    inRange(pageID)
-    *    aboveViewport(pageID)
-    *    belowViewport(pageID)
-    *    setCurrentPage(pageID, direction)
-    *    attemptPageShow(pageID, direction)
-    *    attemptPageHide(pageID, direction)
-    *    adjustPages(direction)
-    *    scrollAfterRequest()
-    *    ajaxRequest(zoomLevel)
-    *    handleScroll()
-    *    handleZoom(zoomLevel)
-    *    gotoPage(pageID)
-    *    handleDoubleClick(event, viewer)
-    *    createZoomer()
-    *    createGotoPage()
-    *    init()
-*    Public functions
-    *    initiateViewer(outerdrag, innerdrag)
-*    Order in which functions are called
+*    [Non-overrideable settings](#non-overrideable-settings)
+    *    [`pages`](#pages)
+    *    [`heightAbovePages`](#heightAbovePages)
+*    [Overrideable settings](#overrideable-settings)
+    *    [`iipServerBaseUrl`](#iipServerBaseUrl)
+    *    [`backendServer`](#backendServer)
+    *    [`zoomSlider`](#zoomSlider)
+    *    [`gotoPage`](#gotoPage)
+    *    [`paddingPerPage`](#paddingPerPage)
+    *    [`minZoomLevel`](#minZoomLevel)
+    *    [`maxZoomLevel`](#maxZoomLevel)
+*    [Private functions](#private-functions)
+    *    [`nearViewport(pageID)`](#nearViewport)
+    *    [`isPageLoaded(pageID)`](#isPageLoaded)
+    *    [`appendPage(pageID)`](#appendPage)
+    *    [`deletePage(pageID)`](#deletePage)
+    *    [`inRange(pageID)`](#inRange)
+    *    [`aboveViewport(pageID)`](#aboveViewport)
+    *    [`belowViewport(pageID)`](#belowViewport)
+    *    [`setCurrentPage(pageID, direction)`](#setCurrentPage)
+    *    [`attemptPageShow(pageID, direction)`](#attemptPageShow)
+    *    [`attemptPageHide(pageID, direction)`](#attemptPageHide)
+    *    [`adjustPages(direction)`](#adjustPages)
+    *    [`scrollAfterRequest()`](#scrollAfterRequest)
+    *    [`ajaxRequest(zoomLevel)`](#ajaxRequest)
+    *    [`handleScroll()`](#handleScroll)
+    *    [`handleZoom(zoomLevel)`](#handleZoom)
+    *    [`gotoPage(pageID)`](#gotoPage)
+    *    [`handleDoubleClick(event, viewer)`](#handleDoubleClick)
+    *    [`createZoomer()`](#createZoomer)
+    *    [`createGotoPage()`](#createGotoPage)
+    *    [`init()`](#init)
+*    [Public functions](#public-functions)
+    *    [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer)
+*    [Order in which functions are called](#order)
+
+<a name="non-overrideable-settings"></a>
 
 Non-overrideable settings
 -------------------------
@@ -53,11 +55,11 @@ These settings are all referenced in the form `settings.variableName`; for insta
 
 An array holding the data for all the pages in this document. Each element in the array is an associative array (self note: is it really?) containing the following data:
 
-*`h`: The height of the image, in pixels, at the desired zoom level.
-*`c`: The number of columns of 256x256 tiles in the image at the desired zoom level. For instance, if the width of the image were 200 pixels, the number of columns would be 1; if the width were 300 pixels, the number of columns would be 2.
-*`r`: The number of rows of 256x256 tiles in the image at the desired zoom level. See above, but with height.
-*`fn`: The filename of the image (in .tif format) on the server, relative to the specified base url ([`iipServerBaseUrl`](#iipServerBaseUrl)). 
-*`w`: The width of the image, in pixels, at the desired zoom level.
+*    `h`: The height of the image, in pixels, at the desired zoom level.
+*    `c`: The number of columns of 256x256 tiles in the image at the desired zoom level. For instance, if the width of the image were 200 pixels, the number of columns would be 1; if the width were 300 pixels, the number of columns would be 2.
+*    `r`: The number of rows of 256x256 tiles in the image at the desired zoom level. See above, but with height.
+*    `fn`: The filename of the image (in .tif format) on the server, relative to the specified base url ([`iipServerBaseUrl`](#iipServerBaseUrl)). 
+*    `w`: The width of the image, in pixels, at the desired zoom level.
 
 The variable names are all fairly short to cut down on the amount of data transferred in each request. 
 
@@ -65,6 +67,8 @@ The variable names are all fairly short to cut down on the amount of data transf
 
 *    **Type**: array
 *    **Initialised in**: [`ajaxRequest`](#ajaxRequest); the height above each page is calculated when looping through the [`pages`](#pages) array.
+
+<a name="overrideable-settings"></a>
 
 Overrideable settings
 ---------------------
@@ -128,6 +132,8 @@ self note: would anything break if this were changed? figure that out. make sure
 *    **Mandatory**: No (defaults to 5)
 
 self note: same as above
+
+<a name="private-functions"></a>
 
 Private functions
 -----------------
@@ -347,8 +353,12 @@ self note: WHAT IS THE DIFFERENCE BETWEEN INIT AND INITIATEVIEWER?!?!?!?! OMG
 *    **Return type**: N/A
 *    **Called by**: Main body of the anonymous function that extends jQuery's namespace, or whatever
 
+<a name="public-functions"></a>
+
 Public functions
 ----------------
+
+<a name="order"></a>
 
 Order in which functions are called
 -----------------------------------
