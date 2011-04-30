@@ -84,8 +84,8 @@ Check if a page is below the viewport
     *    **direction**: The direction in which the user is scrolling. Can be 1, 0, or 1. A +1 indicates that the user is scrolling down; a -1 indicates that the user is scrolling up; and a 0 is used to bypass the check to determine the current page (when called by gotoPage).
 *    **Return type**: N/A
 *    **Called by**: [`setCurrentPage`](#setCurrentPage) (recursively), [`attemptPageShow`](#attemptPageShow), [`gotoPage`](#gotoPage)
-	
-	The first page whose top is below the viewport is the current page
+
+The first page whose top is below the viewport is the current page
 		UNLESS that page top is below the middle of the viewport
 		in that case, take the previous page
 		if there are no pages with tops below the viewport, just take the last page
@@ -158,11 +158,10 @@ self note: distinguish between private and public functions in names somehow?
 ###<a name="handleScroll" href="#handleScroll">handleScroll()</a>###
 
 *    **Parameters**: 0
-*    **Return type**: 
-*    **Called by**: 
+*    **Return type**: N/A
+*    **Called by**: [`initiateViewer`](#initiateViewer)
 
-	public function, called in the html page
-	if scrolling down:
+if scrolling down:
 		page = next page
 		while page is in the viewport (i.e. load page returns 1)
 			page = nextpage
@@ -173,24 +172,25 @@ self note: distinguish between private and public functions in names somehow?
 			page = previouspage
 	try to use the same code for both instances - pageOffset = + 1 or -1 or something?
 
-
 ###<a name="handleZoom" href="#handleZoom">handleZoom(zoomLevel)</a>###
 
 *    **Parameters**: 1
-    *    **zoomLevel**:
-*    **Return type**: 
-*    **Called by**: 
+    *    **zoomLevel**: An integer, between 0, the minimum, and 5, the maximum (inclusive), corresponding to the desired level of zoom. (self note: max is 5 by default, but for some images with lower resolutions, the max is less than 5)
+*    **Return type**: N/A
+*    **Called by**: [`createZoomer()`](#createZooomer)
 
-	first save the horizontal and vertical offsets before the zoom
+first save the horizontal and vertical offsets before the zoom
 	then clear the documentviewer of all text (text.(''))
 	then do another ajaxRequest with the zoomLevel
 
 ###<a name="gotoPage" href="#gotoPage">gotoPage(pageID)</a>###
 
 *    **Parameters**: 1
-    *    **pageID**:
-*    **Return type**: 
-*    **Called by**: 
+    *    **pageID**: The index, in the array of pages, of the page to jump to.
+*    **Return type**: boolean (CHANGE IT TO BOOLEAN OKAY)
+*    **Called by**: [`createGotoPage()`](#createGotoPage)
+
+Returns true if we can jump to that page; else (in the case of an invalid or out of range page ID) return false.
 
 if page exists:
 		find the height above the page
@@ -204,28 +204,30 @@ if page exists:
 ###<a name="handleDoubleClick" href="#handleDoubleClick">handleDoubleClick(event, viewer)</a>###
 
 *    **Parameters**: 2
-    *    **event**:
-    *    **viewer**:
-*    **Return type**: 
-*    **Called by**: 
+    *    **event**: ?
+    *    **viewer**: ?
+*    **Return type**: N/A
+*    **Called by**: [`initiateViewer()`](#initiateViewer)
 
 ###<a name="createZoomer" href="#createZoomer">createZoomer()</a>###
 
 *    **Parameters**: 0
-*    **Return type**: 
-*    **Called by**: 
+*    **Return type**: N/A
+*    **Called by**: [`init()`](#init)
+
+self note: WHAT IS THE DIFFERENCE BETWEEN INIT AND INITIATEVIEWER?!?!?!?! OMG
 
 ###<a name="createGotoPage" href="#createGotoPage">createGotoPage()</a>###
 
 *    **Parameters**: 0
-*    **Return type**: 
-*    **Called by**: 
+*    **Return type**: N/A
+*    **Called by**: [`init()`](#init)
 
 ###<a name="init" href="#init">init()</a>###
 
 *    **Parameters**: 0
-*    **Return type**: 
-*    **Called by**: 
+*    **Return type**: N/A
+*    **Called by**: Main body of the anonymous function that extends jQuery's namespace, or whatever
 
 Order in which functions are called
 -----------------------------------
