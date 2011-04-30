@@ -3,16 +3,134 @@ Code documentation
 
 A more thorough documentation of the individual functions and sections of the code.
 
-The settings array (var defaults)
----------------------------------
+*    Non-overrideable settings
+    *    pages
+    *    heightAbovePages
+*    Overrideable settings
+    *    iipServerBaseUrl
+    *    backendServer
+    *    zoomSlider
+    *    gotoPage
+    *    paddingPerPage
+    *    minZoomLevel
+    *    maxZoomLevel
+*    Private functions
+    *    nearViewport(pageID)
+    *    isPageLoaded(pageID)
+    *    appendPage(pageID)
+    *    deletePage(pageID)
+    *    inRange(pageID)
+    *    aboveViewport(pageID)
+    *    belowViewport(pageID)
+    *    setCurrentPage(pageID, direction)
+    *    attemptPageShow(pageID, direction)
+    *    attemptPageHide(pageID, direction)
+    *    adjustPages(direction)
+    *    scrollAfterRequest()
+    *    ajaxRequest(zoomLevel)
+    *    handleScroll()
+    *    handleZoom(zoomLevel)
+    *    gotoPage(pageID)
+    *    handleDoubleClick(event, viewer)
+    *    createZoomer()
+    *    createGotoPage()
+    *    init()
+*    Public functions
+    *    initiateViewer(outerdrag, innerdrag)
+*    Order in which functions are called
 
-Semi-global variable containing the default settings. Each setting can be overridden upon instantiation. See in-code documentation for more on each of the individual settings and what they mean.
+Non-overrideable settings
+-------------------------
 
-Public functions
-----------------
+Although it's technically possible to override any of these settings upon instantiation, it is not recommended that you do so. CHANGE THIS LATER? MAKE SOME SETTINGS NON-OVERRIDEABLE. Only some of the more important or less intuitive variables are mentioned here; see the in-code comments for documentation on the others.
 
-Private helper functions
-------------------------
+These settings are all referenced in the form `settings.variableName`; for instance, to access or change the [`pages`](#pages) array, use `settings.pages`.
+
+###<a name="pages" href="#pages">pages</a>###
+
+*    **Type**: array
+*    **Initialised in**: [`ajaxRequest`](#ajaxRequest) with the contents of the `pgs` array returned from the JSON request
+
+An array holding the data for all the pages in this document. Each element in the array is an associative array (self note: is it really?) containing the following data:
+
+*`h`: The height of the image, in pixels, at the desired zoom level.
+*`c`: The number of columns of 256x256 tiles in the image at the desired zoom level. For instance, if the width of the image were 200 pixels, the number of columns would be 1; if the width were 300 pixels, the number of columns would be 2.
+*`r`: The number of rows of 256x256 tiles in the image at the desired zoom level. See above, but with height.
+*`fn`: The filename of the image (in .tif format) on the server, relative to the specified base url ([`iipServerBaseUrl`](#iipServerBaseUrl)). 
+*`w`: The width of the image, in pixels, at the desired zoom level.
+
+The variable names are all fairly short to cut down on the amount of data transferred in each request. 
+
+###<a name="heightAbovePages" href="#heightAbovePages">heightAbovePages</a>###
+
+*    **Type**: array
+*    **Initialised in**: [`ajaxRequest`](#ajaxRequest); the height above each page is calculated when looping through the [`pages`](#pages) array.
+
+Overrideable settings
+---------------------
+
+These are settings that can be specified by the user in the file (HTML, PHP, etc) where the document viewer is to appear. Must be set upon instantiation, in the following format:
+
+```javascript
+('#documentpanel').diva({
+    // ...
+    settingName = 'Blah blah',
+    anotherSettingName = 'Blah blah blah',
+    // ...
+});
+```
+
+###<a name="iipServerBaseUrl" href="#iipServerBaseUrl">iipServerBaseUrl</a>###
+
+*    **Type**: string
+*    **Mandatory**: Yes
+
+Format: `iipServerBaseUrl: "http://www.yourdomain.com/path-to-cgi-directory/iipsrv-script-name?FIF=/path/to/images/",`
+
+###<a name="backendServer" href="#backendServer">backendServer</a>###
+
+*   **Type**: string
+*   **Mandatory**: Yes
+
+Format: `backendServer: "http://www.yourdomain.com/django/ajax/item-id/",`
+
+###<a name="zoomSlider" href="#zoomSlider">zoomSlider</a>###
+
+*    **Type**: boolean
+*    **Mandatory**: Yes
+
+Set to true if you want a zoom slider, set to false if you don't. If there is no zoom slider, then the user can still zoom in and out, but can only do it through double-clicking.
+
+###<a name="gotoPage" href="#gotoPage">gotoPage</a>###
+
+*    **Type**: boolean
+*    **Mandatory**: Yes
+
+Set to true if you want a "Jump to page" input field, where the user can enter the page number they want to jump directly to.
+
+###<a name="paddingPerPage" href="#paddingPerPage">paddingPerPage</a>###
+
+*    **Type**: integer
+*    **Mandatory**: No (defaults to 40)
+
+Padding between pages (on the sides, plus top and bottom). self note: change to ipp later?
+
+###<a name="minZoomLevel" href="#minZoomLevel">minZoomLevel</a>###
+
+*    **Type**: integer
+*    **Mandatory**: No (defaults to 0)
+
+self note: would anything break if this were changed? figure that out. make sure to incorporate this setting as opposed to hard-setting it to 0.
+
+###<a name="maxZoomLevel" href="#maxZoomLevel">maxZoomLevel</a>###
+
+*    **Type**: integer
+*    **Mandatory**: No (defaults to 5)
+
+self note: same as above
+
+Private functions
+-----------------
 
 ###<a name="nearViewport" href="#nearViewport">nearViewport(pageID)</a>###
 
@@ -228,6 +346,9 @@ self note: WHAT IS THE DIFFERENCE BETWEEN INIT AND INITIATEVIEWER?!?!?!?! OMG
 *    **Parameters**: 0
 *    **Return type**: N/A
 *    **Called by**: Main body of the anonymous function that extends jQuery's namespace, or whatever
+
+Public functions
+----------------
 
 Order in which functions are called
 -----------------------------------
