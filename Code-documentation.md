@@ -1,6 +1,3 @@
-Code documentation
-==================
-
 A more thorough documentation of the individual functions and sections of the code.
 
 *    [Non-overrideable settings](#non-overrideable-settings)
@@ -163,8 +160,12 @@ Checks if a page has been appended to the DOM or not. Since diva.js uses virtual
 *    **Return type**: N/A
 *    **Called by**: [`attemptPageShow(pageID, direction)`](#attemptPageShow), [`ajaxRequest(zoomLevel)`](#attemptPageShow)
 
-will append a page in the DOM (only done if it doesn't already exist)
-	
+If the page is not present in the document body (determined by calling [`isPageLoaded`](#isPageLoaded)), then this function will create a div with an ID of `page-n` where `n` is the index, in the array of pages, of the page to append. This is done using an array as a string builder instead of string concatenation (with `push()` instead of `+`) to improve speed. Within the page div ...
+
+More on this - absolute positioning, left/top offsets, looping through each tile, etc
+
+The div is then appended directly to the document body.
+
 ###<a name="deletePage" href="#deletePage">deletePage(pageID)</a>###
 
 *    **Parameters**: 1
@@ -172,7 +173,7 @@ will append a page in the DOM (only done if it doesn't already exist)
 *    **Return type**: N/A
 *    **Called by**: [`attemptPageHide(pageID, direction)`](#attemptPageHide)
 
-tries to delete the page
+If the page is present in the document body (determined by calling [`isPageLoaded`](#isPageLoaded)), then the div containing the page will be removed using jQuery's `remove()` function using the div's ID as a selector. Whether or not the page should be visible or not is determined in the calling function, [`attemptPageHide`](#attemptPageHide).
 
 ###<a name="inRange" href="#inRange">inRange(pageID)</a>###
 
@@ -201,26 +202,15 @@ Check if a page is above the viewport or not
 
 Check if a page is below the viewport
 
-###<a name="setCurrentPage" href="#setCurrentPage">setCurrentPage(pageID, direction)</a>###
+###<a name="setCurrentPage" href="#setCurrentPage">setCurrentPage(direction, pageID)</a>###
 
 *    **Parameters**: 2
-    *    **page**: Actually, I'm not sure
     *    **direction**: The direction in which the user is scrolling. Can be 1, 0, or 1. A +1 indicates that the user is scrolling down; a -1 indicates that the user is scrolling up; and a 0 is used to bypass the check to determine the current page (when called by gotoPage).
+    *    **pageID**: optional argument; only used when direction is 0. Used when this function is called by gotoPage to set the current page directly.
 *    **Return type**: N/A
 *    **Called by**: [`setCurrentPage`](#setCurrentPage) (recursively), [`attemptPageShow`](#attemptPageShow), [`gotoPage`](#gotoPage)
 
-The first page whose top is below the viewport is the current page
-		UNLESS that page top is below the middle of the viewport
-		in that case, take the previous page
-		if there are no pages with tops below the viewport, just take the last page
-		when scrolling up:
-			if the current pageTop is below the middle of the viewport
-			OR the previous pageTop is below the top of the viewport
-				is the previous pageId >= 0 ? if so, set that to be the currentPage
-		when scrolling down:
-			if the current pageTop is above the top of the viewport
-				is the currentId NOT the last one? if so, set that to be hte current page
-	also, if direction==0, go straight to a page (called by gotoPage)
+This function determines the what the "current page" is, stores it in `settings.pageLoadedId`, then updates the "Current page" element to reflect the new current page (if it has changed). The "current page" is considered to be the first page whose top is below the viewport, *unless* the top of that page is below the middle of the viewport; in that case, the previous page is taken. If there are no pages with tops below the top of the viewport, the last page is taken as the current page. However, if the direction is set to 0, then the above is bypassed and the currentPage is set to be the optional pageID parameter.
 
 ###<a name="attemptPageShow" href="#attemptPageShow">attemptPageShow(pageID, direction)</a>###
 
