@@ -14,7 +14,7 @@ Public functions
 Private helper functions
 ------------------------
 
-###<span id="nearViewport">nearViewport(pageID)</span>###
+<h3 id="nearViewport">nearViewport(pageID)</h3>
 
 *    **Parameters**: 1
     *    **pageID**: The `pageID` of the page to check (i.e. index in the array of pages, 0 to n-1 where n is the number of pages total)
@@ -23,7 +23,7 @@ Private helper functions
 
 Given a page number, it will check if that page is near the viewport or not, returning true if it is and false if it is not. Viewport-nearness is determined based on where the user is in the document (through the vertical scroll), and whether or not any part of the page (determined using the heightAbovePages array) is within the viewport. This function is called on any page that is to be loaded, to ensure that it should be loaded - in particular, [`attemptPageShow`](Code-documentation#attemptPageShow) will call it on any page it attempts to show, and when [`ajaxRequest`](Code-documentation#ajaxRequest) loops through each page in the data array initially, it calls this function on each page to determine if it should be appended or not.
 
-###<span id="isPageLoaded">isPageLoaded(pageID)</span>###
+<h3 id="isPageLoaded">isPageLoaded(pageID)</h3>
 
 *    **Parameters**: 1
     *    **pageID**: The `pageID` of the page to check (i.e. index in the array of pages, 0 to n-1 where n is the number of pages total)
@@ -32,7 +32,7 @@ Given a page number, it will check if that page is near the viewport or not, ret
 
 Checks if a page has been appended to the DOM or not. Since diva.js uses virtual rendering techniques (later)
 
-###<span id="appendPage">pageExists(pageID)</span>###
+<h3 id="appendPage">pageExists(pageID)</h3>
 
 *    **Parameters**: 1
     *    **pageID**:
@@ -41,7 +41,7 @@ Checks if a page has been appended to the DOM or not. Since diva.js uses virtual
 
 will append a page in the DOM (only done if it doesn't already exist)
 	
-###<span id="deletePage">deletePage(pageID)</span>###
+<h3 id="deletePage">deletePage(pageID)</h3>
 
 *    **Parameters**: 1
     *    **pageID**:
@@ -50,28 +50,28 @@ will append a page in the DOM (only done if it doesn't already exist)
 
 give it the page ID that it should try to load.
 
-###<span id="inRange">inRange(pageID)</span>###
+<h3 id="inRange">inRange(pageID)</h3>
 
 *    **Parameters**: 1
     *    **pageID**:
 *    **Return type**: 
 *    **Called by**: 
 
-###<span id="aboveViewport>aboveViewport(pageID)</span>###
+<h3 id="aboveViewport>aboveViewport(pageID)</h3>
 
 *    **Parameters**: 1
     *    **pageID**:
 *    **Return type**: 
 *    **Called by**: 
 
-###<span id="belowViewport">belowViewport(pageID)</span>###
+<h3 id="belowViewport">belowViewport(pageID)</h3>
 
 *    **Parameters**: 1
     *    **pageID**:
 *    **Return type**: 
 *    **Called by**: 
 
-###<span id="attemptPageShow">attemptPageShow(pageID, direction)</span>###
+<h3 id="attemptPageShow">attemptPageShow(pageID, direction)</h3>
 
 *    **Parameters**: 2
     *    **pageID**:
@@ -79,7 +79,7 @@ give it the page ID that it should try to load.
 *    **Return type**: 
 *    **Called by**: 
 
-###<span id="attemptPageHide">attemptPageHide(pageID, direction)</span>###
+<h3 id="attemptPageHide">attemptPageHide(pageID, direction)</h3>
 
 *    **Parameters**: 2
     *    **pageID**:
@@ -87,34 +87,47 @@ give it the page ID that it should try to load.
 *    **Return type**: 
 *    **Called by**: 
 
-scrollAfterRequest():
-	To take care of vertical and horizontal scrolling after an ajax request
-	if it's the first ajax request, scroll to the middle horizontally, top vertically
-	if it's not ... or treat them the same way?
-	work on this
+<h3 id="adjustPages">adjustPages(direction)</h3>
 
-ajaxRequest(zoomLevel):
-	if you want it to get a different item, just send it a different item ID
-	called upon initial page load (zoomLevel = default then), OR zoom
-	sets all the setting stuff
-	go through each page in the array
-		call loadPage on each page (using the array index for pages[], starts at 0)
-		set the heightAbovePage (the associative array or hash or dictionary or whatever)
-			starts indexing at 0, so remember that
-			include pagePadding (use settings.pagePadding)
-	figure out the horizontal and vertical offset
-		use the offsets before the zoom (may be 0, if this is initial load)
-		
-aboveViewport(pageID):
-	helper function for handleScroll, check is something is above the bottom of the viewport
-	mainly for the goto function - if the page you are going to is below the bottom of the viewport
-	and while you don't want to load the pages in between
-	you want to keep going so that you load the desired page
+*    **Parameters**: 2
+    *    **direction**:
+*    **Return type**: 
+*    **Called by**: 
 
-belowViewport(pageID):
-	same as above, for scrolling up
-	
-setCurrentPage(direction):
+<h3 id="scrollAfterRequest">scrollAfterRequest()</h3>
+
+*    **Parameters**: 0
+*    **Return type**: 
+*    **Called by**: 
+
+To take care of vertical and horizontal scrolling after an ajax request. if it's the first ajax request, scroll to the middle horizontally, top vertically if it's not ... or treat them the same way?
+
+
+<h3 id="ajaxRequest">ajaxRequest(zoomLevel)</h3>
+
+*    **Parameters**: 1
+    *    **zoomLevel**:
+*    **Return type**: 
+*    **Called by**: 
+
+*    if you want it to get a different item, just send it a different item ID
+*    called upon initial page load (zoomLevel = default then), OR zoom
+*    sets all the setting stuff
+*    go through each page in the array
+    *    call loadPage on each page (using the array index for pages[], starts at 0)
+    *    set the heightAbovePage (the associative array or hash or dictionary or whatever)
+    *    starts indexing at 0, so remember that
+    *    include pagePadding (use settings.pagePadding)
+    *    figure out the horizontal and vertical offset
+    *    use the offsets before the zoom (may be 0, if this is initial load)
+
+<h3 id="setCurrentPage">setCurrentPage(direction, page)</h3>
+
+*    **Parameters**: 2
+    *    **direction**:
+    *    **page**:
+*    **Return type**: 
+*    **Called by**: 		
 	The first page whose top is below the viewport is the current page
 		UNLESS that page top is below the middle of the viewport
 		in that case, take the previous page
@@ -128,7 +141,13 @@ setCurrentPage(direction):
 				is the currentId NOT the last one? if so, set that to be hte current page
 	also, if direction==0, go straight to a page (called by gotoPage)
 
-handleScroll():
+
+<h3 id="handleScroll">handleScroll()</h3>
+
+*    **Parameters**: 0
+*    **Return type**: 
+*    **Called by**: 
+
 	public function, called in the html page
 	if scrolling down:
 		page = next page
@@ -141,13 +160,27 @@ handleScroll():
 			page = previouspage
 	try to use the same code for both instances - pageOffset = + 1 or -1 or something?
 
-handleZoom(zoomLevel):
+
+<h3 id="handleZoom">handleZoom(zoomLevel)</h3>
+
+*    **Parameters**: 1
+    *    **zoomLevel**:
+*    **Return type**: 
+*    **Called by**: 
+
 	first save the horizontal and vertical offsets before the zoom
 	then clear the documentviewer of all text (text.(''))
 	then do another ajaxRequest with the zoomLevel
 
-gotoPage(pageNumber):
-	if page exists:
+
+<h3 id="gotoPage">gotoPage(pageID)</h3>
+
+*    **Parameters**: 1
+    *    **pageID**:
+*    **Return type**: 
+*    **Called by**: 
+
+if page exists:
 		find the height above the page
 		scroll that much
 		do the same sort of thing done in handleScroll (abstractify ?)
@@ -155,6 +188,32 @@ gotoPage(pageNumber):
 		same thing for previous page (stops when you get to a page not in viewport)
 	if page does not exist:
 		alert to that effect
+
+<h3 id="handleDoubleClick">handleDoubleClick(event, viewer)</h3>
+
+*    **Parameters**: 2
+    *    **event**:
+    *    **viewer**:
+*    **Return type**: 
+*    **Called by**: 
+
+<h3 id="createZoomer">createZoomer()</h3>
+
+*    **Parameters**: 0
+*    **Return type**: 
+*    **Called by**: 
+
+<h3 id="createGotoPage">createGotoPage()</h3>
+
+*    **Parameters**: 0
+*    **Return type**: 
+*    **Called by**: 
+
+<h3 id="init">init()</h3>
+
+*    **Parameters**: 0
+*    **Return type**: 
+*    **Called by**: 
 
 Order in which functions are called
 -----------------------------------
