@@ -1,5 +1,3 @@
-<h3 id="philosophy">Philosophy</h3>
-
 Code documentation
 ==================
 
@@ -19,117 +17,74 @@ Private helper functions
 ###<a name="nearViewport" href="#nearViewport">nearViewport(pageID)</a>###
 
 *    **Parameters**: 1
-    *    **pageID**: The `pageID` of the page to check (i.e. index in the array of pages, 0 to n-1 where n is the number of pages total)
+    *    **pageID**: The index, in the array of pages, of the page to check
 *    **Return type**: boolean
-*    **Called by**: `attemptPageShow(pageID, direction)`, `ajaxRequest(zoomLevel)`
+*    **Called by**: [`attemptPageShow(pageID, direction)`](#attemptPageShow), [`ajaxRequest(zoomLevel)`](#attemptPageShow)
 
-Given a page number, it will check if that page is near the viewport or not, returning true if it is and false if it is not. Viewport-nearness is determined based on where the user is in the document (through the vertical scroll), and whether or not any part of the page (determined using the heightAbovePages array) is within the viewport. This function is called on any page that is to be loaded, to ensure that it should be loaded - in particular, [`attemptPageShow`](#attemptPageShow) will call it on any page it attempts to show, and when [`ajaxRequest`](#ajaxRequest) loops through each page in the data array initially, it calls this function on each page to determine if it should be appended or not.
+Given a page number, it will check if that page is near the viewport or not, returning true if it is and false if it is not. Viewport-nearness is determined based on where the user is in the document (through the vertical scroll), and whether or not any part of the page (determined using the [`heightAbovePages`](#heightAbovePages) array) is within the viewport. This function is called on any page that is to be loaded, to ensure that it should be loaded - in particular, [`attemptPageShow`](#attemptPageShow) will call it on any page it attempts to show, and when [`ajaxRequest`](#ajaxRequest) loops through each page in the data array initially, it calls this function on each page to determine if it should be appended or not.
 
 ###<a name="isPageLoaded" href="#isPageLoaded">isPageLoaded(pageID)</a>###
 
 *    **Parameters**: 1
-    *    **pageID**: The `pageID` of the page to check (i.e. index in the array of pages, 0 to n-1 where n is the number of pages total)
+    *    **pageID**: The index, in the array of pages, of the page to check
 *    **Return type**: boolean
-*    **Called by**: `appendPage(pageID)`, `deletePage(pageID)`
+*    **Called by**: [`appendPage(pageID)`](#appendPage), [`deletePage(pageID)`](#deletePage)
 
 Checks if a page has been appended to the DOM or not. Since diva.js uses virtual rendering techniques (later)
 
-###<a name="appendPage" href="#appendPage">pageExists(pageID)</a>###
+###<a name="appendPage" href="#appendPage">appendPage(pageID)</a>###
 
 *    **Parameters**: 1
-    *    **pageID**:
-*    **Return type**: 
-*    **Called by**: 
+    *    **pageID**: The index, in the array of pages, of the page to append
+*    **Return type**: N/A
+*    **Called by**: [`attemptPageShow(pageID, direction)`](#attemptPageShow), [`ajaxRequest(zoomLevel)`](#attemptPageShow)
 
 will append a page in the DOM (only done if it doesn't already exist)
 	
 ###<a name="deletePage" href="#deletePage">deletePage(pageID)</a>###
 
 *    **Parameters**: 1
-    *    **pageID**:
-*    **Return type**: 
-*    **Called by**: 
+    *    **pageID**: The index, in the array of pages, of the page to append.
+*    **Return type**: N/A
+*    **Called by**: [`attemptPageHide(pageID, direction)`](#attemptPageHide)
 
-give it the page ID that it should try to load.
+tries to delete the page
 
 ###<a name="inRange" href="#inRange">inRange(pageID)</a>###
 
 *    **Parameters**: 1
-    *    **pageID**:
-*    **Return type**: 
-*    **Called by**: 
+    *    **pageID**: An integer that may correspond to an index in the array of pages.
+*    **Return type**: boolean
+*    **Called by**: [`attemptPageShow(pageID, direction)`](#attemptPageShow), [`attemptPageHide(pageID, direction)`](#attemptPageHide), [`gotoPage(pageID)`](#gotoPage)
+
+A private helper function called by several others to check if the proposed pageID refers an index in the array of pages. Used for avoiding array index out of bounds errors and the like.
 
 ###<a name="aboveViewport" href="#aboveViewport">aboveViewport(pageID)</a>###
 
 *    **Parameters**: 1
-    *    **pageID**:
-*    **Return type**: 
-*    **Called by**: 
+    *    **pageID**: The index, in the array of pages, of the page to check.
+*    **Return type**: boolean
+*    **Called by**: [`attemptPageShow(pageID, direction)`](#attemptPageShow), [`attemptPageHide(pageID, direction)`](#attemptPageHide)
+
+Check if a page is above the viewport or not
 
 ###<a name="belowViewport" href="#belowViewport">belowViewport(pageID)</a>###
 
 *    **Parameters**: 1
-    *    **pageID**:
-*    **Return type**: 
-*    **Called by**: 
+    *    **pageID**: The index, in the array of pages, of the page to check.
+*    **Return type**: boolean
+*    **Called by**: [`attemptPageShow(pageID, direction)`](#attemptPageShow), [`attemptPageHide(pageID, direction)`](#attemptPageHide)
 
-###<a name="attemptPageShow" href="#attemptPageShow">attemptPageShow(pageID, direction)</a>###
+Check if a page is below the viewport
 
-*    **Parameters**: 2
-    *    **pageID**:
-    *    **direction**:
-*    **Return type**: 
-*    **Called by**: 
-
-###<a name="adjustPages" href="#attemptPageHide">attemptPageHide(pageID, direction)</a>###
+###<a name="setCurrentPage" href="#setCurrentPage">setCurrentPage(pageID, direction)</a>###
 
 *    **Parameters**: 2
-    *    **pageID**:
-    *    **direction**:
-*    **Return type**: 
-*    **Called by**: 
-
-###<a name="adjustPages" href="#attemptPageHide">adjustPages(direction)</a>###
-
-*    **Parameters**: 2
-    *    **direction**:
-*    **Return type**: 
-*    **Called by**: 
-
-
-###<a name="scrollAfterRequest" href="#scrollAfterRequest">scrollAfterRequest()</a>###
-
-*    **Parameters**: 0
-*    **Return type**: 
-*    **Called by**: 
-
-To take care of vertical and horizontal scrolling after an ajax request. if it's the first ajax request, scroll to the middle horizontally, top vertically if it's not ... or treat them the same way?
-
-###<a name="ajaxRequest" href="#ajaxRequest">ajaxRequest(zoomLevel)</a>###
-
-*    **Parameters**: 1
-    *    **zoomLevel**:
-*    **Return type**: 
-*    **Called by**: 
-
-*    if you want it to get a different item, just send it a different item ID
-*    called upon initial page load (zoomLevel = default then), OR zoom
-*    sets all the setting stuff
-*    go through each page in the array
-    *    call loadPage on each page (using the array index for pages[], starts at 0)
-    *    set the heightAbovePage (the associative array or hash or dictionary or whatever)
-    *    starts indexing at 0, so remember that
-    *    include pagePadding (use settings.pagePadding)
-    *    figure out the horizontal and vertical offset
-    *    use the offsets before the zoom (may be 0, if this is initial load)
-
-###<a name="setCurrentPage" href="#setCurrentPage">setCurrentPage(direction, page)</a>###
-
-*    **Parameters**: 2
-    *    **direction**:
-    *    **page**:
-*    **Return type**: 
-*    **Called by**: 		
+    *    **page**: Actually, I'm not sure
+    *    **direction**: The direction in which the user is scrolling. Can be 1, 0, or 1. A +1 indicates that the user is scrolling down; a -1 indicates that the user is scrolling up; and a 0 is used to bypass the check to determine the current page (when called by gotoPage).
+*    **Return type**: N/A
+*    **Called by**: [`setCurrentPage`](#setCurrentPage) (recursively), [`attemptPageShow`](#attemptPageShow), [`gotoPage`](#gotoPage)
+	
 	The first page whose top is below the viewport is the current page
 		UNLESS that page top is below the middle of the viewport
 		in that case, take the previous page
@@ -142,6 +97,63 @@ To take care of vertical and horizontal scrolling after an ajax request. if it's
 			if the current pageTop is above the top of the viewport
 				is the currentId NOT the last one? if so, set that to be hte current page
 	also, if direction==0, go straight to a page (called by gotoPage)
+
+###<a name="attemptPageShow" href="#attemptPageShow">attemptPageShow(pageID, direction)</a>###
+
+*    **Parameters**: 2
+    *    **pageID**: The index, in the array of pages, of the page to attempt to show.
+    *    **direction**: The direction in which the user is scrolling. A positive direction indicates scrolling down, while a negative direction indicates scrolling up.
+*    **Return type**: N/A
+*    **Called by**: [`attemptPageShow(pageID, direction)`](#attemptPageShow) (recursively), [`adjustPages(direction)`](#adjustPages)
+
+Recursive function.
+
+###<a name="attemptPageHide" href="#attemptPageHide">attemptPageHide(pageID, direction)</a>###
+
+*    **Parameters**: 2
+    *    **pageID**: The index, in the array of pages, of the page to attempt to hide.
+    *    **direction**: The direction in which the user is scrolling. A positive direction indicates scrolling down, while a negative direction indicates scrolling up.
+*    **Return type**: N/A
+*    **Called by**: [`attemptPageHide(pageID, direction)`](#attemptPageHide) (recursively), [`adjustPages(direction)`](#adjustPages)
+
+Also recursive
+
+###<a name="adjustPages" href="#adjustPages">adjustPages(direction)</a>###
+
+*    **Parameters**: 1
+    *    **direction**: The direction in which the user is scrolling. A positive direction indicates scrolling down, while a negative direction indicates scrolling up.
+*    **Return type**: N/A
+*    **Called by**: [`handleScroll()`](#handleScroll)
+
+Handles calling the functions that will attempt to show/hide pages as necessary.
+
+###<a name="scrollAfterRequest" href="#scrollAfterRequest">scrollAfterRequest()</a>###
+
+*    **Parameters**: 0
+*    **Return type**: N/A
+*    **Called by**: [`ajaxRequest(zoomLevel)`](#ajaxRequest)
+
+To take care of vertical and horizontal scrolling after an ajax request. if it's the first ajax request, scroll to the middle horizontally, top vertically if it's not ... or treat them the same way?
+
+###<a name="ajaxRequest" href="#ajaxRequest">ajaxRequest(zoomLevel)</a>###
+
+*    **Parameters**: 1
+    *    **zoomLevel**: An integer, between 0, the minimum, and 5, the maximum (inclusive), corresponding to the desired level of zoom. (self note: max is 5 by default, but for some images with lower resolutions, the max is less than 5)
+*    **Return type**: N/A
+*    **Called by**: [`handleZoom(zoomLevel)`](#handleZoom), [`handleDoubleClick`](#handleDoubleClick), [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer)
+
+self note: distinguish between private and public functions in names somehow?
+
+*    if you want it to get a different item, just send it a different item ID
+*    called upon initial page load (zoomLevel = default then), OR zoom
+*    sets all the setting stuff
+*    go through each page in the array
+    *    call loadPage on each page (using the array index for pages[], starts at 0)
+    *    set the heightAbovePage (the associative array or hash or dictionary or whatever)
+    *    starts indexing at 0, so remember that
+    *    include pagePadding (use settings.pagePadding)
+    *    figure out the horizontal and vertical offset
+    *    use the offsets before the zoom (may be 0, if this is initial load)
 
 ###<a name="handleScroll" href="#handleScroll">handleScroll()</a>###
 
