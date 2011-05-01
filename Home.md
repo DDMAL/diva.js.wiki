@@ -26,7 +26,7 @@ Diva.js (Document Image Viewer with AJAX) is a Javascript frontend for viewing d
 5. To go to a specific page, enter that page number in the text box, and press "Go".
 	*	If that page does not exist in the document (i.e. greater than the number of pages, or below 1), it will error
 
-<a name="setup-and-installation" href="Installation">Setup and installation</a>
+<a name="setup-and-installation" href="wiki/Installation">Setup and installation</a>
 ----------------------
 *	A server with [IIPImage](http://iipimage.sourceforge.net/) installed will host and serve the images (i.e. the pages of the document)
 	*	The images must be hosted on this server, in pyramidal TIFF format
@@ -39,7 +39,7 @@ Diva.js (Document Image Viewer with AJAX) is a Javascript frontend for viewing d
 	*	There should probably be a different (dynamically-generated) page for each document you want to show
 *	For a complete guide, see [[Installation]]
 
-<a name="process" href="Process">Process</a>
+<a name="process" href="wiki/Process">Process</a>
 --------------------------------------------
 This is a brief explanation of how the process works. For a more comprehensive overview of what exactly is happening when you request a document, see [[Process]].
 
@@ -51,14 +51,14 @@ This is a brief explanation of how the process works. For a more comprehensive o
 6.	Only pages that are near the viewport are loaded initially, but any time a user scrolls somewhere or attempts to go to a page, more will load as necessary.
 7.     If the user wants to zoom in or out, a new AJAX request is fired, with the new zoom level, and the images are reloaded again.
 
-<a name="code-documentation" href="Code-documentation">Code documentation</a>
+<a name="code-documentation" href="wiki/Code-documentation">Code documentation</a>
 -----------------------------------------------------------------------------
 If you need a more thorough explanation of the code than what's offered in the comments, check out the [[Code documentation]]. There, you will find documentation on each function - parameters, return value, purpose, process, etc. See the next section for documentation on known bugs and issues to watch out for that will be relevant if you're going to be making any modifications to the code.
 
-<a name="bugs-and-development-notes" href="Development-notes">Bugs and development notes</a>
+<a name="bugs-and-development-notes" href="wiki/Development-notes">Bugs and development notes</a>
 --------------------------------------------------------------------------------------------
 There are a few things that you may need to watch out for if you're going to be altering the code - strange workarounds that aren't fully explained in the comments, unexpected behaviour, straight-out bugs, etc. These have been documented as thoroughly as possible in the [[Development notes]].
 
-<a name="faqs" href="FAQs">FAQS</a>
+<a name="faqs" href="wiki/FAQs">FAQS</a>
 -----------------------------------
 For answers to some frequently asked questions, see the [[FAQs]].
