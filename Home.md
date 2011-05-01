@@ -1,8 +1,19 @@
-WHAT IS THIS?
+TABLE OF CONTENTS
+----------------
+
+*    [What is this?](#what-is-this)
+*    [Usage instructions](#usage-instructions)
+*    [Setup and installation](#setup-and-installation)
+*    [Process](#process)
+*    [Code documentation](#code-documentation)
+*    [Bugs and development notes](#bugs-and-development-notes)
+*    [FAQs](#faqs)
+
+<a name="what-is-this" href="#what-is-this">What is this?</a>
 -------------
 Diva.js (Document Image Viewer with AJAX) is a Javascript frontend for viewing documents, designed to work with digital libraries to present multi-page documents as a single, continuous item. Only the pages that are being viewed at any given time are actually shown to the user, with the rest appended as necessary, ensuring efficient memory usage and high loading speeds. It uses the jQuery Javascript library, along with one jQuery plugin and the jQuery UI. This package also includes instructions on how to get the backend set up, which consists of an IIPImage server to serve the images, and either a Django app or a PHP script to serve the image data.
 
-USAGE INSTRUCTIONS
+<a name="usage-instructions" href="#usage-instructions">Usage instructions</a>
 ------------------
 1.	Go to a page with a document viewer serving up a specific document. [See here for an example.](http://petrucci.musiclibs.net:9002/index.html)
 2.	To browse through the pages, simply scroll up or down, using the scrollbar or the scrollwheel on your mouse.
@@ -15,7 +26,7 @@ USAGE INSTRUCTIONS
 5. To go to a specific page, enter that page number in the text box, and press "Go".
 	*	If that page does not exist in the document (i.e. greater than the number of pages, or below 1), it will error
 
-SETUP AND INSTALLATION	
+<a name="setup-and-installation" href="Installation">Setup and installation</a>
 ----------------------
 *	A server with [IIPImage](http://iipimage.sourceforge.net/) installed will host and serve the images (i.e. the pages of the document)
 	*	The images must be hosted on this server, in pyramidal TIFF format
@@ -28,8 +39,8 @@ SETUP AND INSTALLATION
 	*	There should probably be a different (dynamically-generated) page for each document you want to show
 *	For a complete guide, see [[Installation]]
 
-PROCESS
--------
+<a name="process" href="Process">Process</a>
+--------------------------------------------
 This is a brief explanation of how the process works. For a more comprehensive overview of what exactly is happening when you request a document, see [[Process]].
 
 1.	The user loads the document viewer page, with a specific document being requested (get/post var, or flat page).
@@ -38,16 +49,16 @@ This is a brief explanation of how the process works. For a more comprehensive o
 4.	The viewer code than constructs the document viewer from the data, positioning the images as it sees fit.
 5.	The images themselves are served by the IIPImage server, which can be on a different domain; IIPImage simply takes the pyramidal .tiff images hosted on the server and slices them into tiles, to improve loading speeds or something.
 6.	Only pages that are near the viewport are loaded initially, but any time a user scrolls somewhere or attempts to go to a page, more will load as necessary.
-7. If the user wants to zoom in or out, a new AJAX request is fired, with the new zoom level, and the images are reloaded again.
+7.     If the user wants to zoom in or out, a new AJAX request is fired, with the new zoom level, and the images are reloaded again.
 
-CODE DOCUMENTATION
-------------------
+<a name="code-documentation" href="Code-documentation">Code documentation</a>
+-----------------------------------------------------------------------------
 If you need a more thorough explanation of the code than what's offered in the comments, check out the [[Code documentation]]. There, you will find documentation on each function - parameters, return value, purpose, process, etc. See the next section for documentation on known bugs and issues to watch out for that will be relevant if you're going to be making any modifications to the code.
 
-BUGS AND DEVELOPMENT NOTES
---------------------------
-There are a few things that you may need to watch out for if you're going to be altering the code - strange workarounds that aren't fully explained in the comments, unexpected behaviour, straight-out bugs, etc. These have been documented as thoroughly as possible in the [[Development notes]]
+<a name="bugs-and-development-notes" href="Development-notes">Bugs and development notes</a>
+--------------------------------------------------------------------------------------------
+There are a few things that you may need to watch out for if you're going to be altering the code - strange workarounds that aren't fully explained in the comments, unexpected behaviour, straight-out bugs, etc. These have been documented as thoroughly as possible in the [[Development notes]].
 
-FAQS
-----
-For answers to some frequently asked questions, see the [[FAQs]]
+<a name="faqs" href="FAQs">FAQS</a>
+-----------------------------------
+For answers to some frequently asked questions, see the [[FAQs]].
