@@ -1,16 +1,39 @@
 A more thorough documentation of the individual functions and sections of the code.
 
-*    [Non-overrideable settings](#non-overrideable-settings)
-    *    [`pages`](#pages)
-    *    [`heightAbovePages`](#heightAbovePages)
 *    [Overrideable settings](#overrideable-settings)
-    *    [`iipServerBaseUrl`](#iipServerBaseUrl)
     *    [`backendServer`](#backendServer)
-    *    [`zoomSlider`](#zoomSlider)
     *    [`gotoPage`](#gotoPage)
-    *    [`paddingPerPage`](#paddingPerPage)
-    *    [`minZoomLevel`](#minZoomLevel)
+    *    [`iipServerBaseUrl`](#iipServerBaseUrl)
     *    [`maxZoomLevel`](#maxZoomLevel)
+    *    [`minZoomLevel`](#minZoomLevel)
+    *    [`paddingPerPage`](#paddingPerPage)
+    *    [`tileHeight`](#tileHeight)
+    *    [`tileWidth`](#tileWidth)
+    *    [`zoomLevel`](#zoomLevel)
+    *    [`zoomSlider`](#zoomSlider)
+*    [Non-overrideable settings](#non-overrideable-settings)
+    *    [`centerX`](#centerX)
+    *    [`centerY`](#centerY)
+    *    [`dimAfterZoom`](#dimAfterZoom)
+    *    [`dimBeforeZoom`](#dimBeforeZoom)
+    *    [`doubleClick`](#doubleClick)
+    *    [`firstPageLoaded`](#firstPageLoaded)
+    *    [`heightAbovePages`](#heightAbovePages)
+    *    [`horizontalOffset`](#horizontalOffset)
+    *    [`lastPageLoaded`](#lastPageLoaded)
+    *    [`maxHeight`](#maxHeight)
+    *    [`maxWidth`](#maxWidth)
+    *    [`numPages`](#numPages)
+    *    [`pageLoadedID`](#pageLoadedID)
+    *    [`pages`](#pages)
+    *    [`panelHeight`](#panelHeight)
+    *    [`panelWidth`](#panelWidth)
+    *    [`prevVptTop`](#prevVptTop)
+    *    [`scrollSoFar`](#scrollSoFar)
+    *    [`totalHeight`](#totalHeight)
+    *    [`verticalOffset`](#verticalOffset)
+    *    [`viewerXOffset`](#viewerXOffset)
+    *    [`viewerYOffset`](#viewerYOffset)
 *    [Private functions](#private-functions)
     *    [`nearViewport(pageID)`](#nearViewport)
     *    [`isPageLoaded(pageID)`](#isPageLoaded)
@@ -38,17 +61,123 @@ A more thorough documentation of the individual functions and sections of the co
 
 <a name="non-overrideable-settings"></a>
 
+Overrideable settings
+---------------------
+
+These are settings that can be specified by the user in the file (HTML, PHP, etc) where the document viewer is to appear. They are found in the `defaults` array. All of them have values that they default to if they are not specified by the user; however, some settings need to be configured in order for the document viewer to function properly. Must be set upon instantiation, in the following format:
+
+```javascript
+('#documentpanel').diva({
+    // ...
+    settingName = 'Blah blah',
+    anotherSettingName = 'Blah blah blah',
+    // ...
+});
+```
+
+These settings are all referenced in the form `settings.variableName`; for instance, to access or change the `paddingPerPage`, use `settings.paddingPerPage`.
+
+###<a name="backendServer" href="#backendServer">backendServer</a>###
+
+*   **Type**: string
+*   **Mandatory**: Yes
+
+Format: `backendServer: "http://www.yourdomain.com/django/ajax/item-id/",`
+
+###<a name="gotoPage" href="#gotoPage">gotoPage</a>###
+
+*    **Type**: boolean
+*    **Mandatory**: Yes
+
+Set to true if you want a "Jump to page" input field, where the user can enter the page number they want to jump directly to.
+
+###<a name="iipServerBaseUrl" href="#iipServerBaseUrl">iipServerBaseUrl</a>###
+
+*    **Type**: string
+*    **Mandatory**: Yes
+
+Format: `iipServerBaseUrl: "http://www.yourdomain.com/path-to-cgi-directory/iipsrv-script-name?FIF=/path/to/images/",`
+
+###<a name="maxZoomLevel" href="#maxZoomLevel">maxZoomLevel</a>###
+
+*    **Type**: integer
+*    **Mandatory**: No (defaults to 5)
+
+self note: same as above
+
+###<a name="minZoomLevel" href="#minZoomLevel">minZoomLevel</a>###
+
+*    **Type**: integer
+*    **Mandatory**: No (defaults to 0)
+
+self note: would anything break if this were changed? figure that out. make sure to incorporate this setting as opposed to hard-setting it to 0.
+
+###<a name="paddingPerPage" href="#paddingPerPage">paddingPerPage</a>###
+
+*    **Type**: integer
+*    **Mandatory**: No (defaults to 40)
+
+Padding between pages and on the sides (minimum padding, in that case).
+
+###<a name="tileHeight" href="#tileHeight">tileHeight</a>###
+
+*    **Type**: integer
+*    **Mandatory**: No (defaults to 256)
+
+The height of the tiles, in pixels. Usually tiles are 256x256, but if you have nonstandard tile sizes then you can change this.
+
+###<a name="tileWidth" href="#tileWidth">tileWidth</a>###
+
+*    **Type**: integer
+*    **Mandatory**: No (defaults to 256)
+
+The width of the tiles, in pixels. Same as above.
+
+###<a name="zoomLevel" href="#zoomLevel">zoomLevel</a>###
+
+*    **Type**: integer
+*    **Mandatory**: No (defaults to 2)
+
+The initial zoom level. If the zoom slider has been enabled, then this is the value the zoom slider will show.
+
+###<a name="zoomSlider" href="#zoomSlider">zoomSlider</a>###
+
+*    **Type**: boolean
+*    **Mandatory**: Yes
+
+Set to true if you want a zoom slider, set to false if you don't. If there is no zoom slider, then the user can still zoom in and out, but can only do it through double-clicking.
+
+<a name="private-functions"></a>
+
 Non-overrideable settings
 -------------------------
 
-Although it's technically possible to override any of these settings upon instantiation, it is not recommended that you do so. CHANGE THIS LATER? MAKE SOME SETTINGS NON-OVERRIDEABLE. Only some of the more important or less intuitive variables are mentioned here; see the in-code comments for documentation on the others.
+These settings cannot be overridden upon instantiation. They are first declared/initialised in the `globals` array. As above, these settings are all referenced in the form `settings.variableName`; for instance, to access or change the [`pages`](#pages) array, use `settings.pages`.
 
-These settings are all referenced in the form `settings.variableName`; for instance, to access or change the [`pages`](#pages) array, use `settings.pages`.
+###<a name="centerX" href="#centerX">centerX</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`scrollAfterRequest()`](#scrollAfterRequest); the x- and y- coordinates of the new center of the viewport are calculated only if the zoom event has been triggered by a double-click
+
+###<a name="centerY" href="#centerY">centerY</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`scrollAfterRequest()`](#scrollAfterRequest); the x- and y- coordinates of the new center of the viewport are calculated only if the zoom event has been triggered by a double-click
+
+###<a name="dimAfterZoom" href="#dimAfterZoom">dimAfterZoom</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of `settings.totalHeight` (self note: why is this a different variable again?)
+
+###<a name="heightAbovePages" href="#heightAbovePages">heightAbovePages</a>###
+
+*    **Type**: array
+*    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); the height above each page is calculated when looping through the [`pages`](#pages) array.
 
 ###<a name="pages" href="#pages">pages</a>###
 
 *    **Type**: array
-*    **Initialised in**: [`ajaxRequest`](#ajaxRequest) with the contents of the `pgs` array returned from the JSON request
+*    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest) with the contents of the `pgs` array returned from the JSON request
 
 An array holding the data for all the pages in this document. Each element in the array is an associative array (self note: is it really?) containing the following data:
 
@@ -60,77 +189,7 @@ An array holding the data for all the pages in this document. Each element in th
 
 The variable names are all fairly short to cut down on the amount of data transferred in each request. 
 
-###<a name="heightAbovePages" href="#heightAbovePages">heightAbovePages</a>###
-
-*    **Type**: array
-*    **Initialised in**: [`ajaxRequest`](#ajaxRequest); the height above each page is calculated when looping through the [`pages`](#pages) array.
-
 <a name="overrideable-settings"></a>
-
-Overrideable settings
----------------------
-
-These are settings that can be specified by the user in the file (HTML, PHP, etc) where the document viewer is to appear. Must be set upon instantiation, in the following format:
-
-```javascript
-('#documentpanel').diva({
-    // ...
-    settingName = 'Blah blah',
-    anotherSettingName = 'Blah blah blah',
-    // ...
-});
-```
-
-###<a name="iipServerBaseUrl" href="#iipServerBaseUrl">iipServerBaseUrl</a>###
-
-*    **Type**: string
-*    **Mandatory**: Yes
-
-Format: `iipServerBaseUrl: "http://www.yourdomain.com/path-to-cgi-directory/iipsrv-script-name?FIF=/path/to/images/",`
-
-###<a name="backendServer" href="#backendServer">backendServer</a>###
-
-*   **Type**: string
-*   **Mandatory**: Yes
-
-Format: `backendServer: "http://www.yourdomain.com/django/ajax/item-id/",`
-
-###<a name="zoomSlider" href="#zoomSlider">zoomSlider</a>###
-
-*    **Type**: boolean
-*    **Mandatory**: Yes
-
-Set to true if you want a zoom slider, set to false if you don't. If there is no zoom slider, then the user can still zoom in and out, but can only do it through double-clicking.
-
-###<a name="gotoPage" href="#gotoPage">gotoPage</a>###
-
-*    **Type**: boolean
-*    **Mandatory**: Yes
-
-Set to true if you want a "Jump to page" input field, where the user can enter the page number they want to jump directly to.
-
-###<a name="paddingPerPage" href="#paddingPerPage">paddingPerPage</a>###
-
-*    **Type**: integer
-*    **Mandatory**: No (defaults to 40)
-
-Padding between pages (on the sides, plus top and bottom). self note: change to ipp later?
-
-###<a name="minZoomLevel" href="#minZoomLevel">minZoomLevel</a>###
-
-*    **Type**: integer
-*    **Mandatory**: No (defaults to 0)
-
-self note: would anything break if this were changed? figure that out. make sure to incorporate this setting as opposed to hard-setting it to 0.
-
-###<a name="maxZoomLevel" href="#maxZoomLevel">maxZoomLevel</a>###
-
-*    **Type**: integer
-*    **Mandatory**: No (defaults to 5)
-
-self note: same as above
-
-<a name="private-functions"></a>
 
 Private functions
 -----------------
