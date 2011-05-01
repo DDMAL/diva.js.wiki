@@ -59,7 +59,7 @@ A more thorough documentation of the individual functions and sections of the co
     *    [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer)
 *    [Order in which functions are called](#order)
 
-<a name="non-overrideable-settings"></a>
+<a name="overrideable-settings"></a>
 
 Overrideable settings
 ---------------------
@@ -67,7 +67,7 @@ Overrideable settings
 These are settings that can be specified by the user in the file (HTML, PHP, etc) where the document viewer is to appear. They are found in the `defaults` array. All of them have values that they default to if they are not specified by the user; however, some settings need to be configured in order for the document viewer to function properly. Must be set upon instantiation, in the following format:
 
 ```javascript
-('#documentpanel').diva({
+$('#documentpanel').diva({
     // ...
     settingName = 'Blah blah',
     anotherSettingName = 'Blah blah blah',
@@ -82,12 +82,12 @@ These settings are all referenced in the form `settings.variableName`; for insta
 *   **Type**: string
 *   **Mandatory**: Yes
 
-Format: `backendServer: "http://www.yourdomain.com/django/ajax/item-id/",`
+The address to the script serving up the JSON data. Format: `backendServer: "http://www.yourdomain.com/django/ajax/item-id/",`
 
 ###<a name="gotoPage" href="#gotoPage">gotoPage</a>###
 
 *    **Type**: boolean
-*    **Mandatory**: Yes
+*    **Mandatory**: No (defaults to true)
 
 Set to true if you want a "Jump to page" input field, where the user can enter the page number they want to jump directly to.
 
@@ -96,7 +96,7 @@ Set to true if you want a "Jump to page" input field, where the user can enter t
 *    **Type**: string
 *    **Mandatory**: Yes
 
-Format: `iipServerBaseUrl: "http://www.yourdomain.com/path-to-cgi-directory/iipsrv-script-name?FIF=/path/to/images/",`
+The address to the IIPImage server script, along with the absolute path to the directory the images are stored in. Format: `iipServerBaseUrl: "http://www.yourdomain.com/path-to-cgi-directory/iipsrv-script-name?FIF=/path/to/images/",`
 
 ###<a name="maxZoomLevel" href="#maxZoomLevel">maxZoomLevel</a>###
 
@@ -143,11 +143,11 @@ The initial zoom level. If the zoom slider has been enabled, then this is the va
 ###<a name="zoomSlider" href="#zoomSlider">zoomSlider</a>###
 
 *    **Type**: boolean
-*    **Mandatory**: Yes
+*    **Mandatory**: No (defaults to true)
 
 Set to true if you want a zoom slider, set to false if you don't. If there is no zoom slider, then the user can still zoom in and out, but can only do it through double-clicking.
 
-<a name="private-functions"></a>
+<a name="non-overrideable-settings"></a>
 
 Non-overrideable settings
 -------------------------
@@ -169,10 +169,61 @@ These settings cannot be overridden upon instantiation. They are first declared/
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of `settings.totalHeight` (self note: why is this a different variable again?)
 
+###<a name="dimBeforeZoom" href="#dimBeforeZoom">dimBeforeZoom</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of `settings.dimAfterZoom` after the scroll request has taken place
+
+Holds the total height (including padding) of the item at the previous zoom.
+
+###<a name="doubleClick" href="#doubleClick">doubleClick</a>###
+
+*    **Type**: boolean
+*    **Initialised in**: [`handleZoom(zoomLevel)`](#handleZoom) or [`handleDoubleClick(event, viewer)`](#handleDoubleClick); set to false in the former and true in the latter
+
+If a double-click triggered the the most zoom, it will be true; otherwise, it will be false.
+
+###<a name="firstPageLoaded" href="#firstPageLoaded">firstPageLoaded</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to 0 after every ajax request
+
+Holds the first page visible in the viewport (i.e. appended to the DOM). Modified in [`attemptPageShow`](#attemptPageShow) and in [`attemptPageHide`](#attemptPageHide).
+
 ###<a name="heightAbovePages" href="#heightAbovePages">heightAbovePages</a>###
 
 *    **Type**: array
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); the height above each page is calculated when looping through the [`pages`](#pages) array.
+
+###<a name="horizontalOffset" href="#horizontalOffset">horizontalOffset</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`handleZoom(zoomLevel)`](#handleZoom); set to the current horizontal scroll from the left edge of the viewport (just before the user zooms in)
+
+###<a name="lastPageLoaded" href="#lastPageLoaded">lastPageLoaded</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest) while looping through the array of pages; set to the index of the last page that is near the viewport
+
+###<a name="maxHeight" href="#maxHeight">maxHeight</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of the `mx_h` variable returned from the AJAX request
+
+###<a name="maxWidth" href="#maxWidth">maxWidth</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of the `mx_w` variable returned from the AJAX request
+
+###<a name="numPages" href="#numPages">numPages</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of `data.pgs.length` (i.e. the length of the array of pages returned from the AJAX request)
+
+###<a name="pageLoadedID" href="#pageLoadedID">pageLoadedID</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`setCurrentPage(direction, pageID)`](#setCurrentPage); set to the page that has been determined to be the current page (see the function's documentation for more on how that is determined)
 
 ###<a name="pages" href="#pages">pages</a>###
 
@@ -189,7 +240,53 @@ An array holding the data for all the pages in this document. Each element in th
 
 The variable names are all fairly short to cut down on the amount of data transferred in each request. 
 
-<a name="overrideable-settings"></a>
+###<a name="panelHeight" href="#panelHeight">panelHeight</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer); set to the height of the `outerdrag` element
+
+###<a name="panelWidth" href="#panelWidth">panelWidth</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer); set to the width of the `outerdrag` element
+
+###<a name="prevVptTop" href="#prevVptTop">prevVptTop</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`scrollAfterRequest()`](#scrollAfterRequest); set to 0
+
+Used for determining the direction of the scroll. First set in [`scrollAfterRequest`](#scrollAfterRequest) (so that it is set back to 0 after the initial load and each zoom event), but also modified in [`handleScroll()`](#handleScroll), where it is set to the current scroll.
+
+###<a name="scrollSoFar" href="#scrollSoFar">scrollSoFar</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`handleScroll()`](#handleScroll); set to the user's current vertical scroll, relative to the top of the `outerdrag` element
+
+###<a name="totalHeight" href="#totalHeight">totalHeight</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the height of all the images stacked together, plus the padding between the pages
+
+self note: something is going wrong with the calculation somewhere
+
+###<a name="verticalOffset" href="#verticalOffset">verticalOffset</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`handleZoom(zoomLevel)`](#handleZoom); set to the current vertical scroll from the top of the viewport (just before the user zooms in)
+
+###<a name="viewerXOffset" href="#viewerXOffset">viewerXOffset</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer); set within the jQuery `dblclick()` event handler to the offset from the left edge of the document
+
+###<a name="viewerYOffset" href="#viewerYOffset">viewerYOffset</a>###
+
+*    **Type**: integer
+*    **Initialised in**: [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer); set within the jQuery `dblclick()` event handler to the offset from the top of the document
+
+self note: offset from what, exactly?
+
+<a name="private-functions"></a>
 
 Private functions
 -----------------
