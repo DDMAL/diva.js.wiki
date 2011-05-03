@@ -103,14 +103,14 @@ The address to the IIPImage server script, along with the absolute path to the d
 *    **Type**: integer
 *    **Mandatory**: No (defaults to 5)
 
-self note: same as above
+Although this setting is not mandatory, it's a good idea to be aware of the maximum zoom level for the document you're using. Some images have a lower maximum zoom level, and it is important to set the correct one. Typically, it will be 5, but there are situations in which this is not the case; you can check this by accessing `http://www.yourdomain.com/path-to-cgi-directory/iipsrv-script-name?FIF=/path/to/images/image.tif&JTL=5,0`. If an image is displayed, then that image (and presumably the rest of the images comprising the document, assuming similar image dimensions) has a maximum zoom level of 5; if no image is displayed, then the maximum zoom level is lower (the specific max zoom can be determined by accessing `http://www.yourdomain.com/path-to-cgi-directory/iipsrv-script-name?FIF=/path/to/images/image.tif&JTL=4,0` and so on until you get an image).
 
 ###<a name="minZoomLevel" href="#minZoomLevel">minZoomLevel</a>###
 
 *    **Type**: integer
 *    **Mandatory**: No (defaults to 0)
 
-self note: would anything break if this were changed? figure that out. make sure to incorporate this setting as opposed to hard-setting it to 0.
+self note: would anything break if this were changed? figure that out.
 
 ###<a name="paddingPerPage" href="#paddingPerPage">paddingPerPage</a>###
 
@@ -167,12 +167,12 @@ These settings cannot be overridden upon instantiation. They are first declared/
 ###<a name="dimAfterZoom" href="#dimAfterZoom">dimAfterZoom</a>###
 
 *    **Type**: integer
-*    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of `settings.totalHeight` (self note: why is this a different variable again?)
+*    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of [`settings.totalHeight`](#totalHeight) (self note: why is this a different variable again?)
 
 ###<a name="dimBeforeZoom" href="#dimBeforeZoom">dimBeforeZoom</a>###
 
 *    **Type**: integer
-*    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of `settings.dimAfterZoom` after the scroll request has taken place
+*    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of [`settings.dimAfterZoom`](#dimAfterZoom) after the scroll request has taken place
 
 Holds the total height (including padding) of the item at the previous zoom.
 
@@ -188,7 +188,7 @@ If a double-click triggered the the most zoom, it will be true; otherwise, it wi
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to 0 after every ajax request
 
-Holds the first page visible in the viewport (i.e. appended to the DOM). Modified in [`attemptPageShow`](#attemptPageShow) and in [`attemptPageHide`](#attemptPageHide).
+Holds the index of the first page visible in the viewport (i.e. appended to the DOM). Modified in [`attemptPageShow`](#attemptPageShow) and in [`attemptPageHide`](#attemptPageHide).
 
 ###<a name="heightAbovePages" href="#heightAbovePages">heightAbovePages</a>###
 
@@ -230,7 +230,7 @@ Holds the first page visible in the viewport (i.e. appended to the DOM). Modifie
 *    **Type**: array
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest) with the contents of the `pgs` array returned from the JSON request
 
-An array holding the data for all the pages in this document. Each element in the array is an associative array (self note: is it really?) containing the following data:
+An array holding the data for all the pages in this document. Each element in the array contains the following data:
 
 *    `h`: The height of the image, in pixels, at the desired zoom level.
 *    `c`: The number of columns of 256x256 tiles in the image at the desired zoom level. For instance, if the width of the image were 200 pixels, the number of columns would be 1; if the width were 300 pixels, the number of columns would be 2.
@@ -255,7 +255,7 @@ The variable names are all fairly short to cut down on the amount of data transf
 *    **Type**: integer
 *    **Initialised in**: [`scrollAfterRequest()`](#scrollAfterRequest); set to 0
 
-Used for determining the direction of the scroll. First set in [`scrollAfterRequest`](#scrollAfterRequest) (so that it is set back to 0 after the initial load and each zoom event), but also modified in [`handleScroll()`](#handleScroll), where it is set to the current scroll.
+Used for determining the direction of the scroll. First set in [`scrollAfterRequest`](#scrollAfterRequest) (so that it is set back to 0 after the initial load and each zoom event), but also modified in [`handleScroll`](#handleScroll), where it is set to the current scroll.
 
 ###<a name="scrollSoFar" href="#scrollSoFar">scrollSoFar</a>###
 
@@ -307,7 +307,7 @@ Given a page number, it will check if that page is near the viewport or not, ret
 *    **Return type**: boolean
 *    **Called by**: [`appendPage(pageID)`](#appendPage), [`deletePage(pageID)`](#deletePage)
 
-Checks if a page has been appended to the DOM or not. Since diva.js uses virtual rendering techniques (later)
+Checks if a page has been appended to the DOM or not. Since diva.js uses virtual rendering techniques, all pages that have been appended to the DOM either are visible in the viewport or are very close to the edge, and vice versa. The actual check is done using the `length` property through a jQuery selector for the div with the ID corresponding to the pageID parameter - if the length is 0, then the function returns false; otherwise, it returns true.
 
 ###<a name="appendPage" href="#appendPage">appendPage(pageID)</a>###
 
@@ -345,7 +345,9 @@ A private helper function called by several others to check if the proposed page
 *    **Return type**: boolean
 *    **Called by**: [`attemptPageShow(pageID, direction)`](#attemptPageShow), [`attemptPageHide(pageID, direction)`](#attemptPageHide)
 
-Check if a page is above the viewport or not
+Checks if a page is above the viewport or not. Used when the user is scrolling down, in two ways:
+*    When called by [`attemptPageShow`](#attemptPageShow): If the page is above the viewport, then this page should not be shown but the next page should still be checked for viewport nearness. [`attemptPageShow`](#attemptPageShow) will thus recursively call itself with `pageID + 1` as the first parameter.
+*    When called by [`attemptPageHide`](#attemptPageHide): If the page is above the viewport, then the page should be deleted from the DOM. [`deletePage`](#deletePage) is then called with this `pageID` passed as a parameter, [`settings.firstPageLoaded`](#firstPageLoaded) is incremented to reflect the new "first page loaded" and [`attemptPageHide`](#attemptPageHide) will then recursively call itself with the new [`settings.firstPageLoaded`](#firstPageLoaded) passed as the `pageID`.
 
 ###<a name="belowViewport" href="#belowViewport">belowViewport(pageID)</a>###
 
@@ -354,7 +356,9 @@ Check if a page is above the viewport or not
 *    **Return type**: boolean
 *    **Called by**: [`attemptPageShow(pageID, direction)`](#attemptPageShow), [`attemptPageHide(pageID, direction)`](#attemptPageHide)
 
-Check if a page is below the viewport
+Checks if a page is below the viewport or not. Used when the user is scrolling up, in two ways:
+*    When called by [`attemptPageShow`](#attemptPageShow): If the page is below the viewport, then this page should not be shown but the next page should still be checked for viewport nearness. [`attemptPageShow`](#attemptPageShow) will thus recursively call itself with `pageID - 1` as the first parameter.
+*    When called by [`attemptPageHide`](#attemptPageHide): If the page is below the viewport, then the page should be deleted from the DOM. [`deletePage`](#deletePage) is then called with this `pageID` passed as a parameter, [`settings.lastPageLoaded`](#lastPageLoaded) is decremented to reflect the new "last page loaded" and [`attemptPageHide`](#attemptPageHide) will then recursively call itself with the new [`settings.lastPageLoaded`](#lastPageLoaded) passed as the `pageID`.
 
 ###<a name="setCurrentPage" href="#setCurrentPage">setCurrentPage(direction, pageID)</a>###
 
@@ -364,7 +368,7 @@ Check if a page is below the viewport
 *    **Return type**: N/A
 *    **Called by**: [`setCurrentPage`](#setCurrentPage) (recursively), [`attemptPageShow`](#attemptPageShow), [`gotoPage`](#gotoPage)
 
-This function determines the what the "current page" is, stores it in `settings.pageLoadedId`, then updates the "Current page" element to reflect the new current page (if it has changed). The "current page" is considered to be the first page whose top is below the viewport, *unless* the top of that page is below the middle of the viewport; in that case, the previous page is taken. If there are no pages with tops below the top of the viewport, the last page is taken as the current page. However, if the direction is set to 0, then the above is bypassed and the currentPage is set to be the optional pageID parameter.
+This function determines the what the "current page" is, stores it in [`settings.pageLoadedId`](#pageLoadedID), then updates the "Current page" element to reflect the new current page (if it has changed). The "current page" is considered to be the first page whose top is below the viewport, **unless** the top of that page is below the middle of the viewport; in that case, the previous page is taken. If there are no pages with tops below the top of the viewport, the last page is taken as the current page. However, if the direction is set to 0, then the above is bypassed and the current page is set to be the optional `pageID` parameter.
 
 ###<a name="attemptPageShow" href="#attemptPageShow">attemptPageShow(pageID, direction)</a>###
 
