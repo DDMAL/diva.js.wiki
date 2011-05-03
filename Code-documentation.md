@@ -366,7 +366,7 @@ Checks if a page is below the viewport or not. Used when the user is scrolling u
     *    **direction**: The direction in which the user is scrolling. Can be 1, 0, or 1. A +1 indicates that the user is scrolling down; a -1 indicates that the user is scrolling up; and a 0 is used to bypass the check to determine the current page (when called by gotoPage).
     *    **pageID**: optional argument; only used when direction is 0. Used when this function is called by gotoPage to set the current page directly.
 *    **Return type**: N/A
-*    **Called by**: [`setCurrentPage`](#setCurrentPage) (recursively), [`attemptPageShow`](#attemptPageShow), [`gotoPage`](#gotoPage)
+*    **Called by**: [`setCurrentPage(direction, pageID)`](#setCurrentPage) (recursively), [`attemptPageShow(pageID, direction)`](#attemptPageShow), [`gotoPage(pageID)`](#gotoPage)
 
 This function determines the what the "current page" is, stores it in [`settings.pageLoadedId`](#pageLoadedID), then updates the "Current page" element to reflect the new current page (if it has changed). The "current page" is considered to be the first page whose top is below the viewport, **unless** the top of that page is below the middle of the viewport; in that case, the previous page is taken. If there are no pages with tops below the top of the viewport, the last page is taken as the current page. However, if the direction is set to 0, then the above is bypassed and the current page is set to be the optional `pageID` parameter.
 
@@ -424,7 +424,7 @@ self note: distinguish between private and public functions in names somehow?
 
 *    **Parameters**: 0
 *    **Return type**: N/A
-*    **Called by**: [`initiateViewer`](#initiateViewer)
+*    **Called by**: [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer)
 
 if scrolling down:
 		page = next page
@@ -452,7 +452,7 @@ first save the horizontal and vertical offsets before the zoom
 
 *    **Parameters**: 1
     *    **pageID**: The index, in the array of pages, of the page to jump to.
-*    **Return type**: boolean (CHANGE IT TO BOOLEAN OKAY)
+*    **Return type**: boolean
 *    **Called by**: [`createGotoPage()`](#createGotoPage)
 
 Returns true if we can jump to that page; else (in the case of an invalid or out of range page ID) return false.
@@ -505,3 +505,16 @@ Order in which functions are called
 -----------------------------------
 
 May be useful if you need to add/modify something or if something is going wrong somewhere in the chain and you can't figure out where.
+
+**diagram?**
+
+init --> createZoomer, createGotoPage (and the related event handlers - gotoPage, handleZoom)
+initiateViewer --> ajaxRequest, handleScroll (event handler), handleDoubleClick (event handler)
+ajaxRequest --> nearViewport ... appendPage, scrollAfterRequest
+appendPage --> isPageLoaded
+handleScroll --> adjustPages
+adjustPages --> attemptPageShow, setCurrentPage, attemptPageHide
+attemptPageShow --> inRange ... (nearViewport ... appendPage) | (aboveViewport ... attemptPageShow) , attemptPageShow | inRange ... (nearViewport ... appendPage) | (belowViewport ... attemptPageShow)
+attemptPageHide --> inRange ... aboveViewport ... deletePage, attemptPageHide (or the same with below viewport, depending on direction)
+handleZoom --> ajaxRequest
+gotoPage --> inRange ... setCurrentPage
