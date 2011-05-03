@@ -314,13 +314,11 @@ Checks if a page has been appended to the DOM or not. Since diva.js uses virtual
 *    **Parameters**: 1
     *    **pageID**: The index, in the array of pages, of the page to append
 *    **Return type**: N/A
-*    **Called by**: [`attemptPageShow(pageID, direction)`](#attemptPageShow), [`ajaxRequest(zoomLevel)`](#attemptPageShow)
+*    **Called by**: [`attemptPageShow(pageID, direction)`](#attemptPageShow), [`ajaxRequest(zoomLevel)`](#ajaxRequest)
 
-If the page is not present in the document body (determined by calling [`isPageLoaded`](#isPageLoaded)), then this function will create a div with an ID of `page-n` where `n` is the index, in the array of pages, of the page to append. This is done using an array as a string builder instead of string concatenation (with `push()` instead of `+`) to improve speed. Within the page div ...
+If the page is not present in the document body (determined by calling [`isPageLoaded`](#isPageLoaded)), then this function will create a div with an ID of `page-n` where `n` is the index, in the array of pages, of the page to append.  First, the left offset of the page div is calculated based on the width of the page as well as the maximum width amongst all the pages (see in-code calculations and comments for details). Within the page div, each tile in the image is looped through, and the corresponding left and top offsets calculated; the div for that tile is then added to the string to be appended. This is done using an array as a string builder instead of string concatenation (with `push()` instead of `+`) to improve speed. Each page is positioned absolutely, as is each tile within each page.
 
-More on this - absolute positioning, left/top offsets, looping through each tile, etc
-
-The div is then appended directly to the document body.
+The div is then appended directly to the document body. Note that this function is only called when it has been previously determined that the page is near the viewport (within the calling function).
 
 ###<a name="deletePage" href="#deletePage">deletePage(pageID)</a>###
 
@@ -410,20 +408,13 @@ To take care of vertical and horizontal scrolling after an ajax request. if it's
 *    **Parameters**: 1
     *    **zoomLevel**: An integer, between 0, the minimum, and 5, the maximum (inclusive), corresponding to the desired level of zoom. (self note: max is 5 by default, but for some images with lower resolutions, the max is less than 5)
 *    **Return type**: N/A
-*    **Called by**: [`handleZoom(zoomLevel)`](#handleZoom), [`handleDoubleClick`](#handleDoubleClick), [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer)
+*    **Called by**: [`handleZoom(zoomLevel)`](#handleZoom), [`handleDoubleClick(event, viewer)`](#handleDoubleClick), [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer)
+
+This function is called upon both the initial page load (with the zoom level used being the default zoom level, as set in [`settings.zoomLevel`](#zoomLevel) and each zoom event (either through the zoom slider or double-clicking). It firsts changes some of the settings based on the data returned from the request (the max width, the number of pages, the height above each page, etc), then loops through the first few pages that should be visible in the viewport and appends them to the DOM. Then, after the initial pages are loaded, it calls [`scrollAfterRequest`](#scrollAfterRequest) to scroll the user to the proper place. If the request was triggered by a zoom slider event, then this place is calculated based on the user's position in the document at the previous zoom; if it was triggered by a double-click event, then the coordinates of the double-click event are used to determine the new center of the viewport. Otherwise, if this is the initial page load, then the user is only scrolled horizontally (so that the pages are centered in the viewport).
+
+See the [relevant section in the development notes](Development-notes#ajax-request) for the data that is being returned from each AJAX request.
 
 self note: distinguish between private and public functions in names somehow?
-
-*    if you want it to get a different item, just send it a different item ID
-*    called upon initial page load (zoomLevel = default then), OR zoom
-*    sets all the setting stuff
-*    go through each page in the array
-    *    call loadPage on each page (using the array index for pages[], starts at 0)
-    *    set the heightAbovePage (the associative array or hash or dictionary or whatever)
-    *    starts indexing at 0, so remember that
-    *    include pagePadding (use settings.pagePadding)
-    *    figure out the horizontal and vertical offset
-    *    use the offsets before the zoom (may be 0, if this is initial load)
 
 ###<a name="handleScroll" href="#handleScroll">handleScroll()</a>###
 
