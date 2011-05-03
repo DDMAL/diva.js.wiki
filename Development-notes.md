@@ -13,7 +13,7 @@ The console is a great developer's tool - just do `console.log("Testing to see i
 
 ### Same-origin policy for AJAX requests ###
 
-In general, the AJAX request needs to be made within the same domain. For instance, if your document viewer is located at http://www.yourdomain.com/viewer.php, then the JSON-outputting script must also be on the http://www.yourdomain.com domain. There are, however, workarounds for this. For instance, the use of proxy_pass (within your webserver) to proxy all requests for a certain URI (for example, /ajax/) to a different domain should generally work. Other workarounds are possible as well and will be provided later (for those who don't have the viewer client and the script returning the image data on the same server/port). The use of a JSONP callback was also considered but then dropped because it led to truncating data, which broke the viewer. 
+In general, the AJAX request needs to be made within the same domain. For instance, if your document viewer is located at `http://www.yourdomain.com/viewer.php`, then the JSON-outputting script must also be on the `http://www.yourdomain.com` domain. There are, however, workarounds for this. For instance, the use of proxy_pass (within your webserver) to proxy all requests for a certain URI (for example, /ajax/) to a different domain should generally work. Other workarounds are possible as well and will be provided later (for those who don't have the viewer client and the script returning the image data on the same server/port). The use of a JSONP callback was also considered but then dropped because it led to truncating data, which broke the viewer. 
 
 ### DragScrollable plugin ###
 
@@ -23,14 +23,14 @@ To make only the selected element drag-scrollable, set `acceptPropagatedEvents` 
 
 As is obvious from the name, AJAX requests are asynchronous. That means that anything that depends on the request being complete has to be put in the success callback function. For instance, if one wanted to append something to the document (e.g. put an image at the very end of the document) it would have to be put in the success function, probably near the end. If one were to do something like this
 
-````javascript
+```javascript
 ajaxRequest(2); // call the AJAX request with zoom 2
 doSomethingAfterAjaxRequest(); // call a random method after the AJAX request (not really)
-````
+```
 
 then `doSomethingAfterAjaxRequest()` will probably be executed before the AJAX request is even complete, which is not the intended behaviour. Instead, one could do this:
 
-````javascript
+```javascript
 var ajaxRequest = function(zoomLevel) {
     $.ajax({
         ...
@@ -40,14 +40,12 @@ var ajaxRequest = function(zoomLevel) {
         }
     });
 };
-````
+```
 
 ### Extending the jQuery namespace ###
 
 In order to write individual methods for diva.js without having to either pollute jQuery's plugin namespace or accept method calls through the first parameter of the plugin call, a template from [Virgen Technologies - Building an Object-Oriented jQuery plugin] was used. This way, the methods and variables are not global, but are still easily accessible. See the link for more information.
-
 <a name="ajax-request"></a>
-
 ### Data received through AJAX request ###
 
 The following data is returned through each AJAX request:
