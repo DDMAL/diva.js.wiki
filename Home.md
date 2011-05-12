@@ -11,29 +11,29 @@ TABLE OF CONTENTS
 
 <a name="what-is-this" href="#what-is-this">What is this?</a>
 -------------
-Diva.js (Document Image Viewer with AJAX) is a Javascript frontend for viewing documents, designed to work with digital libraries to present multi-page documents as a single, continuous item. Only the pages that are being viewed at any given time are actually shown to the user, with the rest appended as necessary, ensuring efficient memory usage and high loading speeds. It uses the jQuery Javascript library, along with one jQuery plugin and the jQuery UI. This package also includes instructions on how to get the backend set up, which consists of an IIPImage server to serve the images, and either a Django app or a PHP script to serve the image data.
+Diva.js (Document Image Viewer with AJAX) is a Javascript frontend for viewing documents, designed to work with digital libraries to present multi-page documents as a single, continuous item. Only the pages that are being viewed at any given time are actually shown to the user, with the rest appended as necessary, ensuring efficient memory usage and high loading speeds. It uses the jQuery Javascript library, along with one jQuery plugin and the jQuery UI. This package also includes installation instructions for the backend, which consists of an IIPImage server to serve the images, and a PHP script to serve the image data.
 
 <a name="usage-instructions" href="#usage-instructions">Usage instructions</a>
 ------------------
 1.	Go to a page with a document viewer serving up a specific document. [See here for an example.](http://petrucci.musiclibs.net:9002/index.html)
-2.	To browse through the pages, simply scroll up or down, using the scrollbar or the scrollwheel on your mouse.
+2.	To browse through the pages, simply scroll up or down, using the scrollbar or the scrollwheel on your mouse. The page up and page down keys will also work.
 3.	To zoom in and out, move the slider to the left or right.
 	*	If the page is currently centered in the viewport, it will attempt to preserve the centered area.
 	*	If the page is not centered, it will attempt to keep the left edge in the same area.
-4.	To zoom in on a specific part of the part, double-click that region.
+4.	To zoom in on a specific part of the document, double-click that region.
 	*	That region will then be centered in the viewport.
-	*	To zoom out, simply hold the alt-key while double-clicking.
+	*	To zoom out, simply hold the control-key while double-clicking.
 5. To go to a specific page, enter that page number in the text box, and press "Go".
-	*	If that page does not exist in the document (i.e. greater than the number of pages, or below 1), it will error
+	*	If that page does not exist in the document (i.e. greater than the number of pages, or below 1), it will display an error message
+
+This document viewer can also be viewed on the iPad (or possibly iPhone - later) - see [[iPad usage instructions]].
 
 <a name="setup-and-installation" href="wiki/Installation">Setup and installation</a>
 ----------------------
 *	A server with [IIPImage](http://iipimage.sourceforge.net/) installed will host and serve the images (i.e. the pages of the document)
 	*	The images must be hosted on this server, in pyramidal TIFF format
-*	Another server (it could be the same one) will serve JSON data (information about the images)
-	*	By default, this will be through a [Django](http://www.djangoproject.com) application (already written)
-	*	However, a PHP script to do the same is also provided if Django is not available
-*	The javascript viewer, optimally located on the same server, will serve as the frontend
+*	Another server (it could be the same one) will serve JSON data (information about the images) using the PHP script provided
+*	The javascript viewer, optimally located on the same server as the PHP script, will serve as the frontend
 	* 	Through an AJAX call to the page serving JSON data, it will gather the information
 	*	Then it will process the information and display the images
 	*	There should probably be a different (dynamically-generated) page for each document you want to show
