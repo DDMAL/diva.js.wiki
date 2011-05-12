@@ -58,12 +58,12 @@ The following data is returned through each AJAX request:
 
 *    `item_title`: The title of the document. Displayed at the top of the page.
 *    `dims`: An array holding information related to the dimensions of the document. Contains the following information:
-*        `a_hei`: The average height of all the images. Not sure why this is necessary.
-*        `a_wid`: The average width of all the images. Not sure why this is necessary either.
-*        `mx_h`: The maximum height among all the images. Not actually used.
-*        `mx_w`: The maximum width among all the images. Necessary for calculating left offsets for each page (i.e. left and right padding).
-*        `t_hei`: The total height of all the images stacked together, vertically. Necessary for calculating the total height of the containing element.
-*        `t_wid`: The total width of all the images stacked together, horizontally. Not used at the moment but will be used once there is an option to switch orientation.
+    *    `a_hei`: The average height of all the images. Not sure why this is necessary.
+    *    `a_wid`: The average width of all the images. Not sure why this is necessary either.
+    *    `mx_h`: The maximum height among all the images. Not actually used.
+    *    `mx_w`: The maximum width among all the images. Necessary for calculating left offsets for each page (i.e. left and right padding).
+    *    `t_hei`: The total height of all the images stacked together, vertically. Necessary for calculating the total height of the containing element.
+    *    `t_wid`: The total width of all the images stacked together, horizontally. Not used at the moment but will be used once there is an option to switch orientation.
 *    `pgs`: An array holding the data for all the pages in the document. See the explanation for the `pages` array in the [code documentation](Code documentation#pages) for more.
 
 The contents of the `pgs` array should be sorted chronologically - based on their filename - prior to the request, and returned in a sorted order, so that the user doesn't have to wait for it to be dynamically sorted.
