@@ -1,15 +1,25 @@
 A more thorough documentation of the individual functions and sections of the code.
 
 *    [Overrideable settings](#overrideable-settings)
+    *    [`automaticTitle`](#automaticTitle)
     *    [`backendServer`](#backendServer)
     *    [`gotoPage`](#gotoPage)
     *    [`iipServerBaseUrl`](#iipServerBaseUrl)
+    *    [`jump`](#jump)
     *    [`maxZoomLevel`](#maxZoomLevel)
     *    [`minZoomLevel`](#minZoomLevel)
     *    [`paddingPerPage`](#paddingPerPage)
+    *    [`scroll`](#scroll)
+    *    [`scrollBySpace`](#scrollBySpace)
+    *    [`scrollByKeys`](#scrollByKeys)
+    *    [`scrollDown`](#scrollDown)
+    *    [`scrollUp`](#scrollUp)
     *    [`tileHeight`](#tileHeight)
     *    [`tileWidth`](#tileWidth)
+    *    [`zoom`](#zoom)
+    *    [`zoomIn`](#zoomIn)
     *    [`zoomLevel`](#zoomLevel)
+    *    [`zoomOut`](#zoomOut)
     *    [`zoomSlider`](#zoomSlider)
 *    [Non-overrideable settings](#non-overrideable-settings)
     *    [`centerX`](#centerX)
@@ -17,9 +27,11 @@ A more thorough documentation of the individual functions and sections of the co
     *    [`dimAfterZoom`](#dimAfterZoom)
     *    [`dimBeforeZoom`](#dimBeforeZoom)
     *    [`doubleClick`](#doubleClick)
+    *    [`elementSelector`](#elementSelector)
     *    [`firstPageLoaded`](#firstPageLoaded)
     *    [`heightAbovePages`](#heightAbovePages)
     *    [`horizontalOffset`](#horizontalOffset)
+    *    [`itemTitle`](#itemTitle)
     *    [`lastPageLoaded`](#lastPageLoaded)
     *    [`maxHeight`](#maxHeight)
     *    [`maxWidth`](#maxWidth)
@@ -50,13 +62,18 @@ A more thorough documentation of the individual functions and sections of the co
     *    [`ajaxRequest(zoomLevel)`](#ajaxRequest)
     *    [`handleScroll()`](#handleScroll)
     *    [`handleZoom(zoomLevel)`](#handleZoom)
-    *    [`gotoPage(pageID)`](#gotoPage)
+    *    [`handleZoomSlide(zoomLevel)`](#handleZoomSlide)
+    *    [`gotoPage(pageNumber)`](#gotoPage)
     *    [`handleDoubleClick(event, viewer)`](#handleDoubleClick)
+    *    [`blockMove(event)`](#blockMove)
+    *    [`scale(event)`](#scale)
+    *    [`initiateViewer()`](#initiateViewer)
     *    [`createZoomer()`](#createZoomer)
     *    [`createGotoPage()`](#createGotoPage)
     *    [`init()`](#init)
 *    [Public functions](#public-functions)
-    *    [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer)
+    *    [`getItemTitle()`](#getItemTitle)
+    *    [`gotoPage(pageNumber)`](#gotoPage)
 *    [Order in which functions are called](#order)
 
 <a name="overrideable-settings"></a>
@@ -69,83 +86,205 @@ These are settings that can be specified by the user in the file (HTML, PHP, etc
 ```javascript
 $('#documentpanel').diva({
     // ...
-    settingName = 'Blah blah',
-    anotherSettingName = 'Blah blah blah',
+    settingName: 'Blah blah',
+    anotherSettingName: 'Blah blah blah',
     // ...
 });
 ```
 
 These settings are all referenced in the form `settings.variableName`; for instance, to access or change the `paddingPerPage`, use `settings.paddingPerPage`.
+<a name="automaticTitle"></a>
+###automaticTitle###
 
-###<a name="backendServer" href="#backendServer">backendServer</a>###
+*   **Type**: boolean
+*   **Mandatory**: no (defaults to true)
+
+If set to true, a div element with id `diva-title` will be created as the first child of the wrapper element (the element that the document viewer is created upon), and that div will contain the title of the document. This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the [`getItemTitle()`](#getItemTitle) method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting `#diva-title`.
+<a name="backendServer"></a>
+###backendServer###
 
 *   **Type**: string
 *   **Mandatory**: Yes
 
-The address to the script serving up the JSON data. Format: `backendServer: "http://www.yourdomain.com/django/ajax/item-id/",`
-
-###<a name="gotoPage" href="#gotoPage">gotoPage</a>###
+The address to the script serving up the JSON data. Format:
+```javascript
+    backendServer: "http://www.yourdomain.com/divaserve.php?d=[image directory]",
+```
+<a name="gotoPage"></a>
+###gotoPage###
 
 *    **Type**: boolean
 *    **Mandatory**: No (defaults to true)
 
-Set to true if you want a "Jump to page" input field, where the user can enter the page number they want to jump directly to.
-
-###<a name="iipServerBaseUrl" href="#iipServerBaseUrl">iipServerBaseUrl</a>###
+Set to true if you want a "Go to page" input field, where the user can enter the page number they want to jump directly to.
+<a name="iipServerBaseUrl"></a>
+###iipServerBaseUrl###
 
 *    **Type**: string
 *    **Mandatory**: Yes
 
-The address to the IIPImage server script, along with the absolute path to the directory the images are stored in. Format: `iipServerBaseUrl: "http://www.yourdomain.com/path-to-cgi-directory/iipsrv-script-name?FIF=/path/to/images/",`
+The address to the IIPImage server script, along with the absolute path to the directory the images are stored in. Format:
+```javascript
+    iipServerBaseUrl: "http://www.yourdomain.com/path-to-cgi-directory/iipsrv-script-name?FIF=/path/to/images/",
+```
+<a name="jump"></a>
+###jump###
 
-###<a name="maxZoomLevel" href="#maxZoomLevel">maxZoomLevel</a>###
+*   **Type**: function
+*   **Mandatory**: No (defaults to null)
+
+A callback function that will be executed each time the user attempts to go straight to a page using the "Go to page" box. Should be wrapped in an anonymous function that takes the desired page number as the parameter (optional). Will only be used if [`gotoPage`](#gotoPage) is set to true. Format:
+```javascript
+    jump: function(desiredPageNumber) {
+        doSomething(desiredPageNumber);
+        doSomethingElse();
+    },
+```
+<a name="maxZoomLevel"></a>
+###maxZoomLevel###
 
 *    **Type**: integer
-*    **Mandatory**: No (defaults to 5)
+*    **Mandatory**: No (defaults to the max zoom of the images, as obtained through the AJAX request)
 
-Although this setting is not mandatory, it's a good idea to be aware of the maximum zoom level for the document you're using. Some images have a lower maximum zoom level, and it is important to set the correct one. Typically, it will be 5, but there are situations in which this is not the case; you can check this by accessing `http://www.yourdomain.com/path-to-cgi-directory/iipsrv-script-name?FIF=/path/to/images/image.tif&JTL=5,0`. If an image is displayed, then that image (and presumably the rest of the images comprising the document, assuming similar image dimensions) has a maximum zoom level of 5; if no image is displayed, then the maximum zoom level is lower (the specific max zoom can be determined by accessing `http://www.yourdomain.com/path-to-cgi-directory/iipsrv-script-name?FIF=/path/to/images/image.tif&JTL=4,0` and so on until you get an image).
-
-###<a name="minZoomLevel" href="#minZoomLevel">minZoomLevel</a>###
+You only need to change this if you want to limit the number of times users can zoom in. It is not recommended that you change this unless you know what the maximum zoom level is for the document you will be showing, as setting to above the maximum zoom level will have undesired results.
+<a name="minZoomLevel"></a>
+###minZoomLevel###
 
 *    **Type**: integer
 *    **Mandatory**: No (defaults to 0)
 
-self note: would anything break if this were changed? figure that out.
-
-###<a name="paddingPerPage" href="#paddingPerPage">paddingPerPage</a>###
+You only need to change this if you want to limit the number of times users can zoom out. Make sure that this value is lower than (or equal to, if you want to prevent zooming entirely) that for [`maxZoomLevel`](#maxZoomLevel).
+<a name="paddingPerPage"></a>
+###paddingPerPage###
 
 *    **Type**: integer
 *    **Mandatory**: No (defaults to 40)
 
-Padding between pages and on the sides (minimum padding, in that case).
+The pixels of padding between pages and on the sides of pages. If the width of the pages is sufficiently smaller than the width of the document viewer, then the width will vary; however, this setting will always dictate the minimum width.
+<a name="scroll"></a>
+###scroll###
 
-###<a name="tileHeight" href="#tileHeight">tileHeight</a>###
+*   **Type**: function
+*   **Mandatory**: No (defaults to null)
+
+A callback function that will be executed whenever a scroll event is fired within the document viewer. Scroll events occur when the user scrolls through the documents by any method, including the page up/down keys (if `scrollByKeys` is enabled), the scrollbar, and the mousewheel; a scroll event is also fired after each zoom and when the user attempts to jump to a specific page. Note that this function will be executed for every scroll event, regardless of whether the user is scrolling up or down; if it is necessary to distinguish between the two, you can assign callback functions to [`scrollUp`](#scrollUp) and [`scrollDown`](#scrollDown) instead.
+
+Wrap the function call(s) and/or steps in an anonymous function, in the following format:
+```javascript
+    scroll: function() {
+        doSomething();
+        doSomethingElse();
+    },
+```
+<a name="scrollBySpace"></a>
+###scrollBySpace###
+
+*   **Type**: boolean
+*   **Mandatory**: No (defaults to false)
+
+If set to true, the user can scroll down through the document by pressing the space key anywhere on the page. Set to false initially to prevent interference with possible search bars or input boxes.
+<a name="scrollByKeys"></a>
+###scrollByKeys###
+
+*   **Type**: boolean
+*   **Mandatory**: No (defaults to true)
+
+If set to true, the user can scroll down through the document by pressing the page up and page down keys anywhere on the page. This overrides the default page up/down key behaviour of scrolling the entire document, and can be disabled if desired.
+<a name="scrollDown"></a>
+###scrollDown###
+
+*   **Type**: function
+*   **Mandatory**: No (defaults to null)
+
+A callback function that is only executed when a user scrolls down. Format:
+```javascript
+    scrollDown: function() {
+        doSomething();
+        doSomethingElse();
+    },
+```
+<a name="scrollUp"></a>
+###scrollUp###
+
+*   **Type**: function
+*   **Mandatory**: No (defaults to null)
+
+A callback function that is only executed when a user scrolls up. Format:
+```javascript
+    scrollUp: function() {
+        doSomething();
+        doSomethingElse();
+    },
+```
+<a name="tileHeight"></a>
+###tileHeight###
 
 *    **Type**: integer
 *    **Mandatory**: No (defaults to 256)
 
 The height of the tiles, in pixels. Usually tiles are 256x256, but if you have nonstandard tile sizes then you can change this.
-
-###<a name="tileWidth" href="#tileWidth">tileWidth</a>###
+<a name="tileWidth"></a>
+###tileWidth###
 
 *    **Type**: integer
 *    **Mandatory**: No (defaults to 256)
 
 The width of the tiles, in pixels. Same as above.
+<a name="zoom"></a>
+###zoom###
 
-###<a name="zoomLevel" href="#zoomLevel">zoomLevel</a>###
+*   **Type**: function
+*   **Mandatory**: no (defaults to null)
+
+A callback function that is executed whenever a zoom event is fired on the document viewer. Such an event will be fired whenever the user moves the zoom slider, double-clicks to zoom in or out, or pinch-zooms on a touch device. The callback function should be wrapped in an anonymous function that takes the new zoom level as a parameter (if desired). If you need to distinguish between zooming in and zooming out, you can make use of `zoomIn` and `zoomOut` instead.
+
+Format:
+```javascript
+    zoom: function(newZoomLevel) {
+        doSomething(newZoomLevel);
+        doSomethingElse();
+    },
+```
+<a name="zoomIn"></a>
+###zoomIn###
+
+*   **Type**: function
+*   **Mandatory**: no (defaults to null)
+
+A callback function that is only executed when the user zooms in. Should be wrapped in an anonymous function that takes the new zoom level as a parameter (optional). Format:
+```javascript
+    zoomIn: function(newZoomLevel) {
+        doSomething(newZoomLevel);
+        doSomethingElse();
+    },
+```
+<a name="zoomLevel"></a>
+###zoomLevel###
 
 *    **Type**: integer
 *    **Mandatory**: No (defaults to 2)
 
-The initial zoom level. If the zoom slider has been enabled, then this is the value the zoom slider will show.
+The initial zoom level. If the zoom slider has been enabled, then this is the value the zoom slider will show. If you have changed the values for `minZoomLevel` and/or `maxZoomLevel` it is a good idea to check that this value lies within that range.
+<a name="zoomOut"></a>
+###zoomOut###
 
-###<a name="zoomSlider" href="#zoomSlider">zoomSlider</a>###
+*   **Type**: function
+*   **Mandatory**: no (defaults to null)
+
+A callback function that is only executed when the user zooms out. Should be wrapped in an anonymous function that takes the new zoom level as a parameter (optional). Format:
+```javascript
+    zoomOut: function(newZoomLevel) {
+        doSomething(newZoomLevel);
+        doSomethingElse();
+    },
+```
+<a name="zoomSlider"></a>
+###zoomSlider###
 
 *    **Type**: boolean
 *    **Mandatory**: No (defaults to true)
 
-Set to true if you want a zoom slider, set to false if you don't. If there is no zoom slider, then the user can still zoom in and out, but can only do it through double-clicking.
+Set to true if you want a zoom slider, set to false if you don't. If there is no zoom slider, then the user can still zoom in and out, but can only do it through double-clicking (or pinch-zooming on a touch device).
 
 <a name="non-overrideable-settings"></a>
 
