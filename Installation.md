@@ -12,8 +12,10 @@ What you'll need
 *	Some (probably scanned) images that you want to display using your document viewer
 *	Installation package for diva.js
 
-Steps
------
+<a name="setting-up-the-backend"></a>
+
+Setting up the backend
+----------------------
 
 1.	Download the IIPImage server installation package for the operating system the server you have shell access to runs, from the [IIPImage website](http://iipimage.sourceforge.net/download/#software).
 2.	SSH into the server. Find a way to install IIPImage. Instructions for Windows / .deb / compiling from source ? Instructions for different servers ? (Apache, nginx, etc) As a fastcgi module ?
@@ -33,7 +35,13 @@ Steps
 	
 	(or how/wherever your IIPImage server process is started) and see if the image is displayed properly. If it is, good, move on etc
 5.	Now test the PHP script to make sure that it's working (later)
-6.	Set up the viewer. Sample code later.
+
+<a name="configuring-the-frontend"></a>
+
+Configuring the frontend
+------------------------
+
+Sample code, options, callbacks, what you need to include, built-in iPad support, etc
 
 Alternatives
 ------------
