@@ -291,80 +291,121 @@ Set to true if you want a zoom slider, set to false if you don't. If there is no
 Non-overrideable settings
 -------------------------
 
-These settings cannot be overridden upon instantiation. They are first declared/initialised in the `globals` array. As above, these settings are all referenced in the form `settings.variableName`; for instance, to access or change the [`pages`](#pages) array, use `settings.pages`.
-
-###<a name="centerX" href="#centerX">centerX</a>###
-
-*    **Type**: integer
-*    **Initialised in**: [`scrollAfterRequest()`](#scrollAfterRequest); the x- and y- coordinates of the new center of the viewport are calculated only if the zoom event has been triggered by a double-click
-
-###<a name="centerY" href="#centerY">centerY</a>###
+These variables cannot be overridden upon instantiation. They are first declared/initialised in the `globals` array. As above, these settings are all referenced in the form `settings.variableName`; for instance, to access or change the [`pages`](#pages) array, use `settings.pages`.
+<a name="centerX"></a>
+###centerX###
 
 *    **Type**: integer
-*    **Initialised in**: [`scrollAfterRequest()`](#scrollAfterRequest); the x- and y- coordinates of the new center of the viewport are calculated only if the zoom event has been triggered by a double-click
+*    **Initialised in**: [`scrollAfterRequest()`](#scrollAfterRequest); the x- and y-coordinates of the new center of the viewport are calculated only if the zoom event has been triggered by a double-click
 
-###<a name="dimAfterZoom" href="#dimAfterZoom">dimAfterZoom</a>###
+The x-coordinate of the center of the viewport before the double-click event. Relative to the left edge of the document viewer.
+<a name="centerY"></a>
+###centerY###
 
 *    **Type**: integer
-*    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of [`settings.totalHeight`](#totalHeight) (self note: why is this a different variable again?)
+*    **Initialised in**: [`scrollAfterRequest()`](#scrollAfterRequest); the x- and y-coordinates of the new center of the viewport are calculated only if the zoom event has been triggered by a double-click
 
-###<a name="dimBeforeZoom" href="#dimBeforeZoom">dimBeforeZoom</a>###
+The y-coordinate of the center of the viewport before the double-click event. Relative to the top edge of the document viewer.
+<a name="dimAfterZoom"></a>
+###dimAfterZoom###
+
+*    **Type**: integer
+*    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of [`settings.totalHeight`](#totalHeight)
+
+Used for calculating the zoom change ratio.
+<a name="dimBeforeZoom"></a>
+###dimBeforeZoom###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of [`settings.dimAfterZoom`](#dimAfterZoom) after the scroll request has taken place
 
 Holds the total height (including padding) of the item at the previous zoom.
-
-###<a name="doubleClick" href="#doubleClick">doubleClick</a>###
+<a name="doubleClick"></a>
+###doubleClick###
 
 *    **Type**: boolean
 *    **Initialised in**: [`handleZoom(zoomLevel)`](#handleZoom) or [`handleDoubleClick(event, viewer)`](#handleDoubleClick); set to false in the former and true in the latter
 
-If a double-click triggered the the most zoom, it will be true; otherwise, it will be false.
+If a double-click triggered the the most zoom, it will be true; otherwise, it will be false. Set to false initially.
+<a name="elementSelector"></a>
+###elementSelector###
 
-###<a name="firstPageLoaded" href="#firstPageLoaded">firstPageLoaded</a>###
+*   **Type**: string
+*   **Initialised in**: [`init()`](#init); set to the ID of the element the document viewer was created upon, plus the # for easy selection. For example, if the document viewer was created like this:
+
+```javascript
+$('#documentviewer').diva({
+    ...
+    // settings go here
+    ...
+});
+```
+
+then `elementSelector` would hold `#documentviewer`. Note that the element should be a block element, most likely a div, and should be created before calling `diva()` on it, preferably as part of the original HTML document.
+<a name="firstPageLoaded"></a>
+###firstPageLoaded###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to 0 after every ajax request
 
 Holds the index of the first page visible in the viewport (i.e. appended to the DOM). Modified in [`attemptPageShow`](#attemptPageShow) and in [`attemptPageHide`](#attemptPageHide).
+<a name="firstAjaxRequest"></a>
+###firstAjaxRequest###
 
-###<a name="heightAbovePages" href="#heightAbovePages">heightAbovePages</a>###
+*   **Type**: boolean
+*   **Initialised in**: [`globals`]; set to true initially, and set to false after the first ajax request in [`ajaxRequest(zoomLevel)`](#ajaxRequest).
+
+<a name="heightAbovePages"></a>
+###heightAbovePages###
 
 *    **Type**: array
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); the height above each page is calculated when looping through the [`pages`](#pages) array.
 
-###<a name="horizontalOffset" href="#horizontalOffset">horizontalOffset</a>###
+<a name="horizontalOffset"></a>
+###horizontalOffset###
 
 *    **Type**: integer
 *    **Initialised in**: [`handleZoom(zoomLevel)`](#handleZoom); set to the current horizontal scroll from the left edge of the viewport (just before the user zooms in)
 
-###<a name="lastPageLoaded" href="#lastPageLoaded">lastPageLoaded</a>###
+<a name="itemTitle"></a>
+###itemTitle###
+
+*   **Type**: string
+*   **Initialised in**: [`ajaxRequest(zoomLevel`](#ajaxRequest); set to the title of the document, as indicated in the JSON response, after the first AJAX request only
+
+The title of the document. Used within a div of id `diva-title`. Can be retrieved using the public method [`getItemTitle()`](#getItemTitle).
+<a name="lastPageLoaded"></a>
+###lastPageLoaded###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest) while looping through the array of pages; set to the index of the last page that is near the viewport
 
-###<a name="maxHeight" href="#maxHeight">maxHeight</a>###
+<a name="maxHeight"></a>
+###maxHeight###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of the `mx_h` variable returned from the AJAX request
 
-###<a name="maxWidth" href="#maxWidth">maxWidth</a>###
+<a name="maxWidth"></a>
+###maxWidth###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of the `mx_w` variable returned from the AJAX request
 
-###<a name="numPages" href="#numPages">numPages</a>###
+<a name="numPages"></a>
+###numPages###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of `data.pgs.length` (i.e. the length of the array of pages returned from the AJAX request)
 
-###<a name="pageLoadedID" href="#pageLoadedID">pageLoadedID</a>###
+<a name="pageLoadedId"></a>
+###pageLoadedId###
 
 *    **Type**: integer
 *    **Initialised in**: [`setCurrentPage(direction, pageID)`](#setCurrentPage); set to the page that has been determined to be the current page (see the function's documentation for more on how that is determined)
 
-###<a name="pages" href="#pages">pages</a>###
+<a name="pages"></a>
+###pages###
 
 *    **Type**: array
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest) with the contents of the `pgs` array returned from the JSON request
@@ -376,54 +417,57 @@ An array holding the data for all the pages in this document. Each element in th
 *    `r`: The number of rows of 256x256 tiles in the image at the desired zoom level. See above, but with height.
 *    `fn`: The filename of the image (in .tif format) on the server, relative to the specified base url ([`iipServerBaseUrl`](#iipServerBaseUrl)). 
 *    `w`: The width of the image, in pixels, at the desired zoom level.
+*    `m_z`: The maximum zoom of the image.
 
 The variable names are all fairly short to cut down on the amount of data transferred in each request. 
-
-###<a name="panelHeight" href="#panelHeight">panelHeight</a>###
+<a name="panelHeight"></a>
+###panelHeight###
 
 *    **Type**: integer
 *    **Initialised in**: [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer); set to the height of the `outerdrag` element
 
-###<a name="panelWidth" href="#panelWidth">panelWidth</a>###
+<a name="panelWidth"></a>
+###panelWidth###
 
 *    **Type**: integer
 *    **Initialised in**: [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer); set to the width of the `outerdrag` element
 
-###<a name="prevVptTop" href="#prevVptTop">prevVptTop</a>###
+<a name="prevVptTop"></a>
+###prevVptTop###
 
 *    **Type**: integer
 *    **Initialised in**: [`scrollAfterRequest()`](#scrollAfterRequest); set to 0
 
 Used for determining the direction of the scroll. First set in [`scrollAfterRequest`](#scrollAfterRequest) (so that it is set back to 0 after the initial load and each zoom event), but also modified in [`handleScroll`](#handleScroll), where it is set to the current scroll.
-
-###<a name="scrollSoFar" href="#scrollSoFar">scrollSoFar</a>###
+<a name="scrollSoFar"></a>
+###scrollSoFar###
 
 *    **Type**: integer
 *    **Initialised in**: [`handleScroll()`](#handleScroll); set to the user's current vertical scroll, relative to the top of the `outerdrag` element
 
-###<a name="totalHeight" href="#totalHeight">totalHeight</a>###
+<a name="totalHeight"></a>
+###totalHeight###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the height of all the images stacked together, plus the padding between the pages
 
-self note: something is going wrong with the calculation somewhere
-
-###<a name="verticalOffset" href="#verticalOffset">verticalOffset</a>###
+<a name="verticalOffset"></a>
+###verticalOffset###
 
 *    **Type**: integer
 *    **Initialised in**: [`handleZoom(zoomLevel)`](#handleZoom); set to the current vertical scroll from the top of the viewport (just before the user zooms in)
 
-###<a name="viewerXOffset" href="#viewerXOffset">viewerXOffset</a>###
+<a name="viewerXOffset"></a>
+###viewerXOffset###
 
 *    **Type**: integer
-*    **Initialised in**: [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer); set within the jQuery `dblclick()` event handler to the offset from the left edge of the document
+*    **Initialised in**: [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer); set within the jQuery `dblclick()` event handler to the offset from the left edge of the document viewer to the left edge of the window
 
-###<a name="viewerYOffset" href="#viewerYOffset">viewerYOffset</a>###
+<a name="viewerYOffset"></a>
+###viewerYOffset###
 
 *    **Type**: integer
-*    **Initialised in**: [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer); set within the jQuery `dblclick()` event handler to the offset from the top of the document
-
-self note: offset from what, exactly?
+*    **Initialised in**: [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer); set within the jQuery `dblclick()` event handler to the offset from the top of the document viewer to the top of the window
 
 <a name="private-functions"></a>
 
