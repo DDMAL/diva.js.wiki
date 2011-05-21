@@ -1,7 +1,7 @@
 TABLE OF CONTENTS
 ----------------
 
-*    [What is this?](#what-is-this)
+*    [Description](#description)
 *    [Usage instructions](#usage-instructions)
 *    [Setup and installation](#setup-and-installation)
 *    [Process](#process)
@@ -9,13 +9,15 @@ TABLE OF CONTENTS
 *    [Bugs and development notes](#bugs-and-development-notes)
 *    [FAQs](#faqs)
 
-<a name="what-is-this" href="#what-is-this">What is this?</a>
+<a name="description"></a>
+Description
 -------------
-Diva.js (Document Image Viewer with AJAX) is a Javascript frontend for viewing documents, designed to work with digital libraries to present multi-page documents as a single, continuous item. Only the pages that are being viewed at any given time are actually shown to the user, with the rest appended as necessary, ensuring efficient memory usage and high loading speeds. It uses the jQuery Javascript library, along with one jQuery plugin and the jQuery UI. This package also includes installation instructions for the backend, which consists of an IIPImage server to serve the images, and a PHP script to serve the image data.
+Diva.js (Document Image Viewer with AJAX) is a Javascript frontend for viewing documents, designed to work with digital libraries to present multi-page documents as a single, continuous item. Only the pages that are being viewed at any given time are actually present in the document, with the rest appended as necessary, ensuring efficient memory usage and high loading speeds. Written as a jQuery plugin, diva.js requires the jQuery Javascript library, along with several jQuery plugins and the jQuery UI, all of which are included. On the backend, the images will be served by IIPImage server after processing, and the image information will be sent, in JSON format, through an AJAX request by a PHP script (also included).
 
-<a name="usage-instructions" href="#usage-instructions">Usage instructions</a>
+<a name="usage-instructions"></a>
+Usage instructions
 ------------------
-1.	Go to a page with a document viewer serving up a specific document. [See here for an example.](http://petrucci.musiclibs.net:9002/index.html)
+1.	Go to a page with a document viewer serving up a specific document.
 2.	To browse through the pages, simply scroll up or down, using the scrollbar or the scrollwheel on your mouse. The page up and page down keys will also work.
 3.	To zoom in and out, move the slider to the left or right.
 	*	If the page is currently centered in the viewport, it will attempt to preserve the centered area.
