@@ -25,7 +25,7 @@ Setting up the backend
 	
 	Note that while the output file (`1.tif` in this case) must have a `.tif` or `.ptif` extension, the rest of the filename can be whatever you wish. For more, see the ImageMagick manual (link?) The VIPS image processing suite can also be used, either using the VIPS GUI or the command line. Using the same example as above, you might run the following command:
 	
-		vips im\_vips2tiff test.jpg 1.tif:jpeg:75,tile:256x256,pyramid
+		vips im_vips2tiff test.jpg 1.tif:jpeg:75,tile:256x256,pyramid
 		
 	where `jpeg:75` is the level of compression (other options include `none` and `deflate`, but `jpeg` is recommended as `deflate` might not work with the Python Imaging Library and `none` results in uncompressed images. For more, see the VIPS manual (link?). It might be worthwhile to write a script to automate this process for each page in a document. For an example, [see this bash script](https://gist.github.com/968934#file_tile.sh).
 
