@@ -1,26 +1,28 @@
 A more thorough documentation of the individual functions and sections of the code.
 
 *    [Overrideable settings](#overrideable-settings)
-    *    [`automaticTitle`](#automaticTitle)
+    *    [`adaptivePadding`](#adaptivePadding)
     *    [`backendServer`](#backendServer)
-    *    [`gotoPage`](#gotoPage)
+    *    [`enableAutoTitle`](#enableAutoTitle)
+    *    [`enableFullscreen`](#enableFullscreen)
+    *    [`enableGotoPage`](#enableGotoPage)
+    *    [`enableKeyScroll`](#enableKeyScroll)
+    *    [`enableSpaceScroll`](#enableSpaceScroll)
+    *    [`enableZoomSlider`](#enableZoomSlider)
+    *    [`fixedPadding`](#fixedPadding)
     *    [`iipServerBaseUrl`](#iipServerBaseUrl)
-    *    [`jump`](#jump)
     *    [`maxZoomLevel`](#maxZoomLevel)
     *    [`minZoomLevel`](#minZoomLevel)
-    *    [`paddingPerPage`](#paddingPerPage)
-    *    [`scroll`](#scroll)
-    *    [`scrollBySpace`](#scrollBySpace)
-    *    [`scrollByKeys`](#scrollByKeys)
-    *    [`scrollDown`](#scrollDown)
-    *    [`scrollUp`](#scrollUp)
+    *    [`onJump`](#onJump)
+    *    [`onScroll`](#onScroll)
+    *    [`onScrollDown`](#onScrollDown)
+    *    [`onScrollUp`](#onScrollUp)
+    *    [`onZoom`](#onZoom)
+    *    [`onZoomIn`](#onZoomIn)
+    *    [`onZoomOut`](#onZoomOut)
     *    [`tileHeight`](#tileHeight)
     *    [`tileWidth`](#tileWidth)
-    *    [`zoom`](#zoom)
-    *    [`zoomIn`](#zoomIn)
     *    [`zoomLevel`](#zoomLevel)
-    *    [`zoomOut`](#zoomOut)
-    *    [`zoomSlider`](#zoomSlider)
 *    [Non-overrideable settings](#non-overrideable-settings)
     *    [`centerX`](#centerX)
     *    [`centerY`](#centerY)
@@ -31,6 +33,7 @@ A more thorough documentation of the individual functions and sections of the co
     *    [`firstPageLoaded`](#firstPageLoaded)
     *    [`heightAbovePages`](#heightAbovePages)
     *    [`horizontalOffset`](#horizontalOffset)
+    *    [`horizontalPadding`](#horizontalPadding)
     *    [`itemTitle`](#itemTitle)
     *    [`lastPageLoaded`](#lastPageLoaded)
     *    [`maxHeight`](#maxHeight)
@@ -44,19 +47,23 @@ A more thorough documentation of the individual functions and sections of the co
     *    [`scrollSoFar`](#scrollSoFar)
     *    [`totalHeight`](#totalHeight)
     *    [`verticalOffset`](#verticalOffset)
+    *    [`verticalPadding`](#verticalPadding)
     *    [`viewerXOffset`](#viewerXOffset)
     *    [`viewerYOffset`](#viewerYOffset)
 *    [Private functions](#private-functions)
-    *    [`nearViewport(pageID)`](#nearViewport)
-    *    [`isPageLoaded(pageID)`](#isPageLoaded)
-    *    [`appendPage(pageID)`](#appendPage)
-    *    [`deletePage(pageID)`](#deletePage)
-    *    [`inRange(pageID)`](#inRange)
-    *    [`aboveViewport(pageID)`](#aboveViewport)
-    *    [`belowViewport(pageID)`](#belowViewport)
-    *    [`setCurrentPage(pageID, direction)`](#setCurrentPage)
-    *    [`attemptPageShow(pageID, direction)`](#attemptPageShow)
-    *    [`attemptPageHide(pageID, direction)`](#attemptPageHide)
+    *    [`verticallyInViewport(pageIndex)`](#verticallyInViewport)
+    *    [`isPageLoaded(pageIndex)`](#isPageLoaded)
+    *    [`isPageVisible(pageIndex)`](#isPageVisible)
+    *    [`isTileVisible(pageIndex, tileRow, tileCol)`](#isTileVisible)
+    *    [`isTileLoaded(pageIndex, tileNumber)`](#isTileLoaded)
+    *    [`loadPage(pageIndex)`](#loadPage)
+    *    [`deletePage(pageIndex)`](#deletePage)
+    *    [`inRange(pageIndex)`](#inRange)
+    *    [`aboveViewport(pageIndex)`](#aboveViewport)
+    *    [`belowViewport(pageIndex)`](#belowViewport)
+    *    [`setCurrentPage(pageIndex, direction)`](#setCurrentPage)
+    *    [`attemptPageShow(pageIndex, direction)`](#attemptPageShow)
+    *    [`attemptPageHide(pageIndex, direction)`](#attemptPageHide)
     *    [`adjustPages(direction)`](#adjustPages)
     *    [`scrollAfterRequest()`](#scrollAfterRequest)
     *    [`ajaxRequest(zoomLevel)`](#ajaxRequest)
@@ -93,13 +100,13 @@ $('#documentpanel').diva({
 ```
 
 These settings are all referenced in the form `settings.variableName`; for instance, to access or change the `paddingPerPage`, use `settings.paddingPerPage`.
-<a name="automaticTitle"></a>
-###automaticTitle###
+<a name="adaptivePadding"></a>
+###adaptivePadding###
 
-*   **Type**: boolean
-*   **Mandatory**: no (defaults to true)
+*   **Type**: float
+*   **Mandatory**: no (defaults to 0.05)
 
-If set to true, a div element with id `diva-title` will be created as the first child of the wrapper element (the element that the document viewer is created upon), and that div will contain the title of the document. This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the [`getItemTitle()`](#getItemTitle) method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting `#diva-title`.
+A decimal, between 0 and 1, that determines the padding between pages (vertically) and around the edges of pages (horizontally) based on the average height and width of the pages in the document. For instance, if set to 0.05, horizontal padding will be 5% of the average width and vertical padding will be 5% of the average height. To disabled adaptive padding and instead used a fixed padding per page, set this to 0; the fixed padding per page can then be set in [`settings.fixedPadding`](#fixedPadding).
 <a name="backendServer"></a>
 ###backendServer###
 
@@ -110,13 +117,55 @@ The address to the script serving up the JSON data. Format:
 ```javascript
     backendServer: "http://www.yourdomain.com/divaserve.php?d=[image directory]",
 ```
-<a name="gotoPage"></a>
-###gotoPage###
+<a name="enableAutoTitle"></a>
+###enableAutoTitle###
+
+*   **Type**: boolean
+*   **Mandatory**: no (defaults to true)
+
+If set to true, a div element with id `diva-title` will be created as the first child of the wrapper element (the element that the document viewer is created upon), and that div will contain the title of the document. This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the [`getItemTitle()`](#getItemTitle) method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting `#diva-title`.
+<a name="enableFullscreen"></a>
+###enableFullscreen###
+
+*   **Type**: boolean
+*   **Mandatory**: no (defaults to true)
+
+Enable or disable fullscreen mode. Fullscreen mode can be toggled using an icon that appears, by default, in the top left corner of the document.
+<a name="enableGotoPage"></a>
+###enableGotoPage###
 
 *    **Type**: boolean
 *    **Mandatory**: No (defaults to true)
 
 Set to true if you want a "Go to page" input field, where the user can enter the page number they want to jump directly to.
+<a name="enableKeyScroll"></a>
+###enableKeyScroll###
+
+*   **Type**: boolean
+*   **Mandatory**: No (defaults to true)
+
+If set to true, the user can scroll down through the document by pressing the page up and page down keys anywhere on the page. This overrides the default page up/down key behaviour of scrolling the entire document, and can be disabled if desired.
+<a name="enableSpaceScroll"></a>
+###enableSpaceScroll###
+
+*   **Type**: boolean
+*   **Mandatory**: No (defaults to false)
+
+If set to true, the user can scroll down through the document by pressing the space key anywhere on the page. Set to false initially to prevent interference with possible search bars or input boxes.
+<a name="enableZoomSlider"></a>
+###enableZoomSlider###
+
+*    **Type**: boolean
+*    **Mandatory**: No (defaults to true)
+
+Set to true if you want a zoom slider, set to false if you don't. If there is no zoom slider, then the user can still zoom in and out, but can only do it through double-clicking (or pinch-zooming on a touch device).
+<a name="fixedPadding"></a>
+###fixedPadding###
+
+*   **Type**: integer
+*   **Mandatory**: No (defaults to 0)
+
+The number of pixels of padding between pages and on the left and right sides of pages. Only used if [`settings.adapativePadding`](#adpativePadding) is set to 0. If the width of the pages is sufficiently smaller than the width of the document viewer, then the width will vary; however, this setting will always dictate the minimum width.
 <a name="iipServerBaseUrl"></a>
 ###iipServerBaseUrl###
 
@@ -126,19 +175,6 @@ Set to true if you want a "Go to page" input field, where the user can enter the
 The address to the IIPImage server script, along with the absolute path to the directory the images are stored in. Format:
 ```javascript
     iipServerBaseUrl: "http://www.yourdomain.com/path-to-cgi-directory/iipsrv-script-name?FIF=/path/to/images/",
-```
-<a name="jump"></a>
-###jump###
-
-*   **Type**: function
-*   **Mandatory**: No (defaults to null)
-
-A callback function that will be executed each time the user attempts to go straight to a page using the "Go to page" box. Should be wrapped in an anonymous function that takes the desired page number as the parameter (optional). Will only be used if [`gotoPage`](#gotoPage) is set to true. Format:
-```javascript
-    jump: function(desiredPageNumber) {
-        doSomething(desiredPageNumber);
-        doSomethingElse();
-    },
 ```
 <a name="maxZoomLevel"></a>
 ###maxZoomLevel###
@@ -154,65 +190,98 @@ You only need to change this if you want to limit the number of times users can 
 *    **Mandatory**: No (defaults to 0)
 
 You only need to change this if you want to limit the number of times users can zoom out. Make sure that this value is lower than (or equal to, if you want to prevent zooming entirely) that for [`maxZoomLevel`](#maxZoomLevel).
-<a name="paddingPerPage"></a>
-###paddingPerPage###
-
-*    **Type**: integer
-*    **Mandatory**: No (defaults to 40)
-
-The pixels of padding between pages and on the sides of pages. If the width of the pages is sufficiently smaller than the width of the document viewer, then the width will vary; however, this setting will always dictate the minimum width.
-<a name="scroll"></a>
-###scroll###
+<a name="onJump"></a>
+###onJump###
 
 *   **Type**: function
 *   **Mandatory**: No (defaults to null)
 
-A callback function that will be executed whenever a scroll event is fired within the document viewer. Scroll events occur when the user scrolls through the documents by any method, including the page up/down keys (if `scrollByKeys` is enabled), the scrollbar, and the mousewheel; a scroll event is also fired after each zoom and when the user attempts to jump to a specific page. Note that this function will be executed for every scroll event, regardless of whether the user is scrolling up or down; if it is necessary to distinguish between the two, you can assign callback functions to [`scrollUp`](#scrollUp) and [`scrollDown`](#scrollDown) instead.
+A callback function that will be executed each time the user attempts to go straight to a page using the "Go to page" box. Should be wrapped in an anonymous function that takes the desired page number as the parameter (optional). Will only be used if [`gotoPage`](#gotoPage) is set to true. Format:
+```javascript
+    onJump: function(desiredPageNumber) {
+        doSomething(desiredPageNumber);
+        doSomethingElse();
+    },
+```
+<a name="onScroll"></a>
+###onScroll###
+
+*   **Type**: function
+*   **Mandatory**: No (defaults to null)
+
+A callback function that will be executed whenever a scroll event is fired within the document viewer. Scroll events occur when the user scrolls through the documents by any method, including the page up/down keys (if `settings.enableKeyScroll` is enabled), the scrollbar, and the mousewheel; a scroll event is also fired after each zoom and when the user attempts to jump to a specific page. Note that this function will be executed for every scroll event, regardless of whether the user is scrolling up or down; if it is necessary to distinguish between the two, you can assign callback functions to [`settings.onScrollUp`](#onScrollUp) and [`settings.onScrollDown`](#onScrollDown) instead.
 
 Wrap the function call(s) and/or steps in an anonymous function, in the following format:
 ```javascript
-    scroll: function() {
+    onScroll: function() {
         doSomething();
         doSomethingElse();
     },
 ```
-<a name="scrollBySpace"></a>
-###scrollBySpace###
-
-*   **Type**: boolean
-*   **Mandatory**: No (defaults to false)
-
-If set to true, the user can scroll down through the document by pressing the space key anywhere on the page. Set to false initially to prevent interference with possible search bars or input boxes.
-<a name="scrollByKeys"></a>
-###scrollByKeys###
-
-*   **Type**: boolean
-*   **Mandatory**: No (defaults to true)
-
-If set to true, the user can scroll down through the document by pressing the page up and page down keys anywhere on the page. This overrides the default page up/down key behaviour of scrolling the entire document, and can be disabled if desired.
-<a name="scrollDown"></a>
-###scrollDown###
+<a name="onScrollDown"></a>
+###onScrollDown###
 
 *   **Type**: function
 *   **Mandatory**: No (defaults to null)
 
 A callback function that is only executed when a user scrolls down. Format:
 ```javascript
-    scrollDown: function() {
+    onScrollDown: function() {
         doSomething();
         doSomethingElse();
     },
 ```
-<a name="scrollUp"></a>
-###scrollUp###
+<a name="onScrollUp"></a>
+###onScrollUp###
 
 *   **Type**: function
 *   **Mandatory**: No (defaults to null)
 
 A callback function that is only executed when a user scrolls up. Format:
 ```javascript
-    scrollUp: function() {
+    onScrollUp: function() {
         doSomething();
+        doSomethingElse();
+    },
+```
+<a name="onZoom"></a>
+###onZoom###
+
+*   **Type**: function
+*   **Mandatory**: no (defaults to null)
+
+A callback function that is executed whenever a zoom event is fired on the document viewer. Such an event will be fired whenever the user moves the zoom slider, double-clicks to zoom in or out, or pinch-zooms on a touch device. The callback function should be wrapped in an anonymous function that takes the new zoom level as a parameter (if desired). If you need to distinguish between zooming in and zooming out, you can make use of `settings.onZoomIn` and `settings.onZoomOut` instead.
+
+Format:
+```javascript
+    onZoom: function(newZoomLevel) {
+        doSomething(newZoomLevel);
+        doSomethingElse();
+    },
+```
+<a name="onZoomIn"></a>
+###onZoomIn###
+
+*   **Type**: function
+*   **Mandatory**: no (defaults to null)
+
+A callback function that is only executed when the user zooms in. Should be wrapped in an anonymous function that takes the new zoom level as a parameter (optional). Format:
+```javascript
+    onZoomIn: function(newZoomLevel) {
+        doSomething(newZoomLevel);
+        doSomethingElse();
+    },
+```
+<a name="onZoomOut"></a>
+###onZoomOut###
+
+*   **Type**: function
+*   **Mandatory**: no (defaults to null)
+
+A callback function that is only executed when the user zooms out. Should be wrapped in an anonymous function that takes the new zoom level as a parameter (optional). Format:
+```javascript
+    onZoomOut: function(newZoomLevel) {
+        doSomething(newZoomLevel);
         doSomethingElse();
     },
 ```
@@ -230,34 +299,6 @@ The height of the tiles, in pixels. Usually tiles are 256x256, but if you have n
 *    **Mandatory**: No (defaults to 256)
 
 The width of the tiles, in pixels. Same as above.
-<a name="zoom"></a>
-###zoom###
-
-*   **Type**: function
-*   **Mandatory**: no (defaults to null)
-
-A callback function that is executed whenever a zoom event is fired on the document viewer. Such an event will be fired whenever the user moves the zoom slider, double-clicks to zoom in or out, or pinch-zooms on a touch device. The callback function should be wrapped in an anonymous function that takes the new zoom level as a parameter (if desired). If you need to distinguish between zooming in and zooming out, you can make use of `zoomIn` and `zoomOut` instead.
-
-Format:
-```javascript
-    zoom: function(newZoomLevel) {
-        doSomething(newZoomLevel);
-        doSomethingElse();
-    },
-```
-<a name="zoomIn"></a>
-###zoomIn###
-
-*   **Type**: function
-*   **Mandatory**: no (defaults to null)
-
-A callback function that is only executed when the user zooms in. Should be wrapped in an anonymous function that takes the new zoom level as a parameter (optional). Format:
-```javascript
-    zoomIn: function(newZoomLevel) {
-        doSomething(newZoomLevel);
-        doSomethingElse();
-    },
-```
 <a name="zoomLevel"></a>
 ###zoomLevel###
 
@@ -265,26 +306,6 @@ A callback function that is only executed when the user zooms in. Should be wrap
 *    **Mandatory**: No (defaults to 2)
 
 The initial zoom level. If the zoom slider has been enabled, then this is the value the zoom slider will show. If you have changed the values for `minZoomLevel` and/or `maxZoomLevel` it is a good idea to check that this value lies within that range.
-<a name="zoomOut"></a>
-###zoomOut###
-
-*   **Type**: function
-*   **Mandatory**: no (defaults to null)
-
-A callback function that is only executed when the user zooms out. Should be wrapped in an anonymous function that takes the new zoom level as a parameter (optional). Format:
-```javascript
-    zoomOut: function(newZoomLevel) {
-        doSomething(newZoomLevel);
-        doSomethingElse();
-    },
-```
-<a name="zoomSlider"></a>
-###zoomSlider###
-
-*    **Type**: boolean
-*    **Mandatory**: No (defaults to true)
-
-Set to true if you want a zoom slider, set to false if you don't. If there is no zoom slider, then the user can still zoom in and out, but can only do it through double-clicking (or pinch-zooming on a touch device).
 
 <a name="non-overrideable-settings"></a>
 
@@ -354,19 +375,21 @@ Holds the index of the first page visible in the viewport (i.e. appended to the 
 
 *   **Type**: boolean
 *   **Initialised in**: [`globals`]; set to true initially, and set to false after the first ajax request in [`ajaxRequest(zoomLevel)`](#ajaxRequest).
-
 <a name="heightAbovePages"></a>
 ###heightAbovePages###
 
 *    **Type**: array
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); the height above each page is calculated when looping through the [`pages`](#pages) array.
-
 <a name="horizontalOffset"></a>
 ###horizontalOffset###
 
 *    **Type**: integer
 *    **Initialised in**: [`handleZoom(zoomLevel)`](#handleZoom); set to the current horizontal scroll from the left edge of the viewport (just before the user zooms in)
+<a name="horizontalPadding"></a>
+###horizontalPadding###
 
+*   **Type**: integer
+*   **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set after the first request to either the fixed padding or the calculated padding based on the average width and `settings.adaptivePadding`
 <a name="itemTitle"></a>
 ###itemTitle###
 
@@ -379,31 +402,26 @@ The title of the document. Used within a div of id `diva-title`. Can be retrieve
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest) while looping through the array of pages; set to the index of the last page that is near the viewport
-
 <a name="maxHeight"></a>
 ###maxHeight###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of the `mx_h` variable returned from the AJAX request
-
 <a name="maxWidth"></a>
 ###maxWidth###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of the `mx_w` variable returned from the AJAX request
-
 <a name="numPages"></a>
 ###numPages###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of `data.pgs.length` (i.e. the length of the array of pages returned from the AJAX request)
-
 <a name="pageLoadedId"></a>
 ###pageLoadedId###
 
 *    **Type**: integer
-*    **Initialised in**: [`setCurrentPage(direction, pageID)`](#setCurrentPage); set to the page that has been determined to be the current page (see the function's documentation for more on how that is determined)
-
+*    **Initialised in**: [`setCurrentPage(direction, pageIndex)`](#setCurrentPage); set to the page that has been determined to be the current page (see the function's documentation for more on how that is determined)
 <a name="pages"></a>
 ###pages###
 
@@ -425,13 +443,11 @@ The variable names are all fairly short to cut down on the amount of data transf
 
 *    **Type**: integer
 *    **Initialised in**: [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer); set to the height of the `outerdrag` element
-
 <a name="panelWidth"></a>
 ###panelWidth###
 
 *    **Type**: integer
 *    **Initialised in**: [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer); set to the width of the `outerdrag` element
-
 <a name="prevVptTop"></a>
 ###prevVptTop###
 
@@ -444,25 +460,26 @@ Used for determining the direction of the scroll. First set in [`scrollAfterRequ
 
 *    **Type**: integer
 *    **Initialised in**: [`handleScroll()`](#handleScroll); set to the user's current vertical scroll, relative to the top of the `outerdrag` element
-
 <a name="totalHeight"></a>
 ###totalHeight###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the height of all the images stacked together, plus the padding between the pages
-
 <a name="verticalOffset"></a>
 ###verticalOffset###
 
 *    **Type**: integer
 *    **Initialised in**: [`handleZoom(zoomLevel)`](#handleZoom); set to the current vertical scroll from the top of the viewport (just before the user zooms in)
+<a name="verticalPadding"></a>
+###verticalPadding###
 
+*   **Type**: integer
+*   **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set after the first request to either the fixed padding or the calculated padding based on the average height and `settings.adaptivePadding`
 <a name="viewerXOffset"></a>
 ###viewerXOffset###
 
 *    **Type**: integer
 *    **Initialised in**: [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer); set within the jQuery `dblclick()` event handler to the offset from the left edge of the document viewer to the left edge of the window
-
 <a name="viewerYOffset"></a>
 ###viewerYOffset###
 
@@ -474,102 +491,102 @@ Used for determining the direction of the scroll. First set in [`scrollAfterRequ
 Private functions
 -----------------
 
-###<a name="nearViewport" href="#nearViewport">nearViewport(pageID)</a>###
+###<a name="nearViewport" href="#nearViewport">nearViewport(pageIndex)</a>###
 
 *    **Parameters**: 1
-    *    **pageID**: The index, in the array of pages, of the page to check
+    *    **pageIndex**: The index, in the array of pages, of the page to check
 *    **Return type**: boolean
-*    **Called by**: [`attemptPageShow(pageID, direction)`](#attemptPageShow), [`ajaxRequest(zoomLevel)`](#attemptPageShow)
+*    **Called by**: [`attemptPageShow(pageIndex, direction)`](#attemptPageShow), [`ajaxRequest(zoomLevel)`](#attemptPageShow)
 
 Given a page number, it will check if that page is near the viewport or not, returning true if it is and false if it is not. Viewport-nearness is determined based on where the user is in the document (through the vertical scroll), and whether or not any part of the page (determined using the [`heightAbovePages`](#heightAbovePages) array) is within the viewport. This function is called on any page that is to be loaded, to ensure that it should be loaded - in particular, [`attemptPageShow`](#attemptPageShow) will call it on any page it attempts to show, and when [`ajaxRequest`](#ajaxRequest) loops through each page in the data array initially, it calls this function on each page to determine if it should be appended or not.
 
-###<a name="isPageLoaded" href="#isPageLoaded">isPageLoaded(pageID)</a>###
+###<a name="isPageLoaded" href="#isPageLoaded">isPageLoaded(pageIndex)</a>###
 
 *    **Parameters**: 1
-    *    **pageID**: The index, in the array of pages, of the page to check
+    *    **pageIndex**: The index, in the array of pages, of the page to check
 *    **Return type**: boolean
-*    **Called by**: [`appendPage(pageID)`](#appendPage), [`deletePage(pageID)`](#deletePage)
+*    **Called by**: [`appendPage(pageIndex)`](#appendPage), [`deletePage(pageIndex)`](#deletePage)
 
-Checks if a page has been appended to the DOM or not. Since diva.js uses virtual rendering techniques, all pages that have been appended to the DOM either are visible in the viewport or are very close to the edge, and vice versa. The actual check is done using the `length` property through a jQuery selector for the div with the ID corresponding to the pageID parameter - if the length is 0, then the function returns false; otherwise, it returns true.
+Checks if a page has been appended to the DOM or not. Since diva.js uses virtual rendering techniques, all pages that have been appended to the DOM either are visible in the viewport or are very close to the edge, and vice versa. The actual check is done using the `length` property through a jQuery selector for the div with the ID corresponding to the pageIndex parameter - if the length is 0, then the function returns false; otherwise, it returns true.
 
-###<a name="appendPage" href="#appendPage">appendPage(pageID)</a>###
+###<a name="appendPage" href="#appendPage">appendPage(pageIndex)</a>###
 
 *    **Parameters**: 1
-    *    **pageID**: The index, in the array of pages, of the page to append
+    *    **pageIndex**: The index, in the array of pages, of the page to append
 *    **Return type**: N/A
-*    **Called by**: [`attemptPageShow(pageID, direction)`](#attemptPageShow), [`ajaxRequest(zoomLevel)`](#ajaxRequest)
+*    **Called by**: [`attemptPageShow(pageIndex, direction)`](#attemptPageShow), [`ajaxRequest(zoomLevel)`](#ajaxRequest)
 
 If the page is not present in the document body (determined by calling [`isPageLoaded`](#isPageLoaded)), then this function will create a div with an ID of `page-n` where `n` is the index, in the array of pages, of the page to append.  First, the left offset of the page div is calculated based on the width of the page as well as the maximum width amongst all the pages (see in-code calculations and comments for details). Within the page div, each tile in the image is looped through, and the corresponding left and top offsets calculated; the div for that tile is then added to the string to be appended. This is done using an array as a string builder instead of string concatenation (with `push()` instead of `+`) to improve speed. Each page is positioned absolutely, as is each tile within each page.
 
 The div is then appended directly to the document body. Note that this function is only called when it has been previously determined that the page is near the viewport (within the calling function).
 
-###<a name="deletePage" href="#deletePage">deletePage(pageID)</a>###
+###<a name="deletePage" href="#deletePage">deletePage(pageIndex)</a>###
 
 *    **Parameters**: 1
-    *    **pageID**: The index, in the array of pages, of the page to append.
+    *    **pageIndex**: The index, in the array of pages, of the page to append.
 *    **Return type**: N/A
-*    **Called by**: [`attemptPageHide(pageID, direction)`](#attemptPageHide)
+*    **Called by**: [`attemptPageHide(pageIndex, direction)`](#attemptPageHide)
 
 If the page is present in the document body (determined by calling [`isPageLoaded`](#isPageLoaded)), then the div containing the page will be removed using jQuery's `remove()` function using the div's ID as a selector. Whether or not the page should be visible or not is determined in the calling function, [`attemptPageHide`](#attemptPageHide).
 
-###<a name="inRange" href="#inRange">inRange(pageID)</a>###
+###<a name="inRange" href="#inRange">inRange(pageIndex)</a>###
 
 *    **Parameters**: 1
-    *    **pageID**: An integer that may correspond to an index in the array of pages.
+    *    **pageIndex**: An integer that may correspond to an index in the array of pages.
 *    **Return type**: boolean
-*    **Called by**: [`attemptPageShow(pageID, direction)`](#attemptPageShow), [`attemptPageHide(pageID, direction)`](#attemptPageHide), [`gotoPage(pageID)`](#gotoPage)
+*    **Called by**: [`attemptPageShow(pageIndex, direction)`](#attemptPageShow), [`attemptPageHide(pageIndex, direction)`](#attemptPageHide), [`gotoPage(pageIndex)`](#gotoPage)
 
-A private helper function called by several others to check if the proposed pageID refers an index in the array of pages. Used for avoiding array index out of bounds errors and the like.
+A private helper function called by several others to check if the proposed pageIndex refers an index in the array of pages. Used for avoiding array index out of bounds errors and the like.
 
-###<a name="aboveViewport" href="#aboveViewport">aboveViewport(pageID)</a>###
+###<a name="aboveViewport" href="#aboveViewport">aboveViewport(pageIndex)</a>###
 
 *    **Parameters**: 1
-    *    **pageID**: The index, in the array of pages, of the page to check.
+    *    **pageIndex**: The index, in the array of pages, of the page to check.
 *    **Return type**: boolean
-*    **Called by**: [`attemptPageShow(pageID, direction)`](#attemptPageShow), [`attemptPageHide(pageID, direction)`](#attemptPageHide)
+*    **Called by**: [`attemptPageShow(pageIndex, direction)`](#attemptPageShow), [`attemptPageHide(pageIndex, direction)`](#attemptPageHide)
 
 Checks if a page is above the viewport or not. Used when the user is scrolling down, in two ways:
-*    When called by [`attemptPageShow`](#attemptPageShow): If the page is above the viewport, then this page should not be shown but the next page should still be checked for viewport nearness. [`attemptPageShow`](#attemptPageShow) will thus recursively call itself with `pageID + 1` as the first parameter.
-*    When called by [`attemptPageHide`](#attemptPageHide): If the page is above the viewport, then the page should be deleted from the DOM. [`deletePage`](#deletePage) is then called with this `pageID` passed as a parameter, [`settings.firstPageLoaded`](#firstPageLoaded) is incremented to reflect the new "first page loaded" and [`attemptPageHide`](#attemptPageHide) will then recursively call itself with the new [`settings.firstPageLoaded`](#firstPageLoaded) passed as the `pageID`.
+*    When called by [`attemptPageShow`](#attemptPageShow): If the page is above the viewport, then this page should not be shown but the next page should still be checked for viewport nearness. [`attemptPageShow`](#attemptPageShow) will thus recursively call itself with `pageIndex + 1` as the first parameter.
+*    When called by [`attemptPageHide`](#attemptPageHide): If the page is above the viewport, then the page should be deleted from the DOM. [`deletePage`](#deletePage) is then called with this `pageIndex` passed as a parameter, [`settings.firstPageLoaded`](#firstPageLoaded) is incremented to reflect the new "first page loaded" and [`attemptPageHide`](#attemptPageHide) will then recursively call itself with the new [`settings.firstPageLoaded`](#firstPageLoaded) passed as the `pageIndex`.
 
-###<a name="belowViewport" href="#belowViewport">belowViewport(pageID)</a>###
+###<a name="belowViewport" href="#belowViewport">belowViewport(pageIndex)</a>###
 
 *    **Parameters**: 1
-    *    **pageID**: The index, in the array of pages, of the page to check.
+    *    **pageIndex**: The index, in the array of pages, of the page to check.
 *    **Return type**: boolean
-*    **Called by**: [`attemptPageShow(pageID, direction)`](#attemptPageShow), [`attemptPageHide(pageID, direction)`](#attemptPageHide)
+*    **Called by**: [`attemptPageShow(pageIndex, direction)`](#attemptPageShow), [`attemptPageHide(pageIndex, direction)`](#attemptPageHide)
 
 Checks if a page is below the viewport or not. Used when the user is scrolling up, in two ways:
-*    When called by [`attemptPageShow`](#attemptPageShow): If the page is below the viewport, then this page should not be shown but the next page should still be checked for viewport nearness. [`attemptPageShow`](#attemptPageShow) will thus recursively call itself with `pageID - 1` as the first parameter.
-*    When called by [`attemptPageHide`](#attemptPageHide): If the page is below the viewport, then the page should be deleted from the DOM. [`deletePage`](#deletePage) is then called with this `pageID` passed as a parameter, [`settings.lastPageLoaded`](#lastPageLoaded) is decremented to reflect the new "last page loaded" and [`attemptPageHide`](#attemptPageHide) will then recursively call itself with the new [`settings.lastPageLoaded`](#lastPageLoaded) passed as the `pageID`.
+*    When called by [`attemptPageShow`](#attemptPageShow): If the page is below the viewport, then this page should not be shown but the next page should still be checked for viewport nearness. [`attemptPageShow`](#attemptPageShow) will thus recursively call itself with `pageIndex - 1` as the first parameter.
+*    When called by [`attemptPageHide`](#attemptPageHide): If the page is below the viewport, then the page should be deleted from the DOM. [`deletePage`](#deletePage) is then called with this `pageIndex` passed as a parameter, [`settings.lastPageLoaded`](#lastPageLoaded) is decremented to reflect the new "last page loaded" and [`attemptPageHide`](#attemptPageHide) will then recursively call itself with the new [`settings.lastPageLoaded`](#lastPageLoaded) passed as the `pageIndex`.
 
-###<a name="setCurrentPage" href="#setCurrentPage">setCurrentPage(direction, pageID)</a>###
+###<a name="setCurrentPage" href="#setCurrentPage">setCurrentPage(direction, pageIndex)</a>###
 
 *    **Parameters**: 2
     *    **direction**: The direction in which the user is scrolling. Can be 1, 0, or 1. A +1 indicates that the user is scrolling down; a -1 indicates that the user is scrolling up; and a 0 is used to bypass the check to determine the current page (when called by gotoPage).
-    *    **pageID**: optional argument; only used when direction is 0. Used when this function is called by gotoPage to set the current page directly.
+    *    **pageIndex**: optional argument; only used when direction is 0. Used when this function is called by gotoPage to set the current page directly.
 *    **Return type**: N/A
-*    **Called by**: [`setCurrentPage(direction, pageID)`](#setCurrentPage) (recursively), [`attemptPageShow(pageID, direction)`](#attemptPageShow), [`gotoPage(pageID)`](#gotoPage)
+*    **Called by**: [`setCurrentPage(direction, pageIndex)`](#setCurrentPage) (recursively), [`attemptPageShow(pageIndex, direction)`](#attemptPageShow), [`gotoPage(pageIndex)`](#gotoPage)
 
-This function determines the what the "current page" is, stores it in [`settings.pageLoadedId`](#pageLoadedID), then updates the "Current page" element to reflect the new current page (if it has changed). The "current page" is considered to be the first page whose top is below the viewport, **unless** the top of that page is below the middle of the viewport; in that case, the previous page is taken. If there are no pages with tops below the top of the viewport, the last page is taken as the current page. However, if the direction is set to 0, then the above is bypassed and the current page is set to be the optional `pageID` parameter.
+This function determines the what the "current page" is, stores it in [`settings.pageLoadedId`](#pageLoadedID), then updates the "Current page" element to reflect the new current page (if it has changed). The "current page" is considered to be the first page whose top is below the viewport, **unless** the top of that page is below the middle of the viewport; in that case, the previous page is taken. If there are no pages with tops below the top of the viewport, the last page is taken as the current page. However, if the direction is set to 0, then the above is bypassed and the current page is set to be the optional `pageIndex` parameter.
 
-###<a name="attemptPageShow" href="#attemptPageShow">attemptPageShow(pageID, direction)</a>###
+###<a name="attemptPageShow" href="#attemptPageShow">attemptPageShow(pageIndex, direction)</a>###
 
 *    **Parameters**: 2
-    *    **pageID**: The index, in the array of pages, of the page to attempt to show.
+    *    **pageIndex**: The index, in the array of pages, of the page to attempt to show.
     *    **direction**: The direction in which the user is scrolling. A positive direction indicates scrolling down, while a negative direction indicates scrolling up.
 *    **Return type**: N/A
-*    **Called by**: [`attemptPageShow(pageID, direction)`](#attemptPageShow) (recursively), [`adjustPages(direction)`](#adjustPages)
+*    **Called by**: [`attemptPageShow(pageIndex, direction)`](#attemptPageShow) (recursively), [`adjustPages(direction)`](#adjustPages)
 
 Recursive function.
 
-###<a name="attemptPageHide" href="#attemptPageHide">attemptPageHide(pageID, direction)</a>###
+###<a name="attemptPageHide" href="#attemptPageHide">attemptPageHide(pageIndex, direction)</a>###
 
 *    **Parameters**: 2
-    *    **pageID**: The index, in the array of pages, of the page to attempt to hide.
+    *    **pageIndex**: The index, in the array of pages, of the page to attempt to hide.
     *    **direction**: The direction in which the user is scrolling. A positive direction indicates scrolling down, while a negative direction indicates scrolling up.
 *    **Return type**: N/A
-*    **Called by**: [`attemptPageHide(pageID, direction)`](#attemptPageHide) (recursively), [`adjustPages(direction)`](#adjustPages)
+*    **Called by**: [`attemptPageHide(pageIndex, direction)`](#attemptPageHide) (recursively), [`adjustPages(direction)`](#adjustPages)
 
 Also recursive
 
@@ -610,7 +627,7 @@ self note: distinguish between private and public functions in names somehow?
 *    **Called by**: [`initiateViewer(outerdrag, innerdrag)`](#initiateViewer)
 
 if scrolling down:
-		page = next page
+		pageIndexpageIndexpage = next page
 		while page is in the viewport (i.e. load page returns 1)
 			page = nextpage
 			(basically, stops when it gets to a page not in the viewport)
@@ -631,10 +648,10 @@ first save the horizontal and vertical offsets before the zoom
 	then clear the documentviewer of all text (text.(''))
 	then do another ajaxRequest with the zoomLevel
 
-###<a name="gotoPage" href="#gotoPage">gotoPage(pageID)</a>###
+###<a name="gotoPage" href="#gotoPage">gotoPage(pageIndex)</a>###
 
 *    **Parameters**: 1
-    *    **pageID**: The index, in the array of pages, of the page to jump to.
+    *    **pageIndex**: The index, in the array of pages, of the page to jump to.
 *    **Return type**: boolean
 *    **Called by**: [`createGotoPage()`](#createGotoPage)
 
