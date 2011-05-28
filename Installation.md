@@ -32,8 +32,12 @@ Setting up the backend
 
 		http://www.your-domain.com/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image.tif&CVT=JPG
 	
-	(or how/wherever your IIPImage server process is started) and see if the image is displayed properly. If it is, good, move on etc
-5.	Now test the PHP script to make sure that it's working. 
+	(or how/wherever your IIPImage server process is started) and see if the image is displayed properly.
+5.	Now test the PHP script to make sure that it's working. Make sure it has permission to access the image folder. Try to load the relevant data at a given zoom as follows:
+
+		http://www.your-domain.com/divaserve.php?d=image_directory&z=2
+
+Where `image_directory` is the name of the image directory and the `z` parameter is the zoom level. Make sure to first configure the image and cache directories at the top of the PHP script (`$IMAGE_DIR` and `$CACHE_DIR`). Also include instructions on memcaching.
 
 <a name="configuring-the-frontend"></a>
 
@@ -79,7 +83,7 @@ The body element should contain a block-level element, generally a `div`, with t
 
 The included css file (`css/diva.css`) provides some basic styling. If you need to change anything, it may be easiest to just edit the file directly. The element IDs of the components are as follows:
 
-*	`1-diva-title` for the title of the document (this can be disabled by setting `enableTitle` to false upon instantiation)
+*	`1-diva-title` for the title of the document (this can be disabled by setting `enableAutoTitle` to false upon instantiation)
 *	`1-diva-fullscreen` for the icon in the top left corner to toggle fullscreen mode (this can be disabled by setting `enableFullscreen` to false)
 *	`1-diva-tools` for the div containing the zoom slider, the "current page" and the "Go to page" box; if both are disabled, then this div will not appear
 	*	`1-diva-zoom-slider` for the zoom slider (using the jQuery UI) - can be disabled by setting `enableZoomSlider` to false
