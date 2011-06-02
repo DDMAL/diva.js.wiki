@@ -67,3 +67,9 @@ The following data is returned through each AJAX request:
 *    `pgs`: An array holding the data for all the pages in the document. See the explanation for the `pages` array in the [code documentation](Code documentation#pages) for more.
 
 The contents of the `pgs` array should be sorted chronologically - based on their filename - prior to the request, and returned in a sorted order, so that the user doesn't have to wait for it to be dynamically sorted.
+
+### Compiling a minified version ###
+
+We have used the [YUI compressor](http://developer.yahoo.com/yui/compressor/) to create the minified file, `diva-min.js`. This contains both diva.js and diva-utils.js.
+
+`cat diva-utils.js diva.js > diva-full.js && yuicompressor --preserve-semi diva-full.js > diva-min.js && rm diva-full.js`
