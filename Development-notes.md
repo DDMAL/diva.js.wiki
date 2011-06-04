@@ -5,14 +5,14 @@ Here are some notes related to the development of the document viewer.
 
 ## Virtual rendering ##
 
-The first versions of diva.js worked like this: all the pages were loaded initially, but as blank images, and were only replaced with the actual tiles once they entered the viewport. However, not only did this result in an initial load time of several seconds, it also made scrolling fairly slow, especially once a large portion of the document had been loaded in the browser's memory. In the search for alternatives, I came across [SlickGrid](https://github.com/mleibman/SlickGrid), whose  implementation of virtual rendering resulted in an extremely fast way to page through large datasets, and managed to implement a similar technique in diva.js, whereby pages that were scrolled out of the viewport are deleted from the DOM, and pages that should be visible in the viewport are appended to it. This considerably speeded up initial load time and scrolling speed, and resulted in improved memory handling within the browser. Although the use of this technique should not affect ordinary installation and usage, the knowledge that it us being used might be important should it be necessary to make any edits to the appending/deleting functions. See [[Code documentation]] for more.
+The first versions of diva.js worked like this: all the pages were loaded initially, but as blank images, and were only replaced with the actual tiles once they entered the viewport. However, not only did this result in an initial load time of several seconds, it also made scrolling fairly slow, especially once a large portion of the document had been loaded in the browser's memory. In the search for alternatives, I came across [SlickGrid](https://github.com/mleibman/SlickGrid), whose  implementation of virtual rendering resulted in an extremely fast way to page through large datasets, and managed to implement a similar technique in diva.js, whereby pages that were scrolled out of the viewport are deleted from the DOM, and pages that should be visible in the viewport are appended to it. This considerably speeded up initial load time and scrolling speed, and resulted in improved memory handling within the browser. Although the use of this technique should not affect ordinary installation and usage, the knowledge that it is being used might be important should it be necessary to make any edits to the appending/deleting functions. See [[Code documentation]] for more.
 
 <a name="varying-max-zoom"></a>
-## Documents with a varying max zoom ##
+## Maximum zoom level calculations ##
 
-Each document is tied to a specific maximum zoom level. This value is used in calculations, and must be given accurately. Usually, it's easy to determine the maximum zoom level of an item, and that value will typically be the same for all the pages of a document. If this isn't the case, it may be necessary to resize the images that have higher max zooms - see [this python script](https://gist.github.com/968934#file_resize.py) for an example of how it can be done.
+Each document is tied to a specific maximum zoom level. This "maximum" zoom level actually corresponds to the lowest maximum zoom level among all the pages in the document, and it is this value that is used for calculating dimensions at a particular zoom level. This is necessary to prevent zooming in more than is actually possible based on the number of zoom levels of a particular page. This is important to keep in mind when modifying the PHP script or porting it to another language/environment.
 
-Here's an example of how this might arise: let's say a document has 100 images. 50 of them have a height and width of 2040 pixels. The other 50 have a height and width of 2056 pixels. The first 50 will have 4 levels of zoom, with the max zoom level being 3. The last 50 will have 5 levels of zoom, with the max zoom level being 4. This is because with the small images, the zoom dimensions are as follows: `2040x2040, 1020x1020, 510x510, 255x255` where `255x255` is smaller than one tile and thus is the lowest zoom level. However, for the larger images, the zoom dimensions are `2056x2056, 1028x1028, 514x514, 257x257, 128x128` and as `257x257` is larger than can fit in one tile, another zoom level is needed. Explain this better later. There might be a way of automatically checking for this and resizing the images in a document correspondingly, but I've just been testing out every document with the document viewer and then resizing as needed if there are any visual inconsistencies (pretty easy to spot).
+Furthermore, although pre-release versions of the document viewer required the user to determine and input the maximum zoom level of a document, later versions incorporated this maximum zoom level directly into the JSON data, without any action on the part of the user necessary. However, to avoid sizing issues in documents whose pages do not all have the same maximum zoom level, it was necessary to determine, within `divaserve.php`, the maximum zoom level of each page and output that in the JSON response. This fact may be relevant in terms of support for other tile image formats or processing libraries, as the VIPS library has a fairly specific way of calculating the number of zoom levels - based on the dimensions of the image and the tile size - while other libraries or formats may use different formulae. Currently, `divaserve.php` assumes that the images are being processed using the VIPS library. In later versions, we may add a layer of abstraction and increase the number of processing libraries supported, but for now it is recommended to use VIPS.
 
 ## Console ##
 
@@ -20,11 +20,25 @@ The console is a great developer's tool - just do `console.log("Testing to see i
 
 ## Same-origin policy for AJAX requests ##
 
-In general, the AJAX request needs to be made within the same domain. For instance, if your document viewer is located at `http://www.yourdomain.com/viewer.php`, then the JSON-outputting script must also be on the `http://www.yourdomain.com` domain. There are, however, workarounds for this. For instance, the use of proxy_pass (within your webserver) to proxy all requests for a certain URI (for example, /ajax/) to a different domain should generally work. Other workarounds are possible as well and will be provided later (for those who don't have the viewer client and the script returning the image data on the same server/port). The use of a JSONP callback was also considered but then dropped because it led to truncating data, which broke the viewer. 
+In general, the AJAX request needs to be made within the same domain. For instance, if your document viewer is located at `http://www.yourdomain.com/viewer.php`, then the JSON-outputting script must also be on the `http://www.yourdomain.com` domain, and on the same port. There are, however, workarounds for this. For instance, the use of proxy_pass (within your webserver) to proxy all requests for a certain URI (for example, `/php/`, or `divaserve.php`) to a different domain should generally work.
+
+For instance, let's say you have your document viewer on one server, and both IIPImage and divaserve.php on another server, and you want to proxy all requests for `divaserve.php` to that other server. (It's necessary to have the PHP script and the images located on the same server physically, although they can be on different ports or subdomains.) In an nginx configuration file, this could be done as follows:
+
+```
+server {
+    listen 123.456.78.90:80;
+    server_name yourdomain.com
+    ...
+   location /divaserve.php {
+       proxy_pass http://www.yourotherdomain.com/divaserve.php
+   }
+```
+
+This will probably not be necessary, but if you can't put the PHP script and the document viewer frontend on the same domain for any reason then this may be useful. Other workarounds are possible as well, but this is the recommended one as there is no significant drop in speed. The use of a JSONP callback was also considered but then dropped because it led to truncating data, which broke the viewer. 
 
 ## DragScrollable plugin ##
 
-To make only the selected element drag-scrollable, set `acceptPropagatedEvents` to false; otherwise, if you want all children of that element (the images, for instance) to be drag-scrollable as well, set `acceptPropagatedEvents` to true. 
+To make only the selected element drag-scrollable, set `acceptPropagatedEvents` to false; otherwise, if you want all children of that element (the images, for instance) to be drag-scrollable as well, set `acceptPropagatedEvents` to true. Typically, it will be set to true.
 
 ## Asynchronicity ##
 
@@ -57,14 +71,19 @@ In order to write individual methods for diva.js without having to either pollut
 
 The following data is returned through each AJAX request:
 
-*    `item_title`: The title of the document. Displayed at the top of the page.
+*    `item_title`: The title of the document, as derived from the image directory name. The title is derived by substituting spaces for hyphens and then applying title case. For example, 
+```
+this-is-an-image-directory-name
+```
+would result in a title of `This Is An Image Directory Name`.
 *    `dims`: An array holding information related to the dimensions of the document. Contains the following information:
-    *    `a_hei`: The average height of all the images. Not sure why this is necessary.
-    *    `a_wid`: The average width of all the images. Not sure why this is necessary either.
-    *    `mx_h`: The maximum height among all the images. Not actually used.
+    *    `a_hei`: The average height of all the images. This is used for calculating the vertical padding if [`settings.adaptivePadding`](Code documentation#adaptivePadding) is enabled.
+    *    `a_wid`: The average width of all the images. This is used for calculating the horizontal padding if [`settings.adaptivePadding`](Code documentation#adaptivePadding) is enabled.
+    *    `mx_h`: The maximum height among all the images. Not actually used at the moment.
     *    `mx_w`: The maximum width among all the images. Necessary for calculating left offsets for each page (i.e. left and right padding).
     *    `t_hei`: The total height of all the images stacked together, vertically. Necessary for calculating the total height of the containing element.
     *    `t_wid`: The total width of all the images stacked together, horizontally. Not used at the moment but will be used once there is an option to switch orientation.
+*    `max_zoom`: the lowest maximum zoom level among all the pages of the document. The usage of this variable is explained in [an above section](#varying-max-zoom)
 *    `pgs`: An array holding the data for all the pages in the document. See the explanation for the `pages` array in the [code documentation](Code documentation#pages) for more.
 
 The contents of the `pgs` array should be sorted chronologically - based on their filename - prior to the request, and returned in a sorted order, so that the user doesn't have to wait for it to be dynamically sorted.
