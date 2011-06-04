@@ -6,7 +6,7 @@ TABLE OF CONTENTS
 *    [Setup and installation](#setup-and-installation)
 *    [Process](#process)
 *    [Code documentation](#code-documentation)
-*    [Bugs and development notes](#bugs-and-development-notes)
+*    [Development notes](#development-notes)
 *    [FAQs](#faqs)
 
 <a name="description"></a>
@@ -53,10 +53,12 @@ This is a brief explanation of how the process works. For a more comprehensive o
 ----------------------
 If you need a more thorough explanation of the code than what's offered in the comments, check out the [[Code documentation]]. There, you will find documentation on each function - parameters, return value, purpose - and on each of the settings. See the next section for documentation on known bugs and issues to watch out for that will be relevant if you're going to be making any modifications to the code.
 
-<a name="bugs-and-development-notes"></a>
+<a name="development-notes"></a>
 [[Development notes]]
 ---------------------
 There are a few things that you may need to watch out for if you're going to be altering the code - strange workarounds that aren't fully explained in the comments, unexpected behaviour, straight-out bugs, etc. These have been documented as thoroughly as possible in the [[Development notes]].
+
+For a list of known and past issues, check out the [issue tracker](/DDMAL/diva.js/issues).
 
 <a name="faqs"></a>
 [[FAQs]]
