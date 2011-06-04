@@ -805,9 +805,11 @@ Public functions
 
 These functions can be called after instantiating the object, in the following manner:
 ```javascript
-later
+var dv = $('#diva-wrapper').data('diva');
+dv.publicFunction();
+var something = dv.anotherPublicFunction();
 ```
-Can't easily call public functions from within private functions for some reason?
+where `diva-wrapper` is the ID of the element that diva.js has been instantiated upon. Note that calling public functions within private functions in the diva.js code does not work very well for some reason.
 <a name="this.getItemTitle"></a>
 ###this.getItemTitle()###
 
@@ -839,15 +841,13 @@ Order in which functions are called
 
 May be useful if you need to add/modify something or if something is going wrong somewhere in the chain and you can't figure out where.
 
-**diagram?**
-
-init --> createZoomer, createGotoPage (and the related event handlers - gotoPage, handleZoom)
-initiateViewer --> ajaxRequest, handleScroll (event handler), handleDoubleClick (event handler)
-ajaxRequest --> nearViewport ... appendPage, scrollAfterRequest
-appendPage --> isPageLoaded
-handleScroll --> adjustPages
-adjustPages --> attemptPageShow, setCurrentPage, attemptPageHide
-attemptPageShow --> inRange ... (nearViewport ... appendPage) | (aboveViewport ... attemptPageShow) , attemptPageShow | inRange ... (nearViewport ... appendPage) | (belowViewport ... attemptPageShow)
-attemptPageHide --> inRange ... aboveViewport ... deletePage, attemptPageHide (or the same with below viewport, depending on direction)
-handleZoom --> ajaxRequest
-gotoPage --> inRange ... setCurrentPage
+*	init --> createZoomer, createGotoPage (and the related event handlers - gotoPage, handleZoom)
+*	initiateViewer --> ajaxRequest, handleScroll (event handler), handleDoubleClick (event handler)
+*	ajaxRequest --> nearViewport ... appendPage, scrollAfterRequest
+*	appendPage --> isPageLoaded
+*	handleScroll --> adjustPages
+*	adjustPages --> attemptPageShow, setCurrentPage, attemptPageHide
+*	attemptPageShow --> inRange ... (nearViewport ... appendPage) | (aboveViewport ... attemptPageShow), attemptPageShow | inRange ... (nearViewport ... appendPage) | (belowViewport ... attemptPageShow)
+*	attemptPageHide --> inRange ... aboveViewport ... deletePage, attemptPageHide (or the same with below viewport, depending on direction)
+*	handleZoom --> ajaxRequest
+*	gotoPage --> inRange ... setCurrentPage
