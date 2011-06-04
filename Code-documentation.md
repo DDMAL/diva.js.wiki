@@ -55,38 +55,38 @@ A more thorough documentation of the individual functions and sections of the co
     *    [`viewerXOffset`](#viewerXOffset)
     *    [`viewerYOffset`](#viewerYOffset)
 *    [Private functions](#private-functions)
-    *    [`verticallyInViewport`](#verticallyInViewport)
-    *    [`isPageLoaded`](#isPageLoaded)
-    *    [`isPageVisible`](#isPageVisible)
-    *    [`isTileVisible`](#isTileVisible)
-    *    [`isTileLoaded`](#isTileLoaded)
-    *    [`loadPage`](#loadPage)
-    *    [`deletePage`](#deletePage)
-    *    [`inRange`](#inRange)
-    *    [`aboveViewport`](#aboveViewport)
-    *    [`belowViewport`](#belowViewport)
-    *    [`setCurrentPage`](#setCurrentPage)
-    *    [`attemptPageShow`](#attemptPageShow)
-    *    [`attemptPageHide`](#attemptPageHide)
-    *    [`adjustPages`](#adjustPages)
-    *    [`scrollAfterRequest`](#scrollAfterRequest)
-    *    [`ajaxRequest`](#ajaxRequest)
-    *    [`handleScroll`](#handleScroll)
-    *    [`handleZoom`](#handleZoom)
-    *    [`handleZoomSlide`](#handleZoomSlide)
-    *    [`gotoPage`](#gotoPage)
-    *    [`handleDoubleClick`](#handleDoubleClick)
-    *    [`blockMove`](#blockMove)
-    *    [`scale`](#scale)
-    *    [`handleEvents`](#handleEvents)
-    *    [`createZoomSlider`](#createZoomSlider)
-    *    [`createGotoPage`](#createGotoPage)
-    *    [`init`](#init)
+    *    [`verticallyInViewport()`](#verticallyInViewport)
+    *    [`isPageLoaded()`](#isPageLoaded)
+    *    [`isPageVisible()`](#isPageVisible)
+    *    [`isTileVisible()`](#isTileVisible)
+    *    [`isTileLoaded()`](#isTileLoaded)
+    *    [`loadPage()`](#loadPage)
+    *    [`deletePage()`](#deletePage)
+    *    [`inRange()`](#inRange)
+    *    [`aboveViewport()`](#aboveViewport)
+    *    [`belowViewport()`](#belowViewport)
+    *    [`setCurrentPage()`](#setCurrentPage)
+    *    [`attemptPageShow()`](#attemptPageShow)
+    *    [`attemptPageHide()`](#attemptPageHide)
+    *    [`adjustPages()`](#adjustPages)
+    *    [`scrollAfterRequest()`](#scrollAfterRequest)
+    *    [`ajaxRequest()`](#ajaxRequest)
+    *    [`handleScroll()`](#handleScroll)
+    *    [`handleZoom()`](#handleZoom)
+    *    [`handleZoomSlide()`](#handleZoomSlide)
+    *    [`gotoPage()`](#gotoPage)
+    *    [`handleDoubleClick()`](#handleDoubleClick)
+    *    [`blockMove()`](#blockMove)
+    *    [`scale()`](#scale)
+    *    [`handleEvents()`](#handleEvents)
+    *    [`createZoomSlider()`](#createZoomSlider)
+    *    [`createGotoPage()`](#createGotoPage)
+    *    [`init()`](#init)
 *    [Public functions](#public-functions)
-    *    [`getItemTitle`](#getItemTitle)
-    *    [`gotoPage`](#gotoPage)
-    *    [`getCurrentPage`](#getCurrentPage)
-    *    [`getZoomLevel`](#getZoomLevel)
+    *    [`getItemTitle()`](#getItemTitle)
+    *    [`gotoPage()`](#gotoPage)
+    *    [`getCurrentPage()`](#getCurrentPage)
+    *    [`getZoomLevel()`](#getZoomLevel)
 *    [Order in which functions are called](#order)
 
 <a name="overrideable-settings"></a>
@@ -129,7 +129,7 @@ The address to the script serving up the JSON data. Format:
 *   **Type**: boolean
 *   **Mandatory**: no (defaults to true)
 
-If set to true, a div element with id `1-diva-title` (assuming there is only one document viewer on the page) will be created as the first child of the wrapper element (the element that the document viewer is created upon), and that div will contain the title of the document. This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the [`getItemTitle`](#getItemTitle) method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting `#1-diva-title`.
+If set to true, a div element with id `1-diva-title` (assuming there is only one document viewer on the page) will be created as the first child of the wrapper element (the element that the document viewer is created upon), and that div will contain the title of the document. This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the [`getItemTitle()`](#getItemTitle) method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting `#1-diva-title`.
 <a name="enableFullscreen"></a>
 ###enableFullscreen###
 
@@ -380,7 +380,7 @@ $('#documentviewer').diva({
 });
 ```
 
-then `elementSelector` would hold `#documentviewer`. Note that the element should be a block element, most likely a div, and should be created before calling `diva` on it, preferably as part of the original HTML document.
+then `settings.elementSelector` would hold `#documentviewer`. Note that the element should be a block element, most likely a div, and should be created before calling `diva` on it, preferably as part of the original HTML document.
 <a name="firstAjaxRequest"></a>
 ###firstAjaxRequest###
 
@@ -406,14 +406,14 @@ Holds the object created by the `$.pnotify` plugin, which shows the current page
 ###heightAbovePages###
 
 *    **Type**: array
-*    **Initialised in**: [`ajaxRequest`](#ajaxRequest); the height above each page is calculated when looping through the [`settings.pages`](#pages) array.
+*    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); the height above each page is calculated when looping through the [`settings.pages`](#pages) array.
 
 Used for jumping to specific pages, as well as for calculating the offset, of each page, from the top of the container element.
 <a name="horizontalOffset"></a>
 ###horizontalOffset###
 
 *    **Type**: integer
-*    **Initialised in**: [`handleZoom`](#handleZoom); set to the current horizontal scroll from the left edge of the viewport (just before the user zooms in)
+*    **Initialised in**: [`handleZoom()`](#handleZoom); set to the current horizontal scroll from the left edge of the viewport (just before the user zooms in)
 
 Used in [`scrollAfterRequest()`](#scrollAfterRequest) for calculating the desired horizontal scroll after each AJAX request (entering/leaving fullscreen, zooming in or out).
 <a name="horizontalPadding"></a>
@@ -434,7 +434,7 @@ Used to determine if the user is in fullscreen mode or not.
 ###itemTitle###
 
 *   **Type**: string
-*   **Initialised in**: [`ajaxRequest`](#ajaxRequest); set to the title of the document, as indicated in the JSON response, after the first AJAX request only
+*   **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to the title of the document, as indicated in the JSON response, after the first AJAX request only
 
 The title of the document. Used within a div of id `1-diva-title`. Can be retrieved using the public method [`getItemTitle()`](#getItemTitle).
 <a name="lastPageLoaded"></a>
@@ -448,7 +448,7 @@ Used for determining the next page that should be loaded (when scrolling down) a
 ###maxHeight###
 
 *    **Type**: integer
-*    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of the `mx_h` variable returned from the AJAX request
+*    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to the value of the `mx_h` variable returned from the AJAX request
 
 Not currently used, but may be used in future versions for the [orientation change feature](/DDMAL/diva.js/issues/4).
 <a name="maxWidth"></a>
@@ -488,22 +488,14 @@ The variable names are all fairly short to cut down on the amount of data transf
 *    **Type**: integer
 *    **Initialised in**: [`init()`](#init); set to the height of the outer element, `1-diva-outer` (set in the CSS file)
 
-When an Apple touch device is detected, an optimal size is calculated and set for the height within [`handleEvents`](#handleEvents). Recalculated when toggling fullscreen mode.
+When an Apple touch device is detected, an optimal size is calculated and set for the height within [`handleEvents()`](#handleEvents). Recalculated when toggling fullscreen mode.
 <a name="panelWidth"></a>
 ###panelWidth###
 
 *    **Type**: integer
 *    **Initialised in**: [`init()`](#init); set to the width of the outer element, which is itself inherited from the element the document viewer is instantiated on
 
-This is also reset for Apple touch devices based on the size of the screen of the device. For normal screens, this is set to the width of the element the plugin object was created on. For example, if the document viewer was created like this:
-
-```javascript
-$('#document-viewer').diva({
-    // options here 
-});
-```
-
-then the width of `1-diva-outer` will be the height of the element of ID `document-viewer`. For that reason it is important to set the width of the container element.
+This is also reset for Apple touch devices based on the size of the screen of the device. For normal screens, this is set to the width of the element the plugin object was created on (i.e., [`settings.elementSelector`](#elementSelector). For that reason it is important to set the width of the container element.
 <a name="prevVptTop"></a>
 ###prevVptTop###
 
@@ -557,7 +549,7 @@ Used when zooming in or out through double-clicking.
 ###viewerYOffset###
 
 *    **Type**: integer
-*    **Initialised in**: [`handleEvents](#handleEvents); set within the jQuery `dblclick()` event handler to the offset from the top of the document viewer to the top of the window
+*    **Initialised in**: [`handleEvents()`](#handleEvents); set within the jQuery `dblclick()` event handler to the offset from the top of the document viewer to the top of the window
 
 Used when zooming in or out through double-clicking.
 <a name="private-functions"></a>
