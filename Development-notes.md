@@ -24,14 +24,16 @@ In general, the AJAX request needs to be made within the same domain. For instan
 
 For instance, let's say you have your document viewer on one server, and both IIPImage and divaserve.php on another server, and you want to proxy all requests for `divaserve.php` to that other server. (It's necessary to have the PHP script and the images located on the same server physically, although they can be on different ports or subdomains.) In an nginx configuration file, this could be done as follows:
 
-```
+```nginx
 server {
     listen 123.456.78.90:80;
-    server_name yourdomain.com
-    ...
-   location /divaserve.php {
-       proxy_pass http://www.yourotherdomain.com/divaserve.php
-   }
+    server_name yourdomain.com;
+    # ...
+    location /divaserve.php {
+        proxy_pass http://www.yourotherdomain.com/divaserve.php;
+    }
+    # ...
+}
 ```
 
 This will probably not be necessary, but if you can't put the PHP script and the document viewer frontend on the same domain for any reason then this may be useful. Other workarounds are possible as well, but this is the recommended one as there is no significant drop in speed. The use of a JSONP callback was also considered but then dropped because it led to truncating data, which broke the viewer. 
