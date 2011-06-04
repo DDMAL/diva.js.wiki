@@ -129,7 +129,7 @@ The address to the script serving up the JSON data. Format:
 *   **Type**: boolean
 *   **Mandatory**: no (defaults to true)
 
-If set to true, a div element with id `diva-title` will be created as the first child of the wrapper element (the element that the document viewer is created upon), and that div will contain the title of the document. This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the [`getItemTitle`](#getItemTitle) method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting `#diva-title`.
+If set to true, a div element with id `1-diva-title` (assuming there is only one document viewer on the page) will be created as the first child of the wrapper element (the element that the document viewer is created upon), and that div will contain the title of the document. This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the [`getItemTitle`](#getItemTitle) method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting `#1-diva-title`.
 <a name="enableFullscreen"></a>
 ###enableFullscreen###
 
@@ -215,12 +215,12 @@ A callback function that will be executed each time the user attempts to go stra
 *   **Type**: function
 *   **Mandatory**: No (defaults to null)
 
-A callback function that will be executed whenever a scroll event is fired within the document viewer. Scroll events occur when the user scrolls through the documents by any method, including the page up/down keys (if [`settings.enableKeyScroll`](#enableKeyScroll) is enabled), the scrollbar, and the mousewheel; a scroll event is also fired after each zoom and when the user attempts to jump to a specific page. Note that this function will be executed for every scroll event, regardless of whether the user is scrolling up or down; if it is necessary to distinguish between the two, you can assign callback functions to [`settings.onScrollUp`](#onScrollUp) and [`settings.onScrollDown`](#onScrollDown) instead.
+A callback function, taking the index of the new current page as a parameter, that will be executed whenever a scroll event is fired within the document viewer. Scroll events occur when the user scrolls through the documents by any method, including the page up/down keys (if [`settings.enableKeyScroll`](#enableKeyScroll) is enabled), the scrollbar, and the mousewheel; a scroll event is also fired after each zoom and when the user attempts to jump to a specific page. Note that this function will be executed for every scroll event, regardless of whether the user is scrolling up or down; if it is necessary to distinguish between the two, you can assign callback functions to [`settings.onScrollUp`](#onScrollUp) and [`settings.onScrollDown`](#onScrollDown) instead.
 
 Wrap the function call(s) and/or steps in an anonymous function, in the following format:
 ```javascript
-    onScroll: function() {
-        doSomething();
+    onScroll: function(newPageIndex) {
+        doSomething(newPageIndex);
         doSomethingElse();
     },
 ```
@@ -232,7 +232,7 @@ Wrap the function call(s) and/or steps in an anonymous function, in the followin
 
 A callback function that is only executed when a user scrolls down. Format:
 ```javascript
-    onScrollDown: function() {
+    onScrollDown: function(newPageIndex) {
         doSomething();
         doSomethingElse();
     },
@@ -245,7 +245,7 @@ A callback function that is only executed when a user scrolls down. Format:
 
 A callback function that is only executed when a user scrolls up. Format:
 ```javascript
-    onScrollUp: function() {
+    onScrollUp: function(newPageIndex) {
         doSomething();
         doSomethingElse();
     },
@@ -330,47 +330,47 @@ These variables cannot be overridden upon instantiation. They are first declared
 ###centerX###
 
 *    **Type**: integer
-*    **Initialised in**: [`scrollAfterRequest`](#scrollAfterRequest); the x- and y-coordinates of the new center of the viewport are calculated only if the zoom event has been triggered by a double-click
+*    **Initialised in**: [`scrollAfterRequest()`](#scrollAfterRequest); the x- and y-coordinates of the new center of the viewport are calculated only if the zoom event has been triggered by a double-click
 
 The x-coordinate of the center of the viewport before the double-click event. Relative to the left edge of the document viewer.
 <a name="centerY"></a>
 ###centerY###
 
 *    **Type**: integer
-*    **Initialised in**: [`scrollAfterRequest`](#scrollAfterRequest); the x- and y-coordinates of the new center of the viewport are calculated only if the zoom event has been triggered by a double-click
+*    **Initialised in**: [`scrollAfterRequest()`](#scrollAfterRequest); the x- and y-coordinates of the new center of the viewport are calculated only if the zoom event has been triggered by a double-click
 
 The y-coordinate of the center of the viewport before the double-click event. Relative to the top edge of the document viewer.
 <a name="currentPageIndex"></a>
 ###currentPageIndex###
 
 *    **Type**: integer
-*    **Initialised in**: [`setCurrentPage`](#setCurrentPage); set to the page that has been determined to be the current page (see the function's documentation for more on how that is determined)
+*    **Initialised in**: [`setCurrentPage()`](#setCurrentPage); set to the page that has been determined to be the current page (see the function's documentation for more on how that is determined)
 <a name="dimAfterZoom"></a>
 ###dimAfterZoom###
 
 *    **Type**: integer
-*    **Initialised in**: [`ajaxRequest`](#ajaxRequest); set to the value of [`settings.totalHeight`](#totalHeight)
+*    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to the value of [`settings.totalHeight`](#totalHeight)
 
 Used for calculating the zoom change ratio.
 <a name="dimBeforeZoom"></a>
 ###dimBeforeZoom###
 
 *    **Type**: integer
-*    **Initialised in**: [`ajaxRequest`](#ajaxRequest); set to the value of [`settings.dimAfterZoom`](#dimAfterZoom) after the scroll request has taken place
+*    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to the value of [`settings.dimAfterZoom`](#dimAfterZoom) after the scroll request has taken place
 
 Holds the total height (including padding) of the item at the previous zoom.
 <a name="doubleClick"></a>
 ###doubleClick###
 
 *    **Type**: boolean
-*    **Initialised in**: [`handleZoom`](#handleZoom) or [`handleDoubleClick`](#handleDoubleClick); set to false in the former and true in the latter
+*    **Initialised in**: [`handleZoom()`](#handleZoom) or [`handleDoubleClick()`](#handleDoubleClick); set to false in the former and true in the latter
 
 If a double-click triggered the the most zoom, it will be true; otherwise, it will be false. Set to false initially.
 <a name="elementSelector"></a>
 ###elementSelector###
 
 *   **Type**: string
-*   **Initialised in**: [`init`](#init); set to the ID of the element the document viewer was created upon, plus the # for easy selection. For example, if the document viewer was created like this:
+*   **Initialised in**: [`init()`](#init); set to the ID of the element the document viewer was created upon, plus the # for easy selection. For example, if the document viewer was created like this:
 
 ```javascript
 $('#documentviewer').diva({
@@ -385,75 +385,92 @@ then `elementSelector` would hold `#documentviewer`. Note that the element shoul
 ###firstAjaxRequest###
 
 *   **Type**: boolean
-*   **Initialised in**: `globals`; set to true initially, and set to false after the first ajax request in [`ajaxRequest`](#ajaxRequest).
+*   **Initialised in**: `globals`; set to true initially, and set to false after the first ajax request in [`ajaxRequest()`](#ajaxRequest).
 
+Used to initialise some settings and perform some steps required only after the first AJAX request.
 <a name="firstPageLoaded"></a>
 ###firstPageLoaded###
 
 *    **Type**: integer
-*    **Initialised in**: [`ajaxRequest`](#ajaxRequest); set to 0 after every ajax request
+*    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to 0 after every ajax request
 
-Holds the index of the first page visible in the viewport (i.e. appended to the DOM). Modified in [`attemptPageShow`](#attemptPageShow) and in [`attemptPageHide`](#attemptPageHide).
+Holds the index of the first page visible in the viewport (i.e. appended to the DOM). Modified in [`attemptPageShow()`](#attemptPageShow) and in [`attemptPageHide()`](#attemptPageHide).
+<a name="fullscreenStatusbar"></a>
+###fullscreenStatusbar###
+
+*   **Type**: object
+*   **Initialised in**: [`createFullscreenStatusbar()`](#createFullscreenStatusbar)
+
+Holds the object created by the `$.pnotify` plugin, which shows the current page that the user is viewing when in fullscreen mode.
 <a name="heightAbovePages"></a>
 ###heightAbovePages###
 
 *    **Type**: array
 *    **Initialised in**: [`ajaxRequest`](#ajaxRequest); the height above each page is calculated when looping through the [`settings.pages`](#pages) array.
 
+Used for jumping to specific pages, as well as for calculating the offset, of each page, from the top of the container element.
 <a name="horizontalOffset"></a>
 ###horizontalOffset###
 
 *    **Type**: integer
 *    **Initialised in**: [`handleZoom`](#handleZoom); set to the current horizontal scroll from the left edge of the viewport (just before the user zooms in)
 
+Used in [`scrollAfterRequest()`](#scrollAfterRequest) for calculating the desired horizontal scroll after each AJAX request (entering/leaving fullscreen, zooming in or out).
 <a name="horizontalPadding"></a>
 ###horizontalPadding###
 
 *   **Type**: integer
-*   **Initialised in**: [`ajaxRequest`](#ajaxRequest); set after the first request to either the fixed padding or the calculated padding based on the average width and [`settings.adaptivePadding`](#adaptivePadding)
+*   **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set after the first request to either the fixed padding or the calculated padding based on the average width and [`settings.adaptivePadding`](#adaptivePadding)
 
+If adaptive padding is set, then this will be recalculated after each AJAX request.
 <a name="inFullScreen"></a>
 ###inFullScreen###
 
 *   **Type**: boolean
-*   **Initialised in**: `globals`; set to false initially, then set to true/false in [`handleEvents`](#handleEvents) upon the user entering/leaving fullscreen mode, respectively
+*   **Initialised in**: `globals`; set to false initially, then set to true/false in [`handleEvents()`](#handleEvents) upon the user entering/leaving fullscreen mode, respectively
 
+Used to determine if the user is in fullscreen mode or not.
 <a name="itemTitle"></a>
 ###itemTitle###
 
 *   **Type**: string
 *   **Initialised in**: [`ajaxRequest`](#ajaxRequest); set to the title of the document, as indicated in the JSON response, after the first AJAX request only
 
-The title of the document. Used within a div of id `diva-title`. Can be retrieved using the public method [`getItemTitle`](#getItemTitle).
+The title of the document. Used within a div of id `1-diva-title`. Can be retrieved using the public method [`getItemTitle()`](#getItemTitle).
 <a name="lastPageLoaded"></a>
 ###lastPageLoaded###
 
 *    **Type**: integer
-*    **Initialised in**: [`ajaxRequest`](#ajaxRequest) while looping through the array of pages; set to the index of the last page that is part of the DOM
+*    **Initialised in**: [`ajaxRequest()`](#ajaxRequest) while looping through the array of pages; set to the index of the last page (i.e. the page with the highest index) that is part of the DOM
 
+Used for determining the next page that should be loaded (when scrolling down) and the next page that should be removed from the DOM (when scrolling up).
 <a name="maxHeight"></a>
 ###maxHeight###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest(zoomLevel)`](#ajaxRequest); set to the value of the `mx_h` variable returned from the AJAX request
 
+Not currently used, but may be used in future versions for the [orientation change feature](/DDMAL/diva.js/issues/4).
 <a name="maxWidth"></a>
 ###maxWidth###
 
 *    **Type**: integer
-*    **Initialised in**: [`ajaxRequest`](#ajaxRequest); set to the value of the `mx_w` variable returned from the AJAX request
+*    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to the value of the `mx_w` variable returned from the AJAX request
 
+Used for determining the amount of horizontal padding for smaller pages in cases where the page width plus the horizontal padding is larger than the viewport.
 <a name="numPages"></a>
 ###numPages###
 
 *    **Type**: integer
-*    **Initialised in**: [`ajaxRequest`](#ajaxRequest); set to the value of `data.pgs.length` (i.e. the length of the array of pages returned from the AJAX request)
+*    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to the value of `data.pgs.length` (i.e. the length of the array of pages returned from the AJAX request)
+
+Used in [`inRange()`](#inRange) for determining if a page index is a valid index.
 
 <a name="pages"></a>
 ###pages###
 
 *    **Type**: array
-*    **Initialised in**: [`ajaxRequest`](#ajaxRequest) with the contents of the `pgs` array returned from the JSON request
+*    **Initialised in**: [`ajaxRequest()`](#ajaxRequest) with the contents of the `pgs` array returned from the JSON request
 
 An array holding the data for all the pages in this document. Each element in the array contains the following data:
 
@@ -469,64 +486,80 @@ The variable names are all fairly short to cut down on the amount of data transf
 ###panelHeight###
 
 *    **Type**: integer
-*    **Initialised in**: [`init`](#init); set to the height of the outer element
+*    **Initialised in**: [`init()`](#init); set to the height of the outer element, `1-diva-outer` (set in the CSS file)
 
+When an Apple touch device is detected, an optimal size is calculated and set for the height within [`handleEvents`](#handleEvents). Recalculated when toggling fullscreen mode.
 <a name="panelWidth"></a>
 ###panelWidth###
 
 *    **Type**: integer
-*    **Initialised in**: [`init`](#init); set to the width of the outer element
+*    **Initialised in**: [`init()`](#init); set to the width of the outer element, which is itself inherited from the element the document viewer is instantiated on
 
+This is also reset for Apple touch devices based on the size of the screen of the device. For normal screens, this is set to the width of the element the plugin object was created on. For example, if the document viewer was created like this:
+
+```javascript
+$('#document-viewer').diva({
+    // options here 
+});
+```
+
+then the width of `1-diva-outer` will be the height of the element of ID `document-viewer`. For that reason it is important to set the width of the container element.
 <a name="prevVptTop"></a>
 ###prevVptTop###
 
 *    **Type**: integer
-*    **Initialised in**: [`scrollAfterRequest`](#scrollAfterRequest); set to 0
+*    **Initialised in**: [`scrollAfterRequest()`](#scrollAfterRequest); set to 0
 
-Used for determining the direction of the scroll. First set in [`scrollAfterRequest`](#scrollAfterRequest) (so that it is set back to 0 after the initial load and each zoom event), but also modified in [`handleScroll`](#handleScroll), where it is set to the current scroll.
+Used for determining the direction of the scroll. First set in [`scrollAfterRequest()`](#scrollAfterRequest) (so that it is set back to 0 after the initial load and each zoom event), but also modified in [`handleScroll()`](#handleScroll), where it is set to the current scroll.
 <a name="scaleWait"></a>
 ###scaleWait###
 
 *   **Type**: boolean
-*   **Initialised in**: `globals`; set to to false initially, then set to true at the beginning of each pinch-zoom event (handled by [`scale`](#scale)), then set to false after that zoom event is complete (within [`ajaxRequest`](#ajaxRequest))
+*   **Initialised in**: `globals`; set to to false initially, then set to true at the beginning of each pinch-zoom event (handled by [`scale()`](#scale)), then set to false after that zoom event is complete (within [`ajaxRequest()`](#ajaxRequest))
 
 Used for preventing multiple scale events (when only one is desired) from being fired on the iPad. Functions as a sort of timeout.
 <a name="scrollSoFar"></a>
 ###scrollSoFar###
 
 *    **Type**: integer
-*    **Initialised in**: [`handleScroll`](#handleScroll); set to the user's current vertical scroll, relative to the top of the `outerdrag` element
+*    **Initialised in**: [`handleScroll()`](#handleScroll); set to the user's current vertical scroll, relative to the top of the `outerdrag` element
 
+Used mainly for determining if a page is within the current viewport or not.
 <a name="totalHeight"></a>
 ###totalHeight###
 
 *    **Type**: integer
-*    **Initialised in**: [`ajaxRequest`](#ajaxRequest); set to the height of all the images stacked together, plus the padding between the pages
+*    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to the height of all the images stacked together, plus the padding between the pages
 
+Used for setting the height of the inner element (`1-diva-inner`), as that must be set for the dragScrollable plugin.
 <a name="verticalOffset"></a>
 ###verticalOffset###
 
 *    **Type**: integer
-*    **Initialised in**: [`handleZoom`](#handleZoom); set to the current vertical scroll from the top of the viewport (just before the user zooms in)
+*    **Initialised in**: [`handleZoom()`](#handleZoom); set to the current vertical scroll from the top of the viewport (just before the user zooms in)
 
+Used in [`scrollAfterRequest()`](#scrollAfterRequest) for calculating the desired vertical scroll after each AJAX request (entering/leaving fullscreen, zooming in or out).
 <a name="verticalPadding"></a>
 ###verticalPadding###
 
 *   **Type**: integer
-*   **Initialised in**: [`ajaxRequest`](#ajaxRequest); set after the first request to either the fixed padding or the calculated padding based on the average height and `settings.adaptivePadding`
+*   **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set after the first request to either the fixed padding or the calculated padding based on the average height and [`settings.adaptivePadding`](#adaptivePadding)
 
+If adaptive padding is set, then this will be recalculated after each AJAX request. Used for determining the padding between pages.
 <a name="viewerXOffset"></a>
 ###viewerXOffset###
 
 *    **Type**: integer
-*    **Initialised in**: [`handleEvents`](#handleEvents); set within the jQuery `dblclick()` event handler to the offset from the left edge of the document viewer to the left edge of the window
+*    **Initialised in**: [`handleEvents()`](#handleEvents); set within the jQuery `dblclick()` event handler to the offset from the left edge of the document viewer to the left edge of the window
 
+Used when zooming in or out through double-clicking.
 <a name="viewerYOffset"></a>
 ###viewerYOffset###
 
 *    **Type**: integer
 *    **Initialised in**: [`handleEvents](#handleEvents); set within the jQuery `dblclick()` event handler to the offset from the top of the document viewer to the top of the window
 
+Used when zooming in or out through double-clicking.
 <a name="private-functions"></a>
 
 Private functions
