@@ -78,7 +78,7 @@ The body element should contain a block-level element, generally a `div`, with t
 	<div id="diva-wrapper"></div>
 </body>
 ```
-
+<a name="frontend-css"></a>
 ###The CSS###
 
 The included css file (`css/diva.css`) provides some basic styling. If you need to change anything, it may be easiest to just edit the file directly. The element IDs of the components are as follows:
