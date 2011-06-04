@@ -94,7 +94,7 @@ The included css file (`css/diva.css`) provides some basic styling. If you need 
 *	`1-diva-outer` for the outer element of the document viewer (required for the dragScrollable plugin); you can set the height and width of this element as desired within the CSS file
 *	`1-diva-inner` for the inner element; its height and width are determined dynamically (based on the dimensions of the images)
 
-Note that if you have multiple document viewers on a single page, then the components of the first document viewer will have their IDs prefixed by 1, the second 2, and so on. If you want to style all instances equally, using the `div[id$=diva-something]` type of CSS selector, as is done in `css/double.css` and `css/diva.css`, might be easiest. You can distinguish between individual instances using the ID of the element each has been created on (in `double.html`, for instance, the elements would be `#diva-one` and `#diva-two`).
+Note that if you have multiple document viewers on a single page, then the components of the first document viewer will have their IDs prefixed by 1, the second 2, and so on. If you want to style all instances equally, using the `div[id$=diva-something]` type of CSS selector, as is done in `css/diva.css`, might be easiest. You can distinguish between individual instances using the ID of the element each has been created on (in `double.html`, for instance, the elements would be `#diva-one` and `#diva-two`).
 
 Alternatives
 ------------
