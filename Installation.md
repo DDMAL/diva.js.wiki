@@ -124,7 +124,8 @@ server {
                 fastcgi_param   CONTENT_LENGTH $content_length;
 	}
 
-}```
+}
+```
 
 You would configure this setup by pointing the `iipServerBaseUrl` to `http://example.com:9000/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image_directory_name`.
 
