@@ -102,7 +102,8 @@ If you are expecting to serve up many images, we have found that using load bala
 ### Load Balancing
 We use the NginX webserver for a front-end to the IIP Image Server. The following is a snippet from an NginX configuration file that load balances across five IIP Image Servers.
 
-`upstream iip {
+```
+upstream iip {
 	server 127.0.0.1:9010;
 	server 127.0.0.1:9011;
 	server 127.0.0.1:9012;
@@ -123,7 +124,7 @@ server {
                 fastcgi_param   CONTENT_LENGTH $content_length;
 	}
 
-}`
+}```
 
 You would configure this setup by pointing the `iipServerBaseUrl` to `http://example.com:9000/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image_directory_name`.
 
