@@ -37,7 +37,7 @@ Setting up the backend
 
 		http://www.your-domain.com/divaserve.php?d=image_directory&z=2
 
-Where `image_directory` is the name of the image directory and the `z` parameter is the zoom level. Make sure to first configure the image and cache directories at the top of the PHP script (`$IMAGE_DIR` and `$CACHE_DIR`). Also include instructions on memcaching.
+Where `image_directory` is the name of the image directory and the `z` parameter is the zoom level. Make sure to first configure the image and cache directories at the top of the PHP script (`$IMAGE_DIR` and `$CACHE_DIR`).
 
 <a name="configuring-the-frontend"></a>
 
@@ -102,7 +102,7 @@ If you are expecting to serve up many images, we have found that using load bala
 ### Load Balancing
 We use the NginX webserver for a front-end to the IIP Image Server. The following is a snippet from an NginX configuration file that load balances across five IIP Image Servers.
 
-```
+```nginx
 upstream iip {
 	server 127.0.0.1:9010;
 	server 127.0.0.1:9011;
