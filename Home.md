@@ -32,6 +32,7 @@ There are three main components to a diva.js install:
 *   The [IIPImage](http://iipimage.sourceforge.net/) installation, which will serve the images of the pages of the documents
 *   The PHP script, which will obtain the dimensions of the images, perform some calculations, then return the JSON data containing information about the images at the requested zoom level
 *   The frontend for the document viewer, created using the diva.js jQuery plugin
+*   (Optional) A Memcached installation for caching the output from the tile server and the divaserve.php script.
 
 For a complete guide, see [[Installation]].
 
