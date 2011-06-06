@@ -96,6 +96,44 @@ The included css file (`css/diva.css`) provides some basic styling. If you need 
 
 Note that if you have multiple document viewers on a single page, then the components of the first document viewer will have their IDs prefixed by 1, the second 2, and so on. If you want to style all instances equally, using the `div[id$=diva-something]` type of CSS selector, as is done in `css/diva.css`, might be easiest. You can distinguish between individual instances using the ID of the element each has been created on (in `double.html`, for instance, the elements would be `#diva-one` and `#diva-two`).
 
+## Advanced Topics
+If you are expecting to serve up many images, we have found that using load balancing across multiple IIP FastCGI instances, along with multiple Memcached stores, dramatically improves the performance of Diva. 
+
+### Load Balancing
+We use the NginX webserver for a front-end to the IIP Image Server. The following is a snippet from an NginX configuration file that load balances across five IIP Image Servers.
+
+`upstream iip {
+	server 127.0.0.1:9010;
+	server 127.0.0.1:9011;
+	server 127.0.0.1:9012;
+	server 127.0.0.1:9013;
+	server 127.0.0.1:9014;
+}
+
+server {
+       	listen 9000;
+	server_name example.com;
+
+	location /fcgi-bin/iipsrv.fcgi {
+		fastcgi_pass 	iip;
+		fastcgi_param   PATH_INFO $fastcgi_script_name;
+                fastcgi_param   REQUEST_METHOD $request_method;
+                fastcgi_param   QUERY_STRING $query_string;
+                fastcgi_param   CONTENT_TYPE $content_type;
+                fastcgi_param   CONTENT_LENGTH $content_length;
+	}
+
+}`
+
+You would configure this setup by pointing the `iipServerBaseUrl` to `http://example.com:9000/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image_directory_name`.
+
+### Memcached
+
+The 0.9.9 release of the IIP Image Server supports the definition of multiple memcached instances for caching pre-processed images. This dramatically reduces the response time of the tile server, and is especially useful for often-consulted books. Notes on how to set this up are available on the IIP website.
+
+In addition, the divaserve.php script also accepts a memcached server for caching the JSON response to be sent to the browser.
+
+
 Alternatives
 ------------
 
