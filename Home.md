@@ -8,13 +8,14 @@ TABLE OF CONTENTS
 *    [Code documentation](#code-documentation)
 *    [Development notes](#development-notes)
 *    [FAQs](#faqs)
+*    [Release notes](#release-notes)
 
-<a name="description"></a>
+<a name="wiki-description"></a>
 Description
 -------------
 Diva.js (Document Image Viewer with AJAX) is a Javascript frontend for viewing documents, designed to work with digital libraries to present multi-page documents as a single, continuous item. Only the pages that are being viewed at any given time are actually present in the document, with the rest appended as necessary, ensuring efficient memory usage and high loading speeds. Written as a jQuery plugin, diva.js requires the jQuery Javascript library, along with several jQuery plugins and the jQuery UI, all of which are included. On the backend, the images will be served by IIPImage server after processing, and the image information will be sent, in JSON format, through an AJAX request by a PHP script (also included).
 
-<a name="usage-instructions"></a>
+<a name="wiki-usage-instructions"></a>
 [[Usage instructions]]
 ----------------------
 
@@ -24,7 +25,7 @@ For more, including usage instructions on touch devices, see the [[Usage instruc
 
 You can find a demo running at <http://ddmal.music.mcgill.ca/diva/demo/>.
 
-<a name="setup-and-installation"></a>
+<a name="wiki-setup-and-installation"></a>
 [[Setup and installation|Installation]]
 ----------------------
 There are three main components to a diva.js install:
@@ -36,7 +37,7 @@ There are three main components to a diva.js install:
 
 For a complete guide, see [[Installation]].
 
-<a name="process"></a>
+<a name="wiki-process"></a>
 [[Process]]
 -----------
 This is a brief explanation of how the process works. For a more comprehensive overview of what exactly is happening when you request a document, see [[Process]].
@@ -49,19 +50,25 @@ This is a brief explanation of how the process works. For a more comprehensive o
 6.	Only pages that are near the viewport are loaded initially, but any time a user scrolls somewhere or attempts to go to a page, more will load as necessary.
 7.     If the user wants to zoom in or out, a new AJAX request is fired, with the new zoom level, and the images are reloaded again.
 
-<a name="code-documentation"></a>
+<a name="wiki-code-documentation"></a>
 [[Code documentation]]
 ----------------------
 If you need a more thorough explanation of the code than what's offered in the comments, check out the [[Code documentation]]. There, you will find documentation on each function - parameters, return value, purpose - and on each of the settings. See the next section for documentation on known bugs and issues to watch out for that will be relevant if you're going to be making any modifications to the code.
 
-<a name="development-notes"></a>
+<a name="wiki-development-notes"></a>
 [[Development notes]]
 ---------------------
 There are a few things that you may need to watch out for if you're going to be altering the code - strange workarounds that aren't fully explained in the comments, unexpected behaviour, straight-out bugs, etc. These have been documented as thoroughly as possible in the [[Development notes]].
 
 For a list of known and past issues, check out the [issue tracker](/DDMAL/diva.js/issues).
 
-<a name="faqs"></a>
+<a name="wiki-faqs"></a>
 [[FAQs]]
 -----------------------------------
 For answers to some frequently asked questions, see the [[FAQs]].
+
+<a name="wiki-release-notes"></a>
+Release notes
+-------------
+*    [[1.1.0]] (Released August 4, 2011)
+*    [[1.0.0]] (Released June 6, 2011)
