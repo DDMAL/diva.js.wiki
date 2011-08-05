@@ -105,7 +105,7 @@ A more thorough documentation of the individual functions and sections of the co
     *    [`getZoomLevel()`](#getZoomLevel)
 *    [Order in which functions are called](#order)
 
-<a name="overrideable-settings"></a>
+<a name="wiki-overrideable-settings"></a>
 
 Overrideable settings
 ---------------------
@@ -122,14 +122,14 @@ $('#documentpanel').diva({
 ```
 
 These settings are all referenced in the form `settings.variableName`; for instance, to access or change the `fixedPadding`, use `settings.fixedPadding`.
-<a name="adaptivePadding"></a>
+<a name="wiki-adaptivePadding"></a>
 ###adaptivePadding###
 
 *   **Type**: float
 *   **Mandatory**: no (defaults to 0.05)
 
 A decimal, between 0 and 1, that determines the padding between pages (vertically) and around the edges of pages (horizontally) based on the average height and width of the pages in the document. For instance, if set to 0.05, horizontal padding will be 5% of the average width and vertical padding will be 5% of the average height. To disabled adaptive padding and instead used a fixed padding per page, set this to 0; the fixed padding per page can then be set in [`settings.fixedPadding`](#fixedPadding).
-<a name="backendServer"></a>
+<a name="wiki-backendServer"></a>
 ###backendServer###
 
 *   **Type**: string
@@ -139,56 +139,56 @@ The address to the script serving up the JSON data. Format:
 ```javascript
     backendServer: "http://www.yourdomain.com/divaserve.php?d=[image directory]",
 ```
-<a name="enableAutoTitle"></a>
+<a name="wiki-enableAutoTitle"></a>
 ###enableAutoTitle###
 
 *   **Type**: boolean
 *   **Mandatory**: no (defaults to true)
 
 If set to true, a div element with id `1-diva-title` (assuming there is only one document viewer on the page) will be created as the first child of the wrapper element (the element that the document viewer is created upon), and that div will contain the title of the document. This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the [`getItemTitle()`](#getItemTitle) method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting `#1-diva-title`.
-<a name="enableFullscreen"></a>
+<a name="wiki-enableFullscreen"></a>
 ###enableFullscreen###
 
 *   **Type**: boolean
 *   **Mandatory**: no (defaults to true)
 
 Enable or disable fullscreen mode. Fullscreen mode can be toggled using an icon that appears, by default, in the top left corner of the document.
-<a name="enableGotoPage"></a>
+<a name="wiki-enableGotoPage"></a>
 ###enableGotoPage###
 
 *    **Type**: boolean
 *    **Mandatory**: No (defaults to true)
 
 Set to true if you want a "Go to page" input field, where the user can enter the page number they want to jump directly to.
-<a name="enableKeyScroll"></a>
+<a name="wiki-enableKeyScroll"></a>
 ###enableKeyScroll###
 
 *   **Type**: boolean
 *   **Mandatory**: No (defaults to true)
 
 If set to true, the user can scroll down through the document by pressing the page up and page down keys anywhere on the page. This overrides the default page up/down key behaviour of scrolling the entire document, and can be disabled if desired.
-<a name="enableSpaceScroll"></a>
+<a name="wiki-enableSpaceScroll"></a>
 ###enableSpaceScroll###
 
 *   **Type**: boolean
 *   **Mandatory**: No (defaults to false)
 
 If set to true, the user can scroll down through the document by pressing the space key anywhere on the page. Set to false initially to prevent interference with possible search bars or input boxes.
-<a name="enableZoomSlider"></a>
+<a name="wiki-enableZoomSlider"></a>
 ###enableZoomSlider###
 
 *    **Type**: boolean
 *    **Mandatory**: No (defaults to true)
 
 Set to true if you want a zoom slider, set to false if you don't. If there is no zoom slider, then the user can still zoom in and out, but can only do it through double-clicking (or pinch-zooming on a touch device).
-<a name="fixedPadding"></a>
+<a name="wiki-fixedPadding"></a>
 ###fixedPadding###
 
 *   **Type**: integer
 *   **Mandatory**: No (defaults to 0)
 
 The number of pixels of padding between pages and on the left and right sides of pages. Only used if [`settings.adaptivePadding`](#adaptivePadding) is set to 0. If the width of the pages is sufficiently smaller than the width of the document viewer, then the width will vary; however, this setting will always dictate the minimum width.
-<a name="iipServerBaseUrl"></a>
+<a name="wiki-iipServerBaseUrl"></a>
 ###iipServerBaseUrl###
 
 *    **Type**: string
@@ -198,21 +198,21 @@ The address to the IIPImage server script, along with the absolute path to the d
 ```javascript
     iipServerBaseUrl: "http://www.yourdomain.com/path-to-cgi-directory/iipsrv-script-name?FIF=/path/to/images/",
 ```
-<a name="maxZoomLevel"></a>
+<a name="wiki-maxZoomLevel"></a>
 ###maxZoomLevel###
 
 *    **Type**: integer
 *    **Mandatory**: No (defaults to the max zoom of the images, as obtained through the AJAX request)
 
 You only need to change this if you want to limit the number of times users can zoom in. It is not recommended that you change this unless you know what the maximum zoom level is for the document you will be showing, as setting to above the maximum zoom level will have undesired results.
-<a name="minZoomLevel"></a>
+<a name="wiki-minZoomLevel"></a>
 ###minZoomLevel###
 
 *    **Type**: integer
 *    **Mandatory**: No (defaults to 0)
 
 You only need to change this if you want to limit the number of times users can zoom out. Make sure that this value is lower than (or equal to, if you want to prevent zooming entirely) that for [`settings.maxZoomLevel`](#maxZoomLevel).
-<a name="onJump"></a>
+<a name="wiki-onJump"></a>
 ###onJump###
 
 *   **Type**: function
@@ -225,7 +225,7 @@ A callback function that will be executed each time the user attempts to go stra
         doSomethingElse();
     },
 ```
-<a name="onScroll"></a>
+<a name="wiki-onScroll"></a>
 ###onScroll###
 
 *   **Type**: function
@@ -240,7 +240,7 @@ Wrap the function call(s) and/or steps in an anonymous function, in the followin
         doSomethingElse();
     },
 ```
-<a name="onScrollDown"></a>
+<a name="wiki-onScrollDown"></a>
 ###onScrollDown###
 
 *   **Type**: function
@@ -253,7 +253,7 @@ A callback function that is only executed when a user scrolls down. Format:
         doSomethingElse();
     },
 ```
-<a name="onScrollUp"></a>
+<a name="wiki-onScrollUp"></a>
 ###onScrollUp###
 
 *   **Type**: function
@@ -266,7 +266,7 @@ A callback function that is only executed when a user scrolls up. Format:
         doSomethingElse();
     },
 ```
-<a name="onZoom"></a>
+<a name="wiki-onZoom"></a>
 ###onZoom###
 
 *   **Type**: function
@@ -281,7 +281,7 @@ Format:
         doSomethingElse();
     },
 ```
-<a name="onZoomIn"></a>
+<a name="wiki-onZoomIn"></a>
 ###onZoomIn###
 
 *   **Type**: function
@@ -294,7 +294,7 @@ A callback function that is only executed when the user zooms in. Should be wrap
         doSomethingElse();
     },
 ```
-<a name="onZoomOut"></a>
+<a name="wiki-onZoomOut"></a>
 ###onZoomOut###
 
 *   **Type**: function
@@ -307,28 +307,28 @@ A callback function that is only executed when the user zooms out. Should be wra
         doSomethingElse();
     },
 ```
-<a name="tileFadeSpeed"></a>
+<a name="wiki-tileFadeSpeed"></a>
 ###tileFadeSpeed###
 
 *   **Type**: integer or string
 *   **Mandatory**: No (defaults to 300)
 
 Used in conjunction with the jQuery [`fadeIn`](http://api.jquery.com/fadein/) method. Sets the duration of the animation, in milliseconds. The strings 'fast' and 'slow' can also be used to indicate durations of 200 and 600 milliseconds, respectively.
-<a name="tileHeight"></a>
+<a name="wiki-tileHeight"></a>
 ###tileHeight###
 
 *    **Type**: integer
 *    **Mandatory**: No (defaults to 256)
 
 The height of the tiles, in pixels. Usually tiles are 256x256, but if you have nonstandard tile sizes then you can change this.
-<a name="tileWidth"></a>
+<a name="wiki-tileWidth"></a>
 ###tileWidth###
 
 *    **Type**: integer
 *    **Mandatory**: No (defaults to 256)
 
 The width of the tiles, in pixels. Same as above.
-<a name="zoomLevel"></a>
+<a name="wiki-zoomLevel"></a>
 ###zoomLevel###
 
 *    **Type**: integer
@@ -336,53 +336,53 @@ The width of the tiles, in pixels. Same as above.
 
 The initial zoom level. If the zoom slider has been enabled, then this is the value the zoom slider will show. If you have changed the values for [`settings.minZoomLevel`](#minZoomLevel) and/or [`settings.maxZoomLevel`](#maxZoomLevel) it is a good idea to check that this value lies within that range.
 
-<a name="non-overrideable-settings"></a>
+<a name="wiki-non-overrideable-settings"></a>
 
 Non-overrideable settings
 -------------------------
 
 These variables cannot be overridden upon instantiation. They are first declared/initialised in the `globals` array. As above, these settings are all referenced in the form `settings.variableName`.
-<a name="centerX"></a>
+<a name="wiki-centerX"></a>
 ###centerX###
 
 *    **Type**: integer
 *    **Initialised in**: [`scrollAfterRequest()`](#scrollAfterRequest); the x- and y-coordinates of the new center of the viewport are calculated only if the zoom event has been triggered by a double-click
 
 The x-coordinate of the center of the viewport before the double-click event. Relative to the left edge of the document viewer.
-<a name="centerY"></a>
+<a name="wiki-centerY"></a>
 ###centerY###
 
 *    **Type**: integer
 *    **Initialised in**: [`scrollAfterRequest()`](#scrollAfterRequest); the x- and y-coordinates of the new center of the viewport are calculated only if the zoom event has been triggered by a double-click
 
 The y-coordinate of the center of the viewport before the double-click event. Relative to the top edge of the document viewer.
-<a name="currentPageIndex"></a>
+<a name="wiki-currentPageIndex"></a>
 ###currentPageIndex###
 
 *    **Type**: integer
 *    **Initialised in**: [`setCurrentPage()`](#setCurrentPage); set to the page that has been determined to be the current page (see the function's documentation for more on how that is determined)
-<a name="dimAfterZoom"></a>
+<a name="wiki-dimAfterZoom"></a>
 ###dimAfterZoom###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to the value of [`settings.totalHeight`](#totalHeight)
 
 Used for calculating the zoom change ratio.
-<a name="dimBeforeZoom"></a>
+<a name="wiki-dimBeforeZoom"></a>
 ###dimBeforeZoom###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to the value of [`settings.dimAfterZoom`](#dimAfterZoom) after the scroll request has taken place
 
 Holds the total height (including padding) of the item at the previous zoom.
-<a name="doubleClick"></a>
+<a name="wiki-doubleClick"></a>
 ###doubleClick###
 
 *    **Type**: boolean
 *    **Initialised in**: [`handleZoom()`](#handleZoom) or [`handleDoubleClick()`](#handleDoubleClick); set to false in the former and true in the latter
 
 If a double-click triggered the the most zoom, it will be true; otherwise, it will be false. Set to false initially.
-<a name="elementSelector"></a>
+<a name="wiki-elementSelector"></a>
 ###elementSelector###
 
 *   **Type**: string
@@ -397,84 +397,84 @@ $('#documentviewer').diva({
 ```
 
 then `settings.elementSelector` would hold `#documentviewer`. Note that the element should be a block element, most likely a div, and should be created before calling `diva` on it, preferably as part of the original HTML document.
-<a name="firstAjaxRequest"></a>
+<a name="wiki-firstAjaxRequest"></a>
 ###firstAjaxRequest###
 
 *   **Type**: boolean
 *   **Initialised in**: `globals`; set to true initially, and set to false after the first ajax request in [`ajaxRequest()`](#ajaxRequest).
 
 Used to initialise some settings and perform some steps required only after the first AJAX request.
-<a name="firstPageLoaded"></a>
+<a name="wiki-firstPageLoaded"></a>
 ###firstPageLoaded###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to 0 after every ajax request
 
 Holds the index of the first page visible in the viewport (i.e. appended to the DOM). Modified in [`attemptPageShow()`](#attemptPageShow) and in [`attemptPageHide()`](#attemptPageHide).
-<a name="fullscreenStatusbar"></a>
+<a name="wiki-fullscreenStatusbar"></a>
 ###fullscreenStatusbar###
 
 *   **Type**: object
 *   **Initialised in**: [`createFullscreenStatusbar()`](#createFullscreenStatusbar)
 
 Holds the object created by the `$.pnotify` plugin, which shows the current page that the user is viewing when in fullscreen mode.
-<a name="heightAbovePages"></a>
+<a name="wiki-heightAbovePages"></a>
 ###heightAbovePages###
 
 *    **Type**: array
 *    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); the height above each page is calculated when looping through the [`settings.pages`](#pages) array.
 
 Used for jumping to specific pages, as well as for calculating the offset, of each page, from the top of the container element.
-<a name="horizontalOffset"></a>
+<a name="wiki-horizontalOffset"></a>
 ###horizontalOffset###
 
 *    **Type**: integer
 *    **Initialised in**: [`handleZoom()`](#handleZoom); set to the current horizontal scroll from the left edge of the viewport (just before the user zooms in)
 
 Used in [`scrollAfterRequest()`](#scrollAfterRequest) for calculating the desired horizontal scroll after each AJAX request (entering/leaving fullscreen, zooming in or out).
-<a name="horizontalPadding"></a>
+<a name="wiki-horizontalPadding"></a>
 ###horizontalPadding###
 
 *   **Type**: integer
 *   **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set after the first request to either the fixed padding or the calculated padding based on the average width and [`settings.adaptivePadding`](#adaptivePadding)
 
 If adaptive padding is set, then this will be recalculated after each AJAX request.
-<a name="inFullScreen"></a>
+<a name="wiki-inFullScreen"></a>
 ###inFullScreen###
 
 *   **Type**: boolean
 *   **Initialised in**: `globals`; set to false initially, then set to true/false in [`handleEvents()`](#handleEvents) upon the user entering/leaving fullscreen mode, respectively
 
 Used to determine if the user is in fullscreen mode or not.
-<a name="itemTitle"></a>
+<a name="wiki-itemTitle"></a>
 ###itemTitle###
 
 *   **Type**: string
 *   **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to the title of the document, as indicated in the JSON response, after the first AJAX request only
 
 The title of the document. Used within a div of id `1-diva-title`. Can be retrieved using the public method [`getItemTitle()`](#getItemTitle).
-<a name="lastPageLoaded"></a>
+<a name="wiki-lastPageLoaded"></a>
 ###lastPageLoaded###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest()`](#ajaxRequest) while looping through the array of pages; set to the index of the last page (i.e. the page with the highest index) that is part of the DOM
 
 Used for determining the next page that should be loaded (when scrolling down) and the next page that should be removed from the DOM (when scrolling up).
-<a name="maxHeight"></a>
+<a name="wiki-maxHeight"></a>
 ###maxHeight###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to the value of the `mx_h` variable returned from the AJAX request
 
 Not currently used, but may be used in future versions for the [orientation change feature](/DDMAL/diva.js/issues/4).
-<a name="maxWidth"></a>
+<a name="wiki-maxWidth"></a>
 ###maxWidth###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to the value of the `mx_w` variable returned from the AJAX request
 
 Used for determining the amount of horizontal padding for smaller pages in cases where the page width plus the horizontal padding is larger than the viewport.
-<a name="numPages"></a>
+<a name="wiki-numPages"></a>
 ###numPages###
 
 *    **Type**: integer
@@ -482,7 +482,7 @@ Used for determining the amount of horizontal padding for smaller pages in cases
 
 Used in [`inRange()`](#inRange) for determining if a page index is a valid index.
 
-<a name="pages"></a>
+<a name="wiki-pages"></a>
 ###pages###
 
 *    **Type**: array
@@ -498,82 +498,82 @@ An array holding the data for all the pages in this document. Each element in th
 *    `m_z`: The maximum zoom of the image.
 
 The variable names are all fairly short to cut down on the amount of data transferred in each request. 
-<a name="panelHeight"></a>
+<a name="wiki-panelHeight"></a>
 ###panelHeight###
 
 *    **Type**: integer
 *    **Initialised in**: [`init()`](#init); set to the height of the outer element, `1-diva-outer` (set in the CSS file)
 
 When an Apple touch device is detected, an optimal size is calculated and set for the height within [`handleEvents()`](#handleEvents). Recalculated when toggling fullscreen mode.
-<a name="panelWidth"></a>
+<a name="wiki-panelWidth"></a>
 ###panelWidth###
 
 *    **Type**: integer
 *    **Initialised in**: [`init()`](#init); set to the width of the outer element, which is itself inherited from the element the document viewer is instantiated on
 
 This is also reset for Apple touch devices based on the size of the screen of the device. For normal screens, this is set to the width of the element the plugin object was created on (i.e., [`settings.elementSelector`](#elementSelector). For that reason it is important to set the width of the container element.
-<a name="prevVptTop"></a>
+<a name="wiki-prevVptTop"></a>
 ###prevVptTop###
 
 *    **Type**: integer
 *    **Initialised in**: [`scrollAfterRequest()`](#scrollAfterRequest); set to 0
 
 Used for determining the direction of the scroll. First set in [`scrollAfterRequest()`](#scrollAfterRequest) (so that it is set back to 0 after the initial load and each zoom event), but also modified in [`handleScroll()`](#handleScroll), where it is set to the current scroll.
-<a name="scaleWait"></a>
+<a name="wiki-scaleWait"></a>
 ###scaleWait###
 
 *   **Type**: boolean
 *   **Initialised in**: `globals`; set to to false initially, then set to true at the beginning of each pinch-zoom event (handled by [`scale()`](#scale)), then set to false after that zoom event is complete (within [`ajaxRequest()`](#ajaxRequest))
 
 Used for preventing multiple scale events (when only one is desired) from being fired on the iPad. Functions as a sort of timeout.
-<a name="scrollSoFar"></a>
+<a name="wiki-scrollSoFar"></a>
 ###scrollSoFar###
 
 *    **Type**: integer
 *    **Initialised in**: [`handleScroll()`](#handleScroll); set to the user's current vertical scroll, relative to the top of the `outerdrag` element
 
 Used mainly for determining if a page is within the current viewport or not.
-<a name="totalHeight"></a>
+<a name="wiki-totalHeight"></a>
 ###totalHeight###
 
 *    **Type**: integer
 *    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to the height of all the images stacked together, plus the padding between the pages
 
 Used for setting the height of the inner element (`1-diva-inner`), as that must be set for the dragScrollable plugin.
-<a name="verticalOffset"></a>
+<a name="wiki-verticalOffset"></a>
 ###verticalOffset###
 
 *    **Type**: integer
 *    **Initialised in**: [`handleZoom()`](#handleZoom); set to the current vertical scroll from the top of the viewport (just before the user zooms in)
 
 Used in [`scrollAfterRequest()`](#scrollAfterRequest) for calculating the desired vertical scroll after each AJAX request (entering/leaving fullscreen, zooming in or out).
-<a name="verticalPadding"></a>
+<a name="wiki-verticalPadding"></a>
 ###verticalPadding###
 
 *   **Type**: integer
 *   **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set after the first request to either the fixed padding or the calculated padding based on the average height and [`settings.adaptivePadding`](#adaptivePadding)
 
 If adaptive padding is set, then this will be recalculated after each AJAX request. Used for determining the padding between pages.
-<a name="viewerXOffset"></a>
+<a name="wiki-viewerXOffset"></a>
 ###viewerXOffset###
 
 *    **Type**: integer
 *    **Initialised in**: [`handleEvents()`](#handleEvents); set within the jQuery `dblclick()` event handler to the offset from the left edge of the document viewer to the left edge of the window
 
 Used when zooming in or out through double-clicking.
-<a name="viewerYOffset"></a>
+<a name="wiki-viewerYOffset"></a>
 ###viewerYOffset###
 
 *    **Type**: integer
 *    **Initialised in**: [`handleEvents()`](#handleEvents); set within the jQuery `dblclick()` event handler to the offset from the top of the document viewer to the top of the window
 
 Used when zooming in or out through double-clicking.
-<a name="private-functions"></a>
+<a name="wiki-private-functions"></a>
 
 Private functions
 -----------------
 
-<a name="verticallyInViewport"></a>
+<a name="wiki-verticallyInViewport"></a>
 ###verticallyInViewport(top, bottom)###
 
 *   **Parameters**: 2
@@ -583,7 +583,7 @@ Private functions
 *   **Called by**: [`isPageVisible()`](#isPageVisible), [`isTileVisible()`](#isTileVisible)
 
 Given the coordinates of the top and bottom of a page or tile, it will check if that page is within the viewport or not, returning true if it is and false if it is not. This is determined based on where the user is in the document (through the vertical scroll) and the coordinates given.
-<a name="isPageLoaded"></a>
+<a name="wiki-isPageLoaded"></a>
 ###isPageLoaded(pageIndex)###
 
 *   **Parameters**: 1
@@ -592,7 +592,7 @@ Given the coordinates of the top and bottom of a page or tile, it will check if 
 *   **Called by**: [`loadPage()`](#loadPage), [`deletePage()`](#deletePage)
 
 Checks if a page has been appended to the DOM or not. Since diva.js uses virtual rendering techniques, all pages that have been appended to the DOM either are visible in the viewport or are very close to the edge, and vice versa. The actual check is done using the `length` property through a jQuery selector for the div with the ID corresponding to the pageIndex parameter - if the length is 0, then the function returns false; otherwise, it returns true.
-<a name="isPageVisible"></a>
+<a name="wiki-isPageVisible"></a>
 ###isPageVisible(pageIndex)###
 
 *   **Parameters**: 1
@@ -601,7 +601,7 @@ Checks if a page has been appended to the DOM or not. Since diva.js uses virtual
 *   **Called by**: [`attemptPageShow()`](#attemptPageShow), [`ajaxRequest()`](#ajaxRequest)
 
 Calculates the top and bottom coordinates of the parameter page, then calls [`verticallyInViewport`](#verticallyInViewport).
-<a name="isTileVisible"></a>
+<a name="wiki-isTileVisible"></a>
 ###isTileVisible(pageIndex, tileRow, tileCol)###
 
 *   **Parameters**: 3
@@ -612,7 +612,7 @@ Calculates the top and bottom coordinates of the parameter page, then calls [`ve
 *   **Called by**: [`loadPage()`](#loadPage)
 
 Calculates the top and bottom coordinates of the tile specified by the parameters, then calls [`verticallyInViewport()`](#verticallyInViewport).
-<a name="isTileLoaded"></a>
+<a name="wiki-isTileLoaded"></a>
 ###isTileLoaded(pageIndex, tileNumber)###
 
 *   **Parameters**: 2
@@ -622,7 +622,7 @@ Calculates the top and bottom coordinates of the tile specified by the parameter
 *   **Called by**: [`loadPage()`](#loadPage)
 
 Checks if a specific tile has been appended to the DOM or not.
-<a name="loadPage"></a>
+<a name="wiki-loadPage"></a>
 ###loadPage(pageIndex)###
 
 *    **Parameters**: 1
@@ -633,7 +633,7 @@ Checks if a specific tile has been appended to the DOM or not.
 If the page is not present in the document body (determined by calling [`isPageLoaded()`](#isPageLoaded)), then this function will create a div with an ID of `?-diva-page-n` where `n` is the index, in the array of pages, of the page to append, and `?` refers to the prefix of the ID of this element (see [`settings.elementSelector`](#elementSelector)).  First, the left offset of the page div is calculated based on the width of the page as well as the maximum width amongst all the pages (see in-code calculations and comments for details). Within the page div, each tile in the image is looped through, and the corresponding left and top offsets calculated; if that tile is determined to be near the viewport vertically (see [`verticallyInViewport()`](#verticallyInViewport)), the div for that tile is then added to the string to be appended. This is done using an array as a string builder instead of string concatenation (with `push()` instead of `+`) to improve speed. Each page is positioned absolutely, as is each tile within each page.
 
 The div is then appended directly to the document body. Note that this function is only called when it has been previously determined that the page is near the viewport (within the calling function). Furthermore, if the div is already present in the document body, but not all of its tiles are, then the tiles that are near the viewport will be appended as needed.
-<a name="deletePage"></a>
+<a name="wiki-deletePage"></a>
 ###deletePage(pageIndex)###
 
 *   **Parameters**: 1
@@ -642,7 +642,7 @@ The div is then appended directly to the document body. Note that this function 
 *   **Called by**: [`attemptPageHide()`](#attemptPageHide)
 
 If the page is present in the document body (determined by calling [`isPageLoaded()`](#isPageLoaded)), then the div containing the page will be removed using jQuery's [`remove()`](http://api.jquery.com/remove) function using the div's ID as a selector. Whether or not the page should be visible or not is determined in the calling function, [`attemptPageHide()`](#attemptPageHide).
-<a name="inRange"></a>
+<a name="wiki-inRange"></a>
 ###inRange(pageIndex)###
 
 *    **Parameters**: 1
@@ -651,7 +651,7 @@ If the page is present in the document body (determined by calling [`isPageLoade
 *    **Called by**: [`attemptPageShow()`](#attemptPageShow), [`attemptPageHide()`](#attemptPageHide), [`gotoPage()`](#gotoPage)
 
 A private helper function called by several others to check if the proposed pageIndex refers an index in the array of pages. Used for avoiding array index out of bounds errors and the like.
-<a name="aboveViewport"></a>
+<a name="wiki-aboveViewport"></a>
 ###aboveViewport(pageIndex)###
 
 *    **Parameters**: 1
@@ -663,7 +663,7 @@ Checks if a page is above the viewport or not. Used when the user is scrolling d
 *    When called by [`attemptPageShow()`](#attemptPageShow): If the page is above the viewport, then this page should not be shown but the next page should still be checked for viewport nearness. [`attemptPageShow()`](#attemptPageShow) will thus recursively call itself with `pageIndex + 1` as the first parameter.
 *    When called by [`attemptPageHide()`](#attemptPageHide): If the page is above the viewport, then the page should be deleted from the DOM. [`deletePage()`](#deletePage) is then called with this `pageIndex` passed as a parameter, [`settings.firstPageLoaded`](#firstPageLoaded) is incremented to reflect the new "first page loaded" and [`attemptPageHide()`](#attemptPageHide) will then recursively call itself with the new [`settings.firstPageLoaded`](#firstPageLoaded) passed as the `pageIndex`.
 
-<a name="belowViewport"></a>
+<a name="wiki-belowViewport"></a>
 ###belowViewport(pageIndex)###
 
 *    **Parameters**: 1
@@ -674,7 +674,7 @@ Checks if a page is above the viewport or not. Used when the user is scrolling d
 Checks if a page is below the viewport or not. Used when the user is scrolling up, in two ways:
 *    When called by [`attemptPageShow()`](#attemptPageShow): If the page is below the viewport, then this page should not be shown but the next page should still be checked for viewport nearness. [`attemptPageShow`](#attemptPageShow) will thus recursively call itself with `pageIndex - 1` as the first parameter.
 *    When called by [`attemptPageHide()`](#attemptPageHide): If the page is below the viewport, then the page should be deleted from the DOM. [`deletePage()`](#deletePage) is then called with this `pageIndex` passed as a parameter, [`settings.lastPageLoaded`](#lastPageLoaded) is decremented to reflect the new "last page loaded" and [`attemptPageHide()`](#attemptPageHide) will then recursively call itself with the new [`settings.lastPageLoaded`](#lastPageLoaded) passed as the `pageIndex`.
-<a name="setCurrentPage"></a>
+<a name="wiki-setCurrentPage"></a>
 ###setCurrentPage(direction, pageIndex)###
 
 *   **Parameters**: 2
@@ -684,7 +684,7 @@ Checks if a page is below the viewport or not. Used when the user is scrolling u
 *    **Called by**: [`setCurrentPage()`](#setCurrentPage) (recursively), [`attemptPageShow()`](#attemptPageShow), [`gotoPage()`](#gotoPage)
 
 This function determines the what the "current page" is, stores it in [`settings.currentPageLoaded`](#currentPageLoaded), then updates the "Current page" element to reflect the new current page (if it has changed). The "current page" is considered to be the first page whose top is below the viewport, **unless** the top of that page is below the middle of the viewport; in that case, the previous page is taken. If there are no pages with tops below the top of the viewport, the last page is taken as the current page. However, if the direction is set to 0, then the above is bypassed and the current page is set to be the optional `pageIndex` parameter.
-<a name="attemptPageShow"></a>
+<a name="wiki-attemptPageShow"></a>
 ###attemptPageShow(pageIndex, direction)###
 
 *    **Parameters**: 2
@@ -694,7 +694,7 @@ This function determines the what the "current page" is, stores it in [`settings
 *    **Called by**: [`attemptPageShow()`](#attemptPageShow) (recursively), [`adjustPages()`](#adjustPages)
 
 Recursive function.
-<a name="attemptPageHide"></a>
+<a name="wiki-attemptPageHide"></a>
 ###attemptPageHide(pageIndex, direction)###
 
 *    **Parameters**: 2
@@ -704,7 +704,7 @@ Recursive function.
 *    **Called by**: [`attemptPageHide()`](#attemptPageHide) (recursively), [`adjustPages()`](#adjustPages)
 
 Also recursive.
-<a name="adjustPages"></a>
+<a name="wiki-adjustPages"></a>
 ###adjustPages(direction)###
 
 *    **Parameters**: 1
@@ -713,7 +713,7 @@ Also recursive.
 *    **Called by**: [`handleScroll()`](#handleScroll)
 
 Handles calling the functions that will attempt to show/hide pages as necessary.
-<a name="scrollAfterRequest"></a>
+<a name="wiki-scrollAfterRequest"></a>
 ###scrollAfterRequest()###
 
 *    **Parameters**: 0
@@ -721,7 +721,7 @@ Handles calling the functions that will attempt to show/hide pages as necessary.
 *    **Called by**: [`ajaxRequest()`](#ajaxRequest)
 
 Takes care of vertical and horizontal scrolling after an ajax request.
-<a name="ajaxRequest"></a>
+<a name="wiki-ajaxRequest"></a>
 ###ajaxRequest(zoomLevel)###
 
 *    **Parameters**: 1
@@ -732,7 +732,7 @@ Takes care of vertical and horizontal scrolling after an ajax request.
 This function is called upon both the initial page load (with the zoom level used being the default zoom level, as set in [`settings.zoomLevel`](#zoomLevel) and each zoom event (either through the zoom slider or double-clicking). It firsts changes some of the settings based on the data returned from the request (the max width, the number of pages, the height above each page, etc), then loops through the first few pages that should be visible in the viewport and appends them to the DOM. Then, after the initial pages are loaded, it calls [`scrollAfterRequest()`](#scrollAfterRequest) to scroll the user to the proper place. If the request was triggered by a zoom slider event, then this place is calculated based on the user's position in the document at the previous zoom; if it was triggered by a double-click event, then the coordinates of the double-click event are used to determine the new center of the viewport. Otherwise, if this is the initial page load, then the user is only scrolled horizontally (so that the pages are centered in the viewport).
 
 See the [relevant section in the development notes](Development-notes#ajax-request) for the data that is being returned from each AJAX request.
-<a name="handleScroll"></a>
+<a name="wiki-handleScroll"></a>
 ###handleScroll()###
 
 *    **Parameters**: 0
@@ -740,7 +740,7 @@ See the [relevant section in the development notes](Development-notes#ajax-reque
 *    **Called by**: [`handleEvents()`](#handleEvents)
 
 Calls [`adjustPages()`](#adjustPages) to handle the necessary appending and removing of pages. Stores the vertical scroll within [`settings.scrollSoFar`](#scrollSoFar).
-<a name="handleZoom"></a>
+<a name="wiki-handleZoom"></a>
 ###handleZoom(zoomLevel)###
 
 *    **Parameters**: 1
@@ -749,7 +749,7 @@ Calls [`adjustPages()`](#adjustPages) to handle the necessary appending and remo
 *    **Called by**: [`handleZoomSlide()`](#handleZoomSlide), [`handleDoubleClick()`](#handleDoubleClick)
 
 Handles all zoom events.
-<a name="handleZoomSlide"></a>
+<a name="wiki-handleZoomSlide"></a>
 ###handleZoomSlide(zoomLevel)###
 
 *   **Parameters**: 1
@@ -758,7 +758,7 @@ Handles all zoom events.
 *   **Called by**: [`scale()`](#scale), [`createZoomSlider()`](#createZoomSlider)
 
 Handles the zoom sliding event.
-<a name="gotoPage"></a>
+<a name="wiki-gotoPage"></a>
 ###gotoPage(pageNumber)###
 
 *    **Parameters**: 1
@@ -767,7 +767,7 @@ Handles the zoom sliding event.
 *    **Called by**: [`createGotoPage()`](#createGotoPage), [`this.gotoPage()`](#this.gotoPage)
 
 Returns true if we can jump to that page; else (in the case of an invalid or out of range page ID) return false. If the page does exist, the amount to scroll vertically is determined by an array lookup within [`settings.heightAbovePages`](#heightAbovePages).
-<a name="handleDoubleClick"></a>
+<a name="wiki-handleDoubleClick"></a>
 ###handleDoubleClick(event, viewer)###
 
 *    **Parameters**: 2
@@ -776,7 +776,7 @@ Returns true if we can jump to that page; else (in the case of an invalid or out
 *    **Called by**: [`handleEvents()`](#handleEvents)
 
 Handles double-clicking to zoom in or out.
-<a name="blockMove"></a>
+<a name="wiki-blockMove"></a>
 ###blockMove(event)###
 
 *   **Parameters**: 1
@@ -785,7 +785,7 @@ Handles double-clicking to zoom in or out.
 *   **Called by**: [`handleEvents()`](#handleEvents) 
 
 Bound to the `touchmove` native event when an Apple touch device is detected. Prevents the user from moving the page.
-<a name="scale"></a>
+<a name="wiki-scale"></a>
 ###scale(event)###
 
 *   **Parameters**: 1
@@ -794,7 +794,7 @@ Bound to the `touchmove` native event when an Apple touch device is detected. Pr
 *   **Called by**: [`handleEvents()`](#handleEvents) 
 
 Bound to the `gestureend` native event when an Apple touch device is detected. Adds pinch-zooming support.
-<a name="handleEvents"></a>
+<a name="wiki-handleEvents"></a>
 ###handleEvents()###
 
 *   **Parameters**: 0
@@ -803,7 +803,7 @@ Bound to the `gestureend` native event when an Apple touch device is detected. A
 
 Most of the events (scrolling, zooming, etc) are handled here. Most of the Apple touch device detection and support also occurs here.
 
-<a name="createZoomSlider"></a>
+<a name="wiki-createZoomSlider"></a>
 ###createZoomSlider()###
 
 *    **Parameters**: 0
@@ -811,7 +811,7 @@ Most of the events (scrolling, zooming, etc) are handled here. Most of the Apple
 *    **Called by**: [`init()`](#init)
 
 Creates the zoom slider, with an div ID of `1-diva-zoom-slider`.
-<a name="createGotoPage"></a>
+<a name="wiki-createGotoPage"></a>
 ###createGotoPage()###
 
 *    **Parameters**: 0
@@ -819,7 +819,7 @@ Creates the zoom slider, with an div ID of `1-diva-zoom-slider`.
 *    **Called by**: [`init()`](#init)
 
 Creates the goto page jump box, with a div ID of `1-diva-goto-page`.
-<a name="init"></a>
+<a name="wiki-init"></a>
 ###init()###
 
 *    **Parameters**: 0
@@ -828,7 +828,7 @@ Creates the goto page jump box, with a div ID of `1-diva-goto-page`.
 
 Most of the initial setting initialisation and container element creation is performed here.
 
-<a name="public-functions"></a>
+<a name="wiki-public-functions"></a>
 Public functions
 ----------------
 
@@ -839,14 +839,14 @@ dv.publicFunction();
 var something = dv.anotherPublicFunction();
 ```
 where `diva-wrapper` is the ID of the element that diva.js has been instantiated upon. Note that calling public functions within private functions in the diva.js code does not work very well for some reason.
-<a name="this.getItemTitle"></a>
+<a name="wiki-this.getItemTitle"></a>
 ###this.getItemTitle()###
 
 *    **Parameters**: 0
 *    **Return type**: string
 
 Returns the title of the item.
-<a name="this.gotoPage"></a>
+<a name="wiki-this.gotoPage"></a>
 ###this.gotoPage(pageNumber)###
 
 *   **Parameters**: 1
@@ -854,34 +854,34 @@ Returns the title of the item.
 *    **Return type**: boolean
 
 Takes the page number (equal to the page index + 1) as a parameter. Used for jumping directly to a page. Returns the return value of [`gotoPage()`](#gotoPage).
-<a name="this.getCurrentPage"></a>
+<a name="wiki-this.getCurrentPage"></a>
 ###this.getCurrentPage()###
 
 *    **Parameters**: 0
 *    **Return type**: integer
 
 Returns the current page index in the array of pages. Since the array starts indexing from 0, it may be necessary to add 1 if the page number is desired.
-<a name="this.getZoomLevel"></a>
+<a name="wiki-this.getZoomLevel"></a>
 ###this.getZoomLevel()###
 
 *    **Parameters**: 0
 *    **Return type**: integer
 
 Returns the current zoom level.
-<a name="order"></a>
+<a name="wiki-order"></a>
 
 Order in which functions are called
 -----------------------------------
 
 May be useful if you need to add/modify something or if something is going wrong somewhere in the chain and you can't figure out where.
 
-*	init --> createZoomer, createGotoPage (and the related event handlers - gotoPage, handleZoom)
-*	initiateViewer --> ajaxRequest, handleScroll (event handler), handleDoubleClick (event handler)
-*	ajaxRequest --> nearViewport ... appendPage, scrollAfterRequest
-*	appendPage --> isPageLoaded
-*	handleScroll --> adjustPages
-*	adjustPages --> attemptPageShow, setCurrentPage, attemptPageHide
-*	attemptPageShow --> inRange ... (nearViewport ... appendPage) | (aboveViewport ... attemptPageShow), attemptPageShow | inRange ... (nearViewport ... appendPage) | (belowViewport ... attemptPageShow)
-*	attemptPageHide --> inRange ... aboveViewport ... deletePage, attemptPageHide (or the same with below viewport, depending on direction)
-*	handleZoom --> ajaxRequest
-*	gotoPage --> inRange ... setCurrentPage
+* init --> createZoomer, createGotoPage (and the related event handlers - gotoPage, handleZoom)
+* initiateViewer --> ajaxRequest, handleScroll (event handler), handleDoubleClick (event handler)
+* ajaxRequest --> nearViewport ... appendPage, scrollAfterRequest
+* appendPage --> isPageLoaded
+* handleScroll --> adjustPages
+* adjustPages --> attemptPageShow, setCurrentPage, attemptPageHide
+* attemptPageShow --> inRange ... (nearViewport ... appendPage) | (aboveViewport ... attemptPageShow), attemptPageShow | inRange ... (nearViewport ... appendPage) | (belowViewport ... attemptPageShow)
+* attemptPageHide --> inRange ... aboveViewport ... deletePage, attemptPageHide (or the same with below viewport, depending on direction)
+* handleZoom --> ajaxRequest
+* gotoPage --> inRange ... setCurrentPage
