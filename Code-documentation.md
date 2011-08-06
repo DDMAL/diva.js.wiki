@@ -103,7 +103,8 @@ A more thorough documentation of the individual functions and sections of the co
     *    [`gotoPage()`](#gotoPage)
     *    [`getCurrentPage()`](#getCurrentPage)
     *    [`getZoomLevel()`](#getZoomLevel)
-*    [Order in which functions are called](#order)
+*   [Utility functions](#utility-functions)
+*   [Order in which functions are called](#order)
 
 <a name="wiki-overrideable-settings"></a>
 
@@ -460,6 +461,13 @@ Used to initialise some settings and perform some steps required only after the 
 *    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to 0 after every ajax request
 
 Holds the index of the first page visible in the viewport (i.e. appended to the DOM). Modified in [`attemptPageShow()`](#attemptPageShow) and in [`attemptPageHide()`](#attemptPageHide).
+<a name="wiki-firstRowLoaded"></a>
+###firstRowLoaded###
+
+*   **Type**: integer
+*   **Initialised in**: [`loadGrid()`](#loadGrid); set to the index of the first row to be loaded
+
+Holds the index of the first row visible in the viewport (i.e. appended to the DOM). Modified in [`attemptRowShow()`](#attemptRowShow) and in [`attemptRowHide()`](#attemptRowHide).
 <a name="wiki-fullscreenStatusbar"></a>
 ###fullscreenStatusbar###
 
@@ -467,6 +475,13 @@ Holds the index of the first page visible in the viewport (i.e. appended to the 
 *   **Initialised in**: [`createFullscreenStatusbar()`](#createFullscreenStatusbar)
 
 Holds the object created by the `$.pnotify` plugin, which shows the current page that the user is viewing when in fullscreen mode.
+<a name="wiki-goDirectlyTo"></a>
+###goDirectlyTo###
+
+*   **Type**: integer
+*   **Initialised in**: [`init()`](#init)
+
+Holds the index of the page to jump directly to upon initial load, based on the hash parameter in the URL (e.g. `#p=10` would indicate a page number of 10 and thus an index of 9).
 <a name="wiki-heightAbovePages"></a>
 ###heightAbovePages###
 
@@ -488,6 +503,13 @@ Used in [`scrollAfterRequest()`](#scrollAfterRequest) for calculating the desire
 *   **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set after the first request to either the fixed padding or the calculated padding based on the average width and [`settings.adaptivePadding`](#adaptivePadding)
 
 If adaptive padding is set, then this will be recalculated after each AJAX request.
+<a name="wiki-ID"></a>
+###ID###
+
+*   **Type**: string
+*   **Initialised in**: [`init()`](#init); set to the return value of [`$.generateId('diva-')`](#generateId)
+
+Holds the prefix for all diva-related IDs for this document viewer. If there is only one document viewer on a page, the prefix will always be `1-diva-`.
 <a name="wiki-inFullScreen"></a>
 ###inFullScreen###
 
@@ -495,6 +517,13 @@ If adaptive padding is set, then this will be recalculated after each AJAX reque
 *   **Initialised in**: `globals`; set to false initially, then set to true/false in [`handleEvents()`](#handleEvents) upon the user entering/leaving fullscreen mode, respectively
 
 Used to determine if the user is in fullscreen mode or not.
+<a name="wiki-inGrid"></a>
+###inGrid###
+
+*   **Type**: boolean
+*   **Initialised in**: `globals`; set to false initially, then set to true/false in [`enterGrid()`](#enterGrid) and [`leaveGrid()`](#leaveGrid), respectively
+
+Used to determine if the user is in grid view or not.
 <a name="wiki-itemTitle"></a>
 ###itemTitle###
 
@@ -509,6 +538,13 @@ The title of the document. Used within a div of id `1-diva-title`. Can be retrie
 *    **Initialised in**: [`ajaxRequest()`](#ajaxRequest) while looping through the array of pages; set to the index of the last page (i.e. the page with the highest index) that is part of the DOM
 
 Used for determining the next page that should be loaded (when scrolling down) and the next page that should be removed from the DOM (when scrolling up).
+<a name="wiki-lastRowLoaded"></a>
+###lastRowLoaded###
+
+*   **Type**: integer
+*   **Initialised in**: [`loadGrid()`](#loadGrid); set to the index of the last row that is part of the DOM
+
+Used for determining the next row that should be loaded (when scrolling down) and the next row that should be removed from the DOM (when scrolling up).
 <a name="wiki-maxHeight"></a>
 ###maxHeight###
 
@@ -523,6 +559,13 @@ Not currently used, but may be used in future versions for the [orientation chan
 *    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to the value of the `mx_w` variable returned from the AJAX request
 
 Used for determining the amount of horizontal padding for smaller pages in cases where the page width plus the horizontal padding is larger than the viewport.
+<a name="wiki-mobileSafari"></a>
+###mobileSafari###
+
+*   **Type**: boolean
+*   **Initialised in**: [`init()`](#init); set to true if the value of the `navigator.platform` variable is `iPad`, `iPhone`, or `iPod`.
+
+For enabling special features (pinch-zooming, one-finger scroll) and better handling of panel dimensions on Apple touch devices.
 <a name="wiki-numPages"></a>
 ###numPages###
 
@@ -530,7 +573,13 @@ Used for determining the amount of horizontal padding for smaller pages in cases
 *    **Initialised in**: [`ajaxRequest()`](#ajaxRequest); set to the value of `data.pgs.length` (i.e. the length of the array of pages returned from the AJAX request)
 
 Used in [`inRange()`](#inRange) for determining if a page index is a valid index.
+<a name="wiki-numRows"></a>
+###numRows###
 
+*   **Type**: integer
+*   **Initialised in**: [`loadGrid()`](#loadGrid); set to the ceiling of the number of pages divided by the number of pages per row
+
+Used in [`rowInRange()`](#rowInRange) for determining if a row index is a valid index.
 <a name="wiki-pages"></a>
 ###pages###
 
@@ -575,6 +624,13 @@ Used for determining the direction of the scroll. First set in [`scrollAfterRequ
 *   **Initialised in**: `globals`; set to to false initially, then set to true at the beginning of each pinch-zoom event (handled by [`scale()`](#scale)), then set to false after that zoom event is complete (within [`ajaxRequest()`](#ajaxRequest))
 
 Used for preventing multiple scale events (when only one is desired) from being fired on the iPad. Functions as a sort of timeout.
+<a name="wiki-selector"></a>
+###selector###
+
+*   **Type**: string
+*   **Initialised in**: [`init()`](#init); set to the value of [`settings.ID`](#ID) with a `#` in front of it
+
+For easy selection of DOM elements.
 <a name="wiki-scrollSoFar"></a>
 ###scrollSoFar###
 
@@ -617,6 +673,20 @@ Used when zooming in or out through double-clicking.
 *    **Initialised in**: [`handleEvents()`](#handleEvents); set within the jQuery `dblclick()` event handler to the offset from the top of the document viewer to the top of the window
 
 Used when zooming in or out through double-clicking.
+<a name="wiki-zoomInCallback"></a>
+###zoomInCallback###
+
+*   **Type**: function
+*   **Initialised in**: [`this.zoomIn()`](#zoomIn2); set to the optional callback function parameter
+
+Used to hold the one-time callback for the [`this.zoomIn()`](#zoomIn2) public function.
+<a name="wiki-zoomOutCallback"></a>
+###zoomOutCallback###
+
+*   **Type**: function
+*   **Initialised in**: [`this.zoomOut()`](#zoomOut2); set to the optional callback function parameter
+
+Used to hold the one-time callback for the [`this.zoomOut()`](#zoomOut2) public function.
 <a name="wiki-private-functions"></a>
 
 Private functions
