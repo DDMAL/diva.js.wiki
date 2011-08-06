@@ -160,6 +160,13 @@ Enable or disable fullscreen mode. Fullscreen mode can be toggled using an icon 
 *    **Mandatory**: No (defaults to true)
 
 Set to true if you want a "Go to page" input field, where the user can enter the page number they want to jump directly to.
+<a name="wiki-enableGrid"></a>
+###enableGrid###
+
+*   **Type**: boolean
+*   **Mandatory**: No (defaults to true)
+
+Set to true if you want to enable grid mode, wherein the user can see multiple pages in one row. See issue #24 for background.
 <a name="wiki-enableKeyScroll"></a>
 ###enableKeyScroll###
 
@@ -212,6 +219,27 @@ You only need to change this if you want to limit the number of times users can 
 *    **Mandatory**: No (defaults to 0)
 
 You only need to change this if you want to limit the number of times users can zoom out. Make sure that this value is lower than (or equal to, if you want to prevent zooming entirely) that for [`settings.maxZoomLevel`](#maxZoomLevel).
+<a name="wiki-onFullscreen"></a>
+###onFullscreen###
+
+*   **Type**: function
+*   **Mandatory**: No (defaults to null)
+
+Callback function, executed when the user enters or exits fullscreen mode. Not executed during the initial load.
+<a name="wiki-onFullscreenEnter"></a>
+###onFullscreenEnter###
+
+*   **Type**: function
+*   **Mandatory**: No (defaults to null)
+
+Callback function, executed whenever the user enters fullscreen mode. Not executed during the initial load, if the initial load happens to be in fullscreen mode.
+<a name="wiki-onFullscreenExit"></a>
+###onFullscreenExit###
+
+*   **Type**: function
+*   **Mandatory**: No (defaults to null)
+
+Callback function, executed whenever the user exits fullscreen mode.
 <a name="wiki-onJump"></a>
 ###onJump###
 
@@ -225,6 +253,13 @@ A callback function that will be executed each time the user attempts to go stra
         doSomethingElse();
     },
 ```
+<a name="wiki-onReady"></a>
+###onReady###
+
+*   **Type**: function
+*   **Mandatory**: No (defaults to null)
+
+Callback function, executed when (and only when) the initial load is complete. Defined near the end of [`loadDocument()`](#loadDocument).
 <a name="wiki-onScroll"></a>
 ###onScroll###
 
@@ -307,6 +342,13 @@ A callback function that is only executed when the user zooms out. Should be wra
         doSomethingElse();
     },
 ```
+<a name="wiki-pagesPerGridRow"></a>
+###pagesPerGridRow###
+
+*   **Type**: integer
+*   **Mandatory**: No (defaults to 5)
+
+The default number of pages to display per row in grid view. The width of each page is calculated based on this figure.
 <a name="wiki-tileFadeSpeed"></a>
 ###tileFadeSpeed###
 
@@ -328,6 +370,13 @@ The height of the tiles, in pixels. Usually tiles are 256x256, but if you have n
 *    **Mandatory**: No (defaults to 256)
 
 The width of the tiles, in pixels. Same as above.
+<a name="wiki-viewportMargin"></a>
+###viewportMargin###
+
+*   **Type**: integer
+*   **Mandatory**: No (defaults to 200)
+
+The distance beyond the edge of the viewport to be counted as "within for the viewport". For smoother scrolling (see issue #44).
 <a name="wiki-zoomLevel"></a>
 ###zoomLevel###
 
