@@ -130,6 +130,13 @@ A more thorough documentation of the individual functions and sections of the co
     *    [`zoomOut()`](#zoomOut2)
     *    [`inViewport()`](#inViewport)
 *   [Utility functions](#utility-functions)
+    *   [`generateId()`](#generateId)
+    *   [`executeCallback()`](#executeCallback)
+    *   [`getHashParam()`](#getHashParam)
+    *   [`updateHashParam()`](#updateHashParam)
+    *   [`oneFingerScroll()`](#oneFingerScroll)
+    *   [`dragScrollable()`](#dragScrollable)
+    *   [`pnotify()`](#pnotify)
 *   [Order in which functions are called](#order)
 
 <a name="wiki-overrideable-settings"></a>
