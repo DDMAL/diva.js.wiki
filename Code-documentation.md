@@ -236,9 +236,11 @@ The number of pixels of padding between pages and on the left and right sides of
 *    **Mandatory**: Yes
 
 The address to the IIPImage server script, along with the absolute path to the directory the images are stored in. Format:
+
 ```javascript
     iipServerBaseUrl: "http://www.yourdomain.com/path-to-cgi-directory/iipsrv-script-name?FIF=/path/to/images/",
 ```
+
 <a name="wiki-maxZoomLevel"></a>
 ###maxZoomLevel###
 
@@ -281,12 +283,14 @@ Callback function, executed whenever the user exits fullscreen mode.
 *   **Mandatory**: No (defaults to null)
 
 A callback function that will be executed each time the user attempts to go straight to a page using the "Go to page" box. Should be wrapped in an anonymous function that takes the desired page number as the parameter (optional). Will only be used if [`settings.enableGotoPage`](#enableGotoPage) is set to true. Format:
+
 ```javascript
     onJump: function(desiredPageNumber) {
         doSomething(desiredPageNumber);
         doSomethingElse();
     },
 ```
+
 <a name="wiki-onReady"></a>
 ###onReady###
 
@@ -303,12 +307,14 @@ Callback function, executed when (and only when) the initial load is complete. D
 A callback function, taking the index of the new current page as a parameter, that will be executed whenever a scroll event is fired within the document viewer. Scroll events occur when the user scrolls through the documents by any method, including the page up/down keys (if [`settings.enableKeyScroll`](#enableKeyScroll) is enabled), the scrollbar, and the mousewheel; a scroll event is also fired after each zoom and when the user attempts to jump to a specific page. Note that this function will be executed for every scroll event, regardless of whether the user is scrolling up or down; if it is necessary to distinguish between the two, you can assign callback functions to [`settings.onScrollUp`](#onScrollUp) and [`settings.onScrollDown`](#onScrollDown) instead.
 
 Wrap the function call(s) and/or steps in an anonymous function, in the following format:
+
 ```javascript
     onScroll: function(newPageIndex) {
         doSomething(newPageIndex);
         doSomethingElse();
     },
 ```
+
 <a name="wiki-onScrollDown"></a>
 ###onScrollDown###
 
@@ -316,12 +322,14 @@ Wrap the function call(s) and/or steps in an anonymous function, in the followin
 *   **Mandatory**: No (defaults to null)
 
 A callback function that is only executed when a user scrolls down. Format:
+
 ```javascript
     onScrollDown: function(newPageIndex) {
         doSomething();
         doSomethingElse();
     },
 ```
+
 <a name="wiki-onScrollUp"></a>
 ###onScrollUp###
 
@@ -329,12 +337,14 @@ A callback function that is only executed when a user scrolls down. Format:
 *   **Mandatory**: No (defaults to null)
 
 A callback function that is only executed when a user scrolls up. Format:
+
 ```javascript
     onScrollUp: function(newPageIndex) {
         doSomething();
         doSomethingElse();
     },
 ```
+
 <a name="wiki-onZoom"></a>
 ###onZoom###
 
@@ -344,12 +354,14 @@ A callback function that is only executed when a user scrolls up. Format:
 A callback function that is executed whenever a zoom event is fired on the document viewer. Such an event will be fired whenever the user moves the zoom slider, double-clicks to zoom in or out, or pinch-zooms on a touch device. The callback function should be wrapped in an anonymous function that takes the new zoom level as a parameter (if desired). If you need to distinguish between zooming in and zooming out, you can make use of [`settings.onZoomIn`](#onZoomIn) and [`settings.onZoomOut`](#onZoomOut) instead.
 
 Format:
+
 ```javascript
     onZoom: function(newZoomLevel) {
         doSomething(newZoomLevel);
         doSomethingElse();
     },
 ```
+
 <a name="wiki-onZoomIn"></a>
 ###onZoomIn###
 
@@ -357,12 +369,14 @@ Format:
 *   **Mandatory**: no (defaults to null)
 
 A callback function that is only executed when the user zooms in. Should be wrapped in an anonymous function that takes the new zoom level as a parameter (optional). Format:
+
 ```javascript
     onZoomIn: function(newZoomLevel) {
         doSomething(newZoomLevel);
         doSomethingElse();
     },
 ```
+
 <a name="wiki-onZoomOut"></a>
 ###onZoomOut###
 
@@ -370,12 +384,14 @@ A callback function that is only executed when the user zooms in. Should be wrap
 *   **Mandatory**: no (defaults to null)
 
 A callback function that is only executed when the user zooms out. Should be wrapped in an anonymous function that takes the new zoom level as a parameter (optional). Format:
+
 ```javascript
     onZoomOut: function(newZoomLevel) {
         doSomething(newZoomLevel);
         doSomethingElse();
     },
 ```
+
 <a name="wiki-pagesPerGridRow"></a>
 ###pagesPerGridRow###
 
