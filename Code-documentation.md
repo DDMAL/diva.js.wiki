@@ -1036,6 +1036,32 @@ Returns the current page index in the array of pages. Since the array starts ind
 *    **Return type**: integer
 
 Returns the current zoom level.
+<a name="wiki-this.zoomIn"></a>
+###this.zoomIn(callback)###
+
+*   **Parameters**: 1
+    *   **callback**: function (executed after the zoom is complete); optional
+*   **Return type**: boolean (will return false if it it's already at the maximum zoom level)
+
+Zoom in one level, if possible. If not possible, will return false.
+<a name="wiki-this.zoomOut"></a>
+###this.zoomOut(callback)##
+
+*   **Parameters**: 1
+    *   **callback**: function (executed after the zoom is complete); optional
+*   **Return type**: boolean (will return false if it it's already at the minimum zoom level)
+
+Zoom out one level, if possible. If not possible, will return false.
+<a name="wiki-this.inViewport"></a>
+###this.inViewport(pageNumber, topOffset, height)###
+
+*   **Parameters**: 3
+    *   **pageNumber**: integer (the number, as opposed to index, of the page to be considered)
+    *   **topOffset**: integer (the number of pixels between the top of the page and the top of the element)
+    *   **height**: integer (the height, in pixels, of the element)
+*   **Return type**: boolean
+
+Uses the `[verticallyInViewport()](#verticallyInViewport)` function. Used for checking if something relative to a page (for example, a search highlight box) is visible.
 <a name="wiki-order"></a>
 
 Order in which functions are called
