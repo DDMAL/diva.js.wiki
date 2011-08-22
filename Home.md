@@ -70,5 +70,6 @@ For answers to some frequently asked questions, see the [[FAQs]].
 <a name="wiki-release-notes"></a>
 Release notes
 -------------
-*    [[1.1.0]] (Released August 4, 2011)
-*    [[1.0.0]] (Released June 6, 2011)
+*   [[1.1.1]] (Released August 22, 2011)
+*   [[1.1.0]] (Released August 4, 2011)
+*   [[1.0.0]] (Released June 6, 2011)
