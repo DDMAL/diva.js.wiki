@@ -20,11 +20,11 @@ Setting up the backend
 2.	Install IIPImage following the instructions from the website. Set it up as a FastCGI module.
 3.	Convert the images of the pages of the document viewer into tiled multi-resolution tiff format. This can be most easily done from the command line, using the `process.py` script provided in the Diva.js installation package. If you want to write your own script to do this, or want to do it manually, you can use the `convert` command provided by the [ImageMagick software suite](http://www.imagemagick.org). For example, to convert a `JPEG` image named test.jpg into .tif format, you might use the following command:
 
-		convert test.jpg -define tiff:tile-geometry=256x256 -compress jpeg 'ptif:1.tif'
+		convert test.jpg -define tiff:tile-geometry=256x256 -compress jpeg 'ptif:0001.tif'
 	
-	Note that while the output file (`1.tif` in this case) must have a `.tif` or `.ptif` extension, the rest of the filename can be whatever you wish. For more, see the ImageMagick manual (link?) The VIPS image processing suite can also be used, either using the VIPS GUI or the command line. Using the same example as above, you might run the following command:
+	Note that while the output file (`0001.tif` in this case) must have a `.tif` or `.ptif` extension, the rest of the filename can be whatever you wish. For more, see the ImageMagick manual (link?) The VIPS image processing suite can also be used, either using the VIPS GUI or the command line. Using the same example as above, you might run the following command:
 	
-		vips im_vips2tiff test.jpg 1.tif:jpeg:75,tile:256x256,pyramid
+		vips im_vips2tiff test.jpg 0001.tif:jpeg:75,tile:256x256,pyramid
 		
 	where `jpeg:75` is the level of compression (other options include `none` and `deflate`, but `jpeg` is recommended as `deflate` might not work with the Python Imaging Library and `none` results in uncompressed images. For more, see the VIPS manual (link?).
 
@@ -37,7 +37,7 @@ Setting up the backend
 
 		http://www.your-domain.com/divaserve.php?d=image_directory&z=2
 
-Where `image_directory` is the name of the image directory and the `z` parameter is the zoom level. Make sure to first configure the image and cache directories at the top of the PHP script (`$IMAGE_DIR` and `$CACHE_DIR`).
+Where `image_directory` is the name of the image directory and the `z` parameter is the zoom level. Make sure to first configure the image and cache directories at the top of the PHP script (`$IMAGE_DIR` and `$CACHE_DIR`). The images are sorted lexicographically (using PHP's built-in `glob()` function), so if your images have numbers in them it's a good idea to pad the numbers with 0s (e.g., if the first page is named page1.tif and the last is named page2340.tif, then rename page1.tif to page0001.tif, page10.tif to page0010.tif, etc). This is taken care of by the `process.py` script, using the built-in Python string method `zfill()`.
 
 <a name="configuring-the-frontend"></a>
 
