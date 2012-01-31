@@ -15,6 +15,7 @@ Here are some notes related to the development of the document viewer.
 *   [Maximum zoom level calculations](#varying-max-zoom)
 *   [Same-origin policy for AJAX requests](#same-origin)
 *   [Virtual rendering](#virtual-rendering)
+*   [loadRow image sizing](#loadrow-image-sizing)
 
 <a name="wiki-asynchronicity"></a>
 ## Asynchronicity ##
@@ -94,7 +95,7 @@ To make only the selected element drag-scrollable, set `acceptPropagatedEvents` 
 <a name="wiki-jquery-namespace"></a>
 ## Extending the jQuery namespace ##
 
-In order to write individual methods for diva.js without having to either pollute jQuery's plugin namespace or accept method calls through the first parameter of the plugin call, a template from [Virgen Technologies - Building an Object-Oriented jQuery plugin] was used. This way, the methods and variables are not global, but are still easily accessible. See the link for more information.
+In order to write individual methods for diva.js without having to either pollute jQuery's plugin namespace or accept method calls through the first parameter of the plugin call, a template from [Virgen Technologies - Building an Object-Oriented jQuery plugin](http://www.virgentech.com/blog/2009/10/building-object-oriented-jquery-plugin.html) was used. This way, the methods and variables are not global, but are still easily accessible. See the link for more information.
 
 <a name="wiki-varying-max-zoom"></a>
 ## Maximum zoom level calculations ##
@@ -128,3 +129,8 @@ This will probably not be necessary, but if you can't put the PHP script and the
 ## Virtual rendering ##
 
 The first versions of diva.js worked like this: all the pages were loaded initially, but as blank images, and were only replaced with the actual tiles once they entered the viewport. However, not only did this result in an initial load time of several seconds, it also made scrolling fairly slow, especially once a large portion of the document had been loaded in the browser's memory. In the search for alternatives, I came across [SlickGrid](https://github.com/mleibman/SlickGrid), whose  implementation of virtual rendering resulted in an extremely fast way to page through large datasets, and managed to implement a similar technique in diva.js, whereby pages that were scrolled out of the viewport are deleted from the DOM, and pages that should be visible in the viewport are appended to it. This considerably speeded up initial load time and scrolling speed, and resulted in improved memory handling within the browser. Although the use of this technique should not affect ordinary installation and usage, the knowledge that it is being used might be important should it be necessary to make any edits to the appending/deleting functions. See [[Code documentation]] for more.
+
+<a name="loadrow-image-sizing"></a>
+## loadRow image sizing ##
+
+When requesting images for grid mode within `loadRow`, images are requested at a particular height, and the full image is always returned, instead of disparate tiles (as in loadPage). However, the height of the images returned by iipImage is often one or two pixels less than the requested height. This results in an unseemly white border along the bottom and right edges. To counter this, the requested height is 2 pixels greater than it should be, which should result in an image that may be cut off vertically by a few pixels but which will not be too short to fill the container. This appears to be an issue with iipImage and the way image dimensions are calculated, so this workaround will have to do for now.
