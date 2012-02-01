@@ -43,10 +43,13 @@ var ajaxRequest = function(zoomLevel) {
 <a name="wiki-minified-version"></a>
 ## Compiling a minified version ##
 
-We have used the [YUI compressor](http://developer.yahoo.com/yui/compressor/) to create the minified file, `diva-min.js`. This contains both diva.js and diva-utils.js.
+We use the [Closure Compiler](http://code.google.com/closure/compiler/) to create the minified file `diva-min.js`, which contains both `diva-utils.js` and `diva.js`. This is done via the command line, using the .jar file available from the Closure Compiler website, as follows:
+
 ```console
-cat diva-utils.js diva.js > diva-full.js && yuicompressor --preserve-semi diva-full.js > diva-min.js && rm diva-full.js
+cat diva-utils.js diva.js > diva-full.js && java -jar /path/to/compiler/compiler.jar --js diva-full.js --js_output_file diva-min.js && rm diva-full.js
 ```
+
+The compilation level `SIMPLE_OPTIMIZATION` is used, as the `ADVANCED_OPTIMIZATION` level results in non-functioning code due to overly aggressive renaming. This compilation level results in a file decrease of ~70%.
 
 <a name="wiki-console"></a>
 ## Console ##
