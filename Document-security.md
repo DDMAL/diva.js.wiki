@@ -1,4 +1,8 @@
-Some organizations may wish to present their documents online for viewing, but prevent users from downloading high-quality versions of these images. This page explains some of the tradeoffs and techniques for enhancing document security, and is provided so that our users can understand their options for viewing their image collections online.
+Some organizations may wish to present their documents online for viewing to the wider internet, but prevent users from downloading high-quality versions of these images. This page explains some of the tradeoffs and techniques for enhancing document security, and is provided so that our users can understand their options for viewing their image collections online.
+
+In short, it is not possible to completely "protect" your images while maintaining full functionality in Diva. Many functions in Diva depend on having access to the full image. Since Diva is simply Javascript and HTML operating in browser, it is always possible to reconstruct how it accesses the images, and replicate that.
+
+It is possible, however, to put in place measures to discourage this. This page presents information on how Diva serves its images, and some things that may be done to prevent access.
 
 # How Diva serves images
 
@@ -20,3 +24,50 @@ Note the `HEI=291&CVT=JPG` arguments. This instructs IIP to serve out the full i
 
 For site administrators wanting users to view their images, but not download them, this opens up a means of accessing the full quality image. While users will need to do this one at a time for the full document, it is possible to write a "scraper" that will automatically harvest all the images from a document.
 
+# Preventing access
+
+Disabling the grid view, canvas view, and download options are not a means of preventing image downloads. This may "hide" the link to the full image a little better, but users can still access them.
+
+## Check incoming referrer
+
+Perhaps the easiest method of discouraging downloads is to proxy your image server and place a special rule to prevent direct access to the files. For example, in our test server we have the following setup for our Nginx web server:
+
+```
+location /fcgi-bin/ {
+  if ($http_referer !~ ^(http://mydomain.com) ) {
+    return 405;
+  }
+  proxy_pass http://localhost:9000/fcgi-bin/;
+}
+```
+
+The `if` block checks the incoming referral header of the request against the domain that is set. If the user is using the Diva viewer on a web page hosted at `mydomain.com`, it will pass through to the image server, proxied at `http://localhost:9000`. If, however, the user attempts to view the image by directly accessing the IIP image server (as in the examples in the previous section), the "Referer" header will not be set to `mydomain.com` and the server will return a 405 (Not Allowed) HTTP error.
+
+While this is an effective deterrent for viewing the images in the browser, this can also be "spoofed" by a script, adding in the referrer in the request header and therefore bypassing the check.
+
+## Proxy IIP URLs through a script
+
+An even more effective means would be to proxy the incoming IIP URL through a server-side script that contains a special key appended to the request. For example, instead of setting the IIP Image Server URL in the Diva settings to go directly to the IIP Image Server, e.g.,:
+
+`iipServerBaseUrl: "http://example.com/fcgi-bin/iipsrv.fcgi?FIF=/images/book/"`
+
+you could proxy it through a PHP or Python script running on the server:
+
+`iipServerBaseUrl: "http://example.com/fcgi-bin/imageserve.php?FIF=/images/book/"`
+
+This `imageserve.php` could then pass all IIP arguments transparently through to the image server, but append a "secret" key to the request. So the actual request to the image server would be:
+
+`"http://example.com/fcgi-bin/iipsrv.fcgi?FIF=/images/book/&HEI=291&CVT=JPG&SECRET=mysecretword"`
+
+Then, employing the same method used to check the incoming Referrer header shown above, the webserver can be configured to only accept requests that contain the SECRET query parameter.
+
+```
+location /fcgi-bin/ {
+   if ($args !~ "SECRET=123" ) {
+      return 405;
+   }
+   proxy_pass http://localhost:9000/fcgi-bin/;
+}
+```
+
+Since the PHP or Python proxy script is executed on the server, the SECRET parameter will not be exposed to the public and IIP will ignore it.
