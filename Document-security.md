@@ -70,4 +70,4 @@ location /fcgi-bin/ {
 }
 ```
 
-Since the PHP or Python proxy script is executed on the server, the SECRET parameter will not be exposed to the public and IIP will ignore it.
+Since the PHP or Python proxy script is executed on the server, the SECRET parameter will not be exposed to the public and IIP will ignore it. While this method is more effective, it means that every incoming request will need to be processed by a script, thereby injecting the PHP or Python interpreter in the "middle" and potentially slowing down response time. The effect of this, however, should be minimal.
