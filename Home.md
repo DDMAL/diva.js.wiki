@@ -7,6 +7,7 @@ TABLE OF CONTENTS
 *    [Process](#process)
 *    [Code documentation](#code-documentation)
 *    [Development notes](#development-notes)
+*    [Document security]
 *    [FAQs](#faqs)
 *    [Release notes](#release-notes)
 
