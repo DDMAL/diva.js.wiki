@@ -71,6 +71,19 @@ For answers to some frequently asked questions, see the [[FAQs]].
 <a name="wiki-release-notes"></a>
 Release notes
 -------------
+
+Diva.js has switched to a "rolling release" model. As new features are added and tested, we will roll them into the "master" branch without incrementing any version numbers. The latest (bleeding-edge, untested, undocumented) version can always be found in the "develop" branch.
+
+You can see the change logs by consulting the Commit messages in the GitHub repository.
+
+However, for debugging purposes we have embedded the SHA1 hash of the version in the minimized Diva.js file (js/diva-min.js). It looks like this:
+
+`/* Latest commit: 53fd3f24cb769d6733efde1c54e7c76ac6ba2c66 */`
+
+If you're having trouble and need help, please look at the last line of the `diva-min.js` file in your copy of diva. This will allow us to pinpoint the exact version of Diva that you are using and help resolve any errors.
+
+Below are some historical release notes.
+
 *   [[1.1.1]] (Released August 22, 2011)
 *   [[1.1.0]] (Released August 4, 2011)
 *   [[1.0.0]] (Released June 6, 2011)
