@@ -63,11 +63,13 @@ Then, employing the same method used to check the incoming Referrer header shown
 
 ```
 location /fcgi-bin/ {
-   if ($args !~ "SECRET=123" ) {
+   if ($args !~ "SECRET=mysecretword" ) {
       return 405;
    }
    proxy_pass http://localhost:9000/fcgi-bin/;
 }
 ```
 
-Since the PHP or Python proxy script is executed on the server, the SECRET parameter will not be exposed to the public and IIP will ignore it. While this method is more effective, it means that every incoming request will need to be processed by a script, thereby injecting the PHP or Python interpreter in the "middle" and potentially slowing down response time. The effect of this, however, should be minimal.
+To bypass this the user would need to know the correct value for the SECRET parameter; however, since the PHP or Python proxy script is executed on the server, the SECRET parameter will not be exposed to the public and IIP will ignore it. 
+
+While this method is more effective, it means that every incoming request will need to be processed by a script, thereby injecting the PHP or Python interpreter in the "middle" and potentially slowing down response time. The effect of this, however, should be minimal.
