@@ -1,5 +1,22 @@
 Experiments in JPEG2000 compression with @kdu_compress@.
 
+46 different variations were run, with one or two related parameters being tested at a time (with the others controlled). The default command was:
+
+bc. kdu_compress -i input.tif -o output.jp2 Clevels=5 "Cblk={64,64}" "Cprecincts={256,256},{256,256},{128,128}" Creversible=yes Cuse_sop=yes Corder="RPCL" ORGgen_plt="yes" ORGtparts="R" -rate -,0.5 Clayers=2
+
+The following parameters were chosen:
+
+|_. Parameter(s) |_. Flag(s) |_. Description |
+| Rate and number of layers | @-rate ? -Clayers=?@ | Controls the number of "quality layers" and the rate of compression for each. Putting a - in front apparently improves the quality (resulting lossless compression). Explained more thoroughly in the comprehensive usage statement for kdu_compress. |
+| Levels | @Clevels=?@ | For the wavelet decomposition; max is 32 |
+| Code blocks | @"Clk=?"@ | Code blocks. Specified as {64,64} etc. Must be square, and powers of 2. |
+| Precincts | @"Cprecincts=?"@ | Precincts. Similar in concept to tiles, but precincts have some advantages over tiles, especially when it comes to larger images. Part of the JPEG2000 standard. The values suggested by OldMapsOnline for the lossy and the lossless compression differ, so both values were chosen (as well as another one, suggested in the usage statement). |
+| Reversibility | @Creversible=?@ | Whether or not it's reversible. Set to yes for lossless compression, but not set for lossy compression (the suggested ones at OldMapsOnline) |
+| SOP markers | @Cuse_sop=?@ | Resync markers. Not really sure what they are, but they're specified in both sample commands |
+| Order | @Corder="?"@ | The default progression order, slow to quick. L=layer, R=resolution, C=component, P=position. Set to RPCL in both |
+| Packet length | @ORGgen_plt="?"@ | Whether or not the packet length is written somewhere. Specified in both |
+| Tile parts | @ORGtparts="?"@ | Specifies what each tile part consists. If R, then each tile consists of packets from only one resolution level. This didn't seem like something that needed to be changed. |
+
 |_. Set number |_. Flags |_. Enc. speed |_. File size (MB) |_. Dec. speed |_. Quality |_. Sample |
 | "1":http://ddmal.music.mcgill.ca/jpeg2000/experiments.php?s=1#f=true&z=5&y=4800&x=650&i=0.jp2 | @-rate 1@
 @Clayers=1@ | *fast* (2.3) | 3.7 | 5 | Good | !http://coltrane.music.mcgill.ca:9000/fcgi-bin/iipsrv.fcgi?FIF=/mnt/images/kdu_experiments_1/0.jp2&JTL=5,57! |
