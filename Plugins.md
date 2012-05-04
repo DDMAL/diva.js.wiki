@@ -44,7 +44,7 @@ If you're using the minified version, it's recommended that you re-minify from t
 
 **Images**
 
-The relevant images are all contained in one sprites file, found in `build/img/plugins/pluginname.png`, which can be safely deleted if you wish to remove that plugin.
+The plugin icon should be found in `build/img/plugins/pluginname.png`, which can be safely deleted if you wish to remove that plugin. If the plugin comes with other images, they will be found under the `build/img/plugins/pluginname/` directory. The default plugins don't make use of any other images.
 
 # Writing your own plugin
 
@@ -171,3 +171,5 @@ Then we would simply need to compile the LESS (`lessc source/css/imports.less > 
 Save the page tool icon (the one that appears above each page) as `build/img/plugins/info.png`. It is suggested that the icon be approximately 20 by 20 pixels with a predominantly dark grey background (the default plugin icons use #424242).
 
 Here's an example of an info icon (feel free to use it for any purpose): ![Example info icon](http://i.imgur.com/Y9dEq.png)
+
+If other images are needed for this plugin, they should be placed in a directory called `info/` under `build/img/plugins`.
