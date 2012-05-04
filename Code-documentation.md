@@ -1,5 +1,7 @@
 A more thorough documentation of the individual functions and sections of the code.
 
+**Out of date** - will be revised soon.
+
 <a name="javascript"></a>
 Javascript
 ==========
