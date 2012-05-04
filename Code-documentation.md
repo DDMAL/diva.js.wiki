@@ -6,8 +6,9 @@ A more thorough documentation of the individual functions and sections of the co
 Javascript
 ==========
 
-Overrideable settings
----------------------
+<a name="settings"></a>
+User-configurable settings
+--------------------------
 
 These are settings that can be specified by the user in the file (HTML, PHP, etc) where the document viewer is to appear. They are found in the `defaults` array. All of them have values that they default to if they are not specified by the user; however, some settings need to be configured in order for the document viewer to function properly. Must be set upon instantiation, in the following format:
 
@@ -300,10 +301,10 @@ The distance beyond the edge of the viewport to be counted as "within for the vi
 
 The initial zoom level. If the zoom slider has been enabled, then this is the value the zoom slider will show. If you have changed the values for [`settings.minZoomLevel`](#minZoomLevel) and/or [`settings.maxZoomLevel`](#maxZoomLevel) it is a good idea to check that this value lies within that range.
 
-<a name="wiki-non-overrideable-settings"></a>
+<a name="other-variables"></a>
 
-Non-overrideable settings
--------------------------
+Other local variables
+---------------------
 
 These variables cannot be overridden upon instantiation. They are first declared/initialised in the `globals` array. As above, these settings are all referenced in the form `settings.variableName`.
 <a name="wiki-centerX"></a>
