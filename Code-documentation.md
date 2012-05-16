@@ -434,13 +434,109 @@ The initial zoom level. If the zoom slider has been enabled, then this is the va
 Private functions
 -----------------
 
+* [executeCallback](#execute-callback)
+* [getPageData](#get-page-data)
+* [getPageIndex](#get-page-index)
+* [horizontallyInViewport](#horizontally-in-viewport)
+* [verticallyInViewport](#vertically-in-viewport)
+* [isTileVisible](#is-tile-visible)
+* [isTileLoaded](#is-tile-loaded)
+* [isPageValid](#is-page-valid)
+* [isPageVisible](#is-page-visible)
+* [isPageLoaded](#is-page-loaded)
+* [loadPage](#load-page)
+* [deletePage](#delete-page)
+* [pageAboveViewport](#page-above-viewport)
+* [pageBelowViewport](#page-below-viewport)
+* [attemptPageShow](#attempt-page-show)
+* [attemptPageHide](#attempt-page-hide)
+* [adjustPages](#adjust-pages]
+* [isRowValid](#is-row-valid)
+* [isRowVisible](#is-row-visible)
+* [isRowLoaded](#is-row-loaded)
+* [loadRow](#load-row)
+* [deleteRow](#delete-row)
+* [rowAboveViewport](#row-above-viewport)
+* [rowBelowViewport](#row-below-viewport)
+* [attemptRowShow](#attempt-row-show)
+* [attemptRowHide](#attempt-row-hide)
+* [adjustRows](#adjust-rows)
+* [addPageToQueue](#add-page-to-queue)
+* [setCurrentPage](#set-current-page)
+* [setCurrentRow](#set-current-row)
+* [gotoPage](#goto-page)
+* [gotoRow](#goto-row)
+* [documentScroll](#document-scroll)
+* [gridScroll](#grid-scroll)
+* [getValidZoomLevel](#get-valid-zoom-level)
+* [getValidPagesPerRow](#get-valid-pages-per-row)
+* [clearViewer](#clear-viewer)
+* [loadViewer](#load-viewer)
+* [loadDocument](#load-document)
+* [loadGrid](#load-grid)
+* [handleDocumentScroll](#handleDocumentScroll)
+* [handleGridScroll](#handle-grid-scroll)
+* [handleModeChange](#handle-mode-change)
+* [handleViewChange](#handle-view-change)
+* [toggleFullscreenIcon](#toggle-fullscreen-icon)
+* [toggleGridIcon](#toggle-grid-icon)
+* [handleDocumentDoubleClick](#handle-document-double-click)
+* [handleGridDoubleClick](#handle-grid-double-click)
+* [handlePinchZoom](#handle-pinch-zoom)
+* [handleZoom](#handle-zoom)
+* [handleGrid](#handle-grid)
+* [getYOffset](#get-y-offset)
+* [getXOffset](#get-x-offset)
+* [getState](#get-state)
+* [getURLHash](#get-url-hash)
+* [getCurrentURL](#get-current-url)
+* [resizeViewer](#resize-viewer)
+* [handleEvents](#handle-events)
+* [createToolbar](#create-toolbar)
+* [initPlugins](#init-plugins)
+* [setupViewer](#setup-viewer)
+* [init](#init)
+
 <a name="js-public-functions"></a>
 Public functions
 ----------------
 
+* [getItemTitle](#this-get-item-title)
+* [gotoPage](#this-goto-page)
+* [getCurrentPage](#this-get-current-page)
+* [getZoomLevel](#this-get-zoom-level)
+* [setZoomLevel](#this-set-zoom-level)
+* [zoomIn](#this-zoom-in)
+* [zoomOut](#this-zoom-out)
+* [inViewport](#this-in-viewport)
+* [toggleMode](#this-toggle-mode)
+* [enterFullscreen](#this-enter-fullscreen)
+* [leaveFullscreen](#this-leave-fullscreen)
+* [toggleView](#this-toggle-view)
+* [enterGrid](#this-enter-grid)
+* [leaveGrid](#this-leave-grid)
+* [gotoPageByName](#this-goto-page-by-name)
+* [getCurrentURL](#this-get-current-url)
+* [getURLHash](#this-get-url-hash)
+* [getState](#this-get-state)
+* [setState](#this-set-state)
+* [resize](#this-resize)
+* [destroy](#this-destroy)
+
 <a name="js-hash-parameters"></a>
 Hash parameters
 ---------------
+
+* `f` - set to true to load fullscreen mode initially, false to load regular mode (if specified, will override `settings.inFullscreen`)
+* `g` - set to true to load grid view initially, false to load regular view (if specified, will override `settings.inGrid`)
+* `z` - determines the initial zoom level in document view (if specified, will override `settings.zoomLevel`)
+* `n` - determines the initial number of pages per row in grid view (if specified, will override `settings.pagesPerRow`)
+* `i` - the filename of the page to load initially; only used if `settings.enableFilename` is set to true
+* `p` - the page number (1-indexed) of the page to load initially; only used if `settings.enableFilename` is set to false
+* `y` - the vertical offset, in pixels, from the top of the current page to the top of the viewport; can be negative (not used in grid view)
+* `x` - the horizontal offset, in pixels, from the centre of the current page to the left edge of the viewport; can be negative (not used in grid view)
+* `h` - the height of the document viewer, in pixels; must be larger than the `min-height` CSS property of the `.diva-outer` element
+* `w` - the width of the document viewer, in pixels; much be larger than the `min-width` CSS property of the `.diva-outer` element
 
 <a name="js-code-execution"></a>
 Code execution process
