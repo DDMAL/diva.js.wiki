@@ -450,7 +450,7 @@ Private functions
 * [pageBelowViewport](#page-below-viewport)
 * [attemptPageShow](#attempt-page-show)
 * [attemptPageHide](#attempt-page-hide)
-* [adjustPages](#adjust-pages]
+* [adjustPages](#adjust-pages)
 * [isRowValid](#is-row-valid)
 * [isRowVisible](#is-row-visible)
 * [isRowLoaded](#is-row-loaded)
