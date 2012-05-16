@@ -450,7 +450,7 @@ Private functions
 * [pageBelowViewport](#page-below-viewport)
 * [attemptPageShow](#attempt-page-show)
 * [attemptPageHide](#attempt-page-hide)
-* [adjustPages](#adjust-pages)
+* [adjustPages](#adjust-pages]
 * [isRowValid](#is-row-valid)
 * [isRowVisible](#is-row-visible)
 * [isRowLoaded](#is-row-loaded)
@@ -548,6 +548,8 @@ Code execution process
 Stylesheets
 ===========
 
+The stylesheets are all written with [LESS](http://lesscss.org/), a dynamic stylesheet language that compiles to CSS. Although LESS can be compiled either client-side or server-side, we choose to use server-side compilation to reduce loading times.
+
 <a name="css-organisation"></a>
 Organisation
 ------------
@@ -557,6 +559,43 @@ Organisation
 <a name="css-variables"></a>
 Variables
 ---------
+
+LESS adds variables to CSS, which can be referenced using `@variableName`. String interpolation is done like this: `url("@{variableName}")`
+
+### Hard-coded colours
+
+These define the colour scheme. Change something here if you want to change the colour of all components with a particular colour.
+
+* `@white`
+* `@mediumGrey`
+* `@grey`
+* `@lightGrey`
+* `@lighterGrey`
+* `@lightBlue`
+
+### Location to the images
+
+Change `@iconPath` to point to the directory where the default diva.js icons are stored. This is `../img/` by default (this assumes that the minified CSS files are located under a `css/` directory, which is in the same root as the `img/` directory containing the icons).
+
+### Colour-scheme customisation
+
+* `@viewerBg` - the background colour of the document viewer (the region surrounding the page images)
+* `@viewerFrame` - the outline of the document viewer (by default, light blue)
+* `@toolsBg` - the background colour of the tools dialog that appears in the upper right-hand corner of fullscreen mode
+* `@toolsFrame` - the outline of the above tools dialog
+* `@buttonBg` - the background colour of the grid and link buttons
+* `@buttonFrame` - the outline of the above buttons
+* `@buttonHover` - the background colour of the above buttons when the mouse hovers over them
+* `@linkBg` - the background colour of the dialog that appears after clicking the link icon (in fullscreen or regular mode)
+* `@linkFrame` - the outline of the above dialog
+* `@sliderBg` - the background of the grid and zoom sliders (the part that is not the handle)
+* `@sliderFrame` - the outline of the above sliders (the part that is not the handle)
+* `@handleBg` - the background of the handle of the grid and zoom sliders
+* `@handleFrame` - the outline of the above handle
+* `@handleHoverBg` - the background of the above handle when the mouse hovers over it
+* `@handleHoverFrame` - the outline of the above handle when the mouse hovers over it
+* `@handleActiveBg` - the background of the above handle when it is being clicked on
+* `@handleActiveFrame` - the outline of the above handle when it is being clicked on
 
 <a name="css-mixins"></a>
 Mixins
