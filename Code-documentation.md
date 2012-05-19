@@ -601,6 +601,19 @@ Change `@iconPath` to point to the directory where the default diva.js icons are
 Mixins
 ------
 
+* `.border-radius(@radius)` - vendor-prefixed border radius (i.e. rounded corners), takes in the radius (must specify the units, no default) as a parameter
+* `.box-shadow(@shadow)` - vendor-prefixed box shadow; specify the shadow as a parameter (no default)
+* `.size(@height, @width)` - shortcut for setting the height and width of block element (no defaults)
+* `.square(@size)` - shortcut for setting the size of a square element (no default)
+* `.hidden` - shortcut for hiding an element from view (also used as a class)
+* `.frame(@colour)` - shortcut for a 1px solid border, takes in the colour (no default) as a parameter
+* `.plugin-icon(@plugin)` - shortcut to set the background image for a plugin icon; takes in the plugin name (no default) as a parameter
+* `.grab` - for setting the cursor to the open hand; used by the `.diva-grab` class as well as in the canvas plugin
+* `.grabbing` - for setting the cursor to the closed hand; used by the `.diva-grabbing` class as well as in the canvas plugin
+* `.pretty-shadow` - shortcut for a particular translucent shadow (used by the dialogs in fullscreen mode)
+* `.full-width` - shortcut for setting the width and max-width properties to 100% (used in fullscreen mode)
+* `.full-height` - shortcut for setting the height and max-height properties to 100% (used in fullscreen mode)
+
 <a name="divaserve"></a>
 Divaserve
 =========
