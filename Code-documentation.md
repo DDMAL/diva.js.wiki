@@ -186,6 +186,14 @@ Controls the "pages per row" slider in grid view. If this is disabled, then it's
 
 If set to true, the user can scroll down through the document by pressing the page up and page down keys anywhere on the page. This overrides the default page up/down key behaviour of scrolling the page (as opposed to the document viewer), and can be disabled if desired. [Back to settings list](#js-settings-list)
 
+<a name="enable-link"></a>
+### enableLink
+
+* **Type**: boolean
+* **Mandatory**: No (defaults to true)
+
+Controls the presence of the link icon, in the top right corner. If set to false, the icon will no longer appear but the  [hash parameters](#js-hash-parameters) will still work. [Back to settings list](#js-settings-list)
+
 <a name="enable-space-scroll"></a>
 ### enableSpaceScroll
 
@@ -643,6 +651,57 @@ Checks if the specified tile is both horizontally and vertically in the viewport
 * **Called by**: [`attemptPageShow()`](#attempt-page-show), [`attemptPageHide()`](#attempt-page-hide), [`loadRow()`](#load-row), [`createToolbar()`](#create-toolbar), [`setupViewer()`](#setup-viewer), [`this.gotoPage()`](#this-goto-page), [`this.gotoPageByName()`](#this-goto-page-by-name), [`this.setState()`](#this-set-state)
 
 Returns true if the page index is valid (between 0, inclusive, and the number of pages, exclusive).
+
+<a name="is-page-visible"></a>
+### isPageVisible
+
+* **Parameters**: 1
+  * **pageIndex**: the index of the page whose visibility we want to check
+* **Return type**: boolean
+* **Called by**: [`loadPage()`](#load-page), [`attemptPageShow()`](#attempt-page-show), [`adjustPages()`](#adjust-pages), [`loadDocument()`](#load-document)
+
+Returns true if the page is in or near the viewport (and thus should be loaded).
+
+<a name="is-page-loaded"></a>
+### isPageLoaded
+
+* **Parameters**: 1
+  * **pageIndex**: the index of the page whose presence we want to check
+* **Return type**: boolean
+* **Called by**: [`loadPage()`](#load-page)
+
+Checks if a page is present in the DOM (i.e. if there is a div with the id `?-diva-page-#` where ? is the number of the document viewer and # is `pageIndex`). Used to prevent a page from being inserted multiple times.
+
+<a name="load-page"></a>
+### loadPage
+
+* **Parameters**: 1
+  * **pageIndex**: the index of the page we want to load
+* **Return type**: none (`undefined`)
+* **Called by**: [`attemptPageShow()`](#attempt-page-show), [`adjustPages()`](#adjust-pages), [`loadDocument()`](#load-document)
+
+If a page is not present in the DOM (as determined by [`isPageLoaded()`](#is-page-loaded)), then this function will create a div for the page and load all of its tiles that are in the viewport (or near it - see [`settings.viewportMargin`](#viewport-margin)). The div for the page is appended first, and the tiles are appended after a timeout (specified in [`settings.pageLoadTimeout`](#page-load-timeout) to prevent excessive unnecessary tile loading when scrolling quickly through the document.
+
+If a page has already been inserted into the DOM (as determined by [`isPageLoaded()`](#is-page-loaded)) but not all of its tiles have been loaded, then this function will attempt to load the remaining tiles (depending on whether or not they are in or near the viewport).
+
+<a name="delete-page"></a>
+### deletePage
+
+* **Parameters**: 1
+  * **pageIndex**: the index of the page we want to delete
+* **Return type**: none (`undefined`)
+* **Called by**: [`attemptPageHide()`](#attempt-page-hide)
+
+Deletes the div for a page from the DOM. The child elements of the container are removed (using jQuery's [`empty()`](http://api.jquery.com/empty/)) before the container itself is removed (using jQuery's [`remove()`](http://api.jquery.com/remove/)) for performance reasons.
+
+<a name="page-above-viewport"></a>
+
+* **Parameters**: 1
+  * **pageIndex**: the index of the page we want to check
+* **Return type**: boolean
+* **Called by**: [`attemptPageShow()`](#attempt-page-show), [`attemptPageHide()`](#attempt-page-hide)
+
+Checks if the bottom of a page is above the viewport. This is used when we're scrolling through a document and we want to determine if we should keep looping through the pages or if we've reached the last page that we need to show (or hide).
 
 <a name="js-public-functions"></a>
 Public functions
