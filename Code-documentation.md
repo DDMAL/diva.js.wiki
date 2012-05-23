@@ -4,6 +4,7 @@ A more thorough documentation of the individual functions and sections of the co
     * [Settings](#js-settings)
     * [Private functions](#js-private-functions)
     * [Public functions](#js-public-functions)
+    * [Utility functions](#js-utility-functions)
     * [Hash parameters](#js-hash-parameters)
     * [Code execution process](#js-code-execution)
 * [Stylesheets](#stylesheets)
@@ -42,7 +43,9 @@ The list of available settings is below - click on any setting to find out more 
 * [adaptivePadding](#adaptive-padding)
 * [contained](#contained)
 * [divaserveURL](#divaserve-url)
+* [enableAutoHeight](#enable-auto-height)
 * [enableAutoTitle](#enable-auto-title)
+* [enableAutoWidth](#enable-auto-width)
 * [enableFilename](#enable-filename)
 * [enableGotoPage](#enable-goto-page)
 * [enableGrid](#enable-grid)
@@ -108,6 +111,15 @@ Format:
     backendServer: "http://www.yourdomain.com/divaserve.php",
 ```
 [Back to settings list](#js-settings-list)
+
+<a name="enable-auto-height"></a>
+### enableAutoHeight
+
+* **Type**: boolean
+* **Mandatory**: No (defaults to false)
+
+If set to true, the document viewer will dynamically resize based on the height of the window (when not in fullscreen mode). This is only recommended if the viewer is the only element on the page, or if there is nothing beneath it. Consequently, this is disabled by default. [Back to settings list](#js-settings-list)
+
 <a name="enable-auto-title"></a>
 ### enableAutoTitle
 
@@ -115,6 +127,15 @@ Format:
 * **Mandatory**: No (defaults to true)
 
 If set to true, a div element with id `?-diva-title` (where ? is the number of the document viewer, 1-indexed) will be created as the first child of the wrapper element (the element that the document viewer is created upon), and that div will contain the title of the document. This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the [`getItemTitle()`](#getItemTitle) method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting the 'diva-title' class. [Back to settings list](#js-settings-list)
+
+<a name="enable-auto-width"></a>
+### enableAutoWidth
+
+* **Type**: boolean
+* **Mandatory**: No (defaults to true)
+
+If set to true, the document viewer will dynamically resize based on the width of the window (when not in fullscreen mode). To ensure that the viewer is always horizontally centred, set the horizontal margins to `auto` in the CSS (e.g. `margin: 0 auto`). [Back to settings list](#js-settings-list)
+
 <a name="enable-filename"></a>
 ### enableFilename
 
@@ -434,6 +455,7 @@ The initial zoom level. If the zoom slider has been enabled, then this is the va
 Private functions
 -----------------
 
+<a name="js-private-list"></a>
 * [executeCallback](#execute-callback)
 * [getPageData](#get-page-data)
 * [getPageIndex](#get-page-index)
@@ -490,12 +512,100 @@ Private functions
 * [getState](#get-state)
 * [getURLHash](#get-url-hash)
 * [getCurrentURL](#get-current-url)
+* [adjustMobileWebkitDims](#adjust-mobile-webkit-dims)
+* [adjustBrowserDims](#adjust-browser-dims)
+* [adjustFullscreenDims](#adjust-fullscreen-dims)
 * [resizeViewer](#resize-viewer)
 * [handleEvents](#handle-events)
 * [createToolbar](#create-toolbar)
 * [initPlugins](#init-plugins)
 * [setupViewer](#setup-viewer)
 * [init](#init)
+
+<a name="execute-callback"></a>
+### executeCallback
+
+* **Parameters**: 1 or more
+  * **callback**: a callback function
+  * other arguments: arguments to pass to the callback function (0 or more)
+* **Return type**: boolean
+* **Called by**: [`adjustPages()`](#adjust-pages), [`adjustRows()`](#adjust-rows), [`loadDocument()`](#load-document), [`handleModeChange()`](#handle-mode-change), [`handleViewChange()`](#handle-view-change), [`initPlugins()`](#init-plugins), [`setupViewer()`](#setup-viewer), [`this.destroy()`](#this-destroy)
+
+Executes the callback with the document viewer instance as context (so referring to `this` within the callback function will give the diva instance). Any arguments following the callback function will be passed directly to the callback function.
+
+<a name="get-page-data"></a>
+### getPageData
+
+* **Parameters**: 2
+  * **pageIndex**: the index of the page to get data about
+  * **attribute**: the name of the attribute, as returned by the divaserve script. Limited to the attributes that depend on the current zoom level ([`settings.zoomLevel`](#zoom-level)) - can be `c` (number of columns), `r` (number of rows), `h` (height), `w` (width)
+* **Return type**: integer or float (depending on the requested attribute, and on the divaserve script)
+* **Called by**: [`isPageVisible()`](#is-page-visible), [`loadPage()`](#load-page), [`pageAboveViewport()`](#page-above-viewport), [`loadoadRow()`](#load-row), [`setCurrentPage()`](#set-current-page), [`loadDocument()`](#load-document), [`handleModeChange()`](#handle-mode-change)
+
+A shortcut for accessing `settings.pages[pageIndex]['d'][settings.zoomLevel][attribute]`.
+
+<a name="get-page-index"></a>
+### getPageIndex
+
+* **Parameters**: 1
+  * **filename**: the filename corresponding to the page whose index we need (e.g. `bm_001.tif`)
+* **Return type**: integer
+* **Called by**: [`setupViewer()`](#setup-viewer), [`this.gotoPageByName()`](#this-goto-page-by-name), [`this.setState`](#this-set-state)
+
+Returns the index of the page whose filename is equal to the filename parameter. If no page is found, returns -1.
+
+<a name="horizontally-in-viewport"></a>
+### horizontallyInViewport
+
+* **Parameters**: 2
+  * **left**: the distance between the left edge of the inner panel and the left edge of the tile in question
+  * **right**: the distance between the left edge of the inner panel and the right edge of the tile in question
+* **Return type**: boolean
+* **Called by**: [`isTileVisible()`](#is-tile-visible)
+
+Checks if the tile whose left and right edge coordinates are given is horizontally within the viewport or not.
+
+<a name="vertically-in-viewport"></a>
+### verticallyInViewport
+
+* **Parameters**: 2
+  * **top**: the distance between the top of the inner panel and the top edge of the item in question
+  * **bottom**: the distance between the top of the inner panel and the bottom edge of the item in question
+* **Return type**: boolean
+* **Called by**: [`isTileVisible()`](#is-tile-visible), [`isPageVisible()`](#is-page-visible), [`isRowVisible()`](#is-row-visible), [`this.inViewport()`](#in-viewport)
+
+Checks if the item (tile, page, row, etc) whose top and bottom coordinates are given is vertically within the viewport or not.
+
+<a name="is-tile-visible"></a>
+### isTileVisible
+
+* **Parameters**: 3
+  * **pageIndex**: index of the page this tile is part of
+  * **tileRow**: index of this tile's row (starts from 0)
+  * **tileCol**: index of this tile's col (starts from 0)
+* **Return type**: boolean
+* **Called by**: [`loadPage()`](#load-page)
+
+Checks if the specified tile is both horizontally and vertically in the viewport.
+
+<a name="is-tile-loaded"></a>
+### isTileLoaded
+
+* **Parameters**: 2
+  * **pageIndex**: index of the page this tile is part of
+  * **tileIndex**: index of this tile (starts from 0)
+* **Return type**: boolean
+* **Called by**: [`loadPage()`](#load-page)
+
+<a name="is-page-valid"></a>
+### isPageValid
+
+* **Parameters**: 1
+  * **pageIndex**: the page index whose validity we want to check
+* **Return type**: boolean
+* **Called by**: [`attemptPageShow()`](#attempt-page-show), [`attemptPageHide()`](#attempt-page-hide), [`loadRow()`](#load-row), [`createToolbar()`](#create-toolbar), [`setupViewer()`](#setup-viewer), [`this.gotoPage()`](#this-goto-page), [`this.gotoPageByName()`](#this-goto-page-by-name), [`this.setState()`](#this-set-state)
+
+Returns true if the page index is valid (between 0, inclusive, and the number of pages, exclusive).
 
 <a name="js-public-functions"></a>
 Public functions
@@ -522,6 +632,10 @@ Public functions
 * [setState](#this-set-state)
 * [resize](#this-resize)
 * [destroy](#this-destroy)
+
+<a name="js-utility-functions"></a>
+Utility functions
+-----------------
 
 <a name="js-hash-parameters"></a>
 Hash parameters
