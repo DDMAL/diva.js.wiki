@@ -91,6 +91,7 @@ The list of available settings is below - click on any setting to find out more 
 A decimal, between 0 and 1, that determines the padding between pages (vertically) and around the edges of pages (horizontally) based on the average height and width of the pages in the document. For instance, if set to 0.05, horizontal padding will be 5% of the average width and vertical padding will be 5% of the average height. Note that if there are any plugins enabled, the vertical padding will be at least 40 pixels to make room for the icons above each page. 
 
 To disable adaptive padding and instead used a fixed padding per page, set this to 0; the fixed padding per page can then be set in [`settings.fixedPadding`](#fixedPadding). [Back to settings list](#js-settings-list)
+
 <a name="contained"></a>
 ### contained
 
@@ -98,6 +99,7 @@ To disable adaptive padding and instead used a fixed padding per page, set this 
 * **Mandatory**: No (defaults to false)
 
 This setting controls the position of the fullscreen icon. If set to true, as in `demo/integrated-demo.html`, then the `relative-position` class will be added to the container element, and the slider section of the toolbar will be moved over slightly to make room for the fullscreen icon. Otherwise, the fullscreen icon will simply appear at the top left corner of the page. [Back to settings list](#js-settings-list)
+
 <a name="divaserve-url"></a>
 ### divaserveURL
 
@@ -118,7 +120,7 @@ Format:
 * **Type**: boolean
 * **Mandatory**: No (defaults to false)
 
-If set to true, the document viewer will dynamically resize based on the height of the window (when not in fullscreen mode). This is only recommended if the viewer is the only element on the page, or if there is nothing beneath it. Consequently, this is disabled by default. [Back to settings list](#js-settings-list)
+This setting controls automatic height detection. If set to false, the document viewer will not dynamically resize based on the height of the window (only outside of fullscreen mode; the document viewer will always dynamically resize in fullscreen mode). Enabling automatic height detection only recommended if the viewer is the only element on the page, or if there is nothing beneath it. Consequently, this is disabled by default. [Back to settings list](#js-settings-list)
 
 <a name="enable-auto-title"></a>
 ### enableAutoTitle
@@ -134,7 +136,7 @@ If set to true, a div element with id `?-diva-title` (where ? is the number of t
 * **Type**: boolean
 * **Mandatory**: No (defaults to true)
 
-If set to true, the document viewer will dynamically resize based on the width of the window (when not in fullscreen mode). To ensure that the viewer is always horizontally centred, set the horizontal margins to `auto` in the CSS (e.g. `margin: 0 auto`). [Back to settings list](#js-settings-list)
+If set to false, the document viewer will not dynamically resize based on the width of the window (only outside of fullscreen mode; the document viewer will always dynamically resize in fullscreen mode). To ensure that the viewer is always horizontally centred, set the horizontal margins to `auto` in the CSS (e.g. `margin: 0 auto`). [Back to settings list](#js-settings-list)
 
 <a name="enable-filename"></a>
 ### enableFilename
@@ -143,13 +145,15 @@ If set to true, the document viewer will dynamically resize based on the width o
 * **Mandatory**: No (defaults to true)
 
 If set to true, the `p` hash parameter will be disabled and the viewer will instead make use of the `i` [hash parameter](#js-hash-parameters), which uses the filename. For instance, to go to the second page, one would have to specify `i=bm_002.tif` instead of `p=2`. [Back to settings list](#js-settings-list)
+
 <a name="enable-fullscreen"></a>
 ### enableFullscreen
 
 * **Type**: boolean
 * **Mandatory**: No (defaults to true)
 
-Enable or disable the appearance of the fullscreen icon, which toggles fullscreen mode. If set to false, the icon will not appear, but it will still be possible to toggle fullscreen mode through the [public functions](#MONKEY) and the `f` [hash parameter](#js-hash-parameters). [Back to settings list](#js-settings-list)
+Enable or disable the appearance of the fullscreen icon, which toggles fullscreen mode. If set to false, the icon will not appear, but it will still be possible to toggle fullscreen mode through the [public functions](#CHANGEME) and the `f` [hash parameter](#js-hash-parameters). [Back to settings list](#js-settings-list)
+
 <a name="enable-goto-page"></a>
 ### enableGotoPage
 
@@ -157,20 +161,23 @@ Enable or disable the appearance of the fullscreen icon, which toggles fullscree
 * **Mandatory**: No (defaults to true)
 
 Set to true if you want a "Go to page" input field, where the user can enter the page number they want to jump directly to. [Back to settings list](#js-settings-list)
+
 <a name="enable-grid"></a>
 ### enableGrid
 
 * **Type**: boolean
 * **Mandatory**: No (defaults to true)
 
-Set to true if you want to enable the icon for toggling grid view. If this is set to false, the icon will not appear but it will still be possible to toggle grid view using the [public functions](#MONKEY) and the `g` [hash parameter](#js-hash-parameters). [Back to settings list](#js-settings-list)
+Set to true if you want to enable the icon for toggling grid view. If this is set to false, the icon will not appear but it will still be possible to toggle grid view using the [public functions](#CHANGEME) and the `g` [hash parameter](#js-hash-parameters). [Back to settings list](#js-settings-list)
+
 <a name="enable-grid-slider"></a>
 ### enableGridSlider
 
 * **Type**: boolean
 * **Mandatory**: No (defaults to true)
 
-Controls the "pages per row" slider in grid view. If this is disabled, then it's not possible to change the number of pages per row except through the `n` [hash parameter](#js-hash-parameters) or the [`setPagesPerRow()`](#MONKEY) public function. [Back to settings list](#js-settings-list)
+Controls the "pages per row" slider in grid view. If this is disabled, then it's not possible to change the number of pages per row except through the `n` [hash parameter](#js-hash-parameters) or the [`setPagesPerRow()`](#this-set-pages-per-row) public function. [Back to settings list](#js-settings-list)
+
 <a name="enable-key-scroll"></a>
 ### enableKeyScroll
 
@@ -178,6 +185,7 @@ Controls the "pages per row" slider in grid view. If this is disabled, then it's
 * **Mandatory**: No (defaults to true)
 
 If set to true, the user can scroll down through the document by pressing the page up and page down keys anywhere on the page. This overrides the default page up/down key behaviour of scrolling the page (as opposed to the document viewer), and can be disabled if desired. [Back to settings list](#js-settings-list)
+
 <a name="enable-space-scroll"></a>
 ### enableSpaceScroll
 
@@ -185,6 +193,7 @@ If set to true, the user can scroll down through the document by pressing the pa
 * **Mandatory**: No (defaults to false)
 
 If set to true, the user can scroll down through the document by pressing the space key anywhere on the page. Set to false initially to prevent interference with possible search bars or input boxes. [Back to settings list](#js-settings-list)
+
 <a name="enable-zoom-slider"></a>
 ### enableZoomSlider
 
@@ -192,27 +201,31 @@ If set to true, the user can scroll down through the document by pressing the sp
 * **Mandatory**: No (defaults to true)
 
 Controls the zoom slider in document viewer. If there is no zoom slider, then the user can still zoom in and out, but can only do it through double-clicking (or pinch-zooming on a touch device). [Back to settings list](#js-settings-list)
+
 <a name="fixed-padding"></a>
 ### fixedPadding
 
 * **Type**: integer
 * **Mandatory**: No (defaults to 0)
 
-The number of pixels of padding between pages and on the left and right sides of pages. Only used if [`settings.adaptivePadding`](#adaptivePadding) is set to 0. If the width of the pages is sufficiently smaller than the width of the document viewer, then the width will vary; however, this setting will always dictate the minimum width. [Back to settings list](#js-settings-list)
+The number of pixels of padding between pages and on the left and right sides of pages. Only used if [`settings.adaptivePadding`](#adaptive-padding) is set to 0. If the width of the pages is sufficiently smaller than the width of the document viewer, then the width will vary; however, this setting will always dictate the minimum width when adaptive padding is set to 0. [Back to settings list](#js-settings-list)
+
 <a name="fixed-height-grid"></a>
 ### fixedHeightGrid
 
 * **Type**: boolean
 * **Mandatory**: No (defaults to true)
 
-If set to true, all images will have the same height in grid view. If set to false, they will all have the same width. If you know that all of your images have the exact same dimensions, then this setting doesn't matter and they will all have the same width and height. If one or more of the images is significantly wider than the rest, then you may wish to set `fixedHeightGrid` to false; otherwise, keep it at true. [Back to settings list](#js-settings-list)
+If set to true, all images will have the same height in grid view. If set to false, they will all have the same width. If you know that all of your images have the exact same dimensions, then this setting doesn't matter and they will all have the same width and height. If one or more of the images is significantly wider than the rest, then you may wish to set this to false; otherwise, keep it at true. [Back to settings list](#js-settings-list)
+
 <a name="go-directly-to"></a>
 ### goDirectlyTo
 
 * **Type**: integer
 * **Mandatory**: No (defaults to 0)
 
-This determines the first page that is shown when loading the document viewer. Zero-indexed, so to load page 10, set this to 9. Overridden by the `p` or `i` [hash parameters](#js-hash-parameters) (see [`enableFilename](#enable-filename)). [Back to settings list](#js-settings-list)
+This determines the first page that is shown when loading the document viewer. Zero-indexed, so to load page 10, set this to 9. Overridden by the `p` or `i` [hash parameters](#js-hash-parameters) (see [`settings.enableFilename`](#enable-filename)). [Back to settings list](#js-settings-list)
+
 <a name="iip-server-url"></a>
 ### iipServerURL
 
@@ -225,6 +238,7 @@ The address to the IIPImage server script, along with the absolute path to the d
     iipServerURL: "http://www.yourdomain.com/path-to-cgi-directory/iipsrv-script-name?FIF=/path/to/images/",
 ```
 [Back to settings list](#js-settings-list)
+
 <a name="in-fullscreen"></a>
 ### inFullscreen
 
@@ -232,6 +246,7 @@ The address to the IIPImage server script, along with the absolute path to the d
 * **Mandatory**: No (defaults to false)
 
 Set to true to enter fullscreen mode initially (upon page load). Can be overridden if the `f` [hash parameter](#js-hash-parameters) is set to false. [Back to settings list](#js-settings-list)
+
 <a name="in-grid"></a>
 ### inGrid
 
@@ -239,6 +254,7 @@ Set to true to enter fullscreen mode initially (upon page load). Can be overridd
 * **Mandatory**: No (defaults to false)
 
 Set to true to enter grid view initially (upon page load). Can be overridden if the `g` [hash parameter](#js-hash-parameters) is set to false. [Back to settings list](#js-settings-list)
+
 <a name="image-dir">
 ### imageDir
 
@@ -251,13 +267,15 @@ The image directory, relative to the root defined in divaserve.php. No trailing 
     imageDir: "beromunster",
 ```
 [Back to settings list](#js-settings-list)
+
 <a name="max-pages-per-row"></a>
 ### maxPagesPerRow
 
 * **Type**: integer
 * **Mandatory**: No (defaults to 8)
 
-Controls the maximum number of pages per row to display in grid view. Should be equal to or greater than [`minPagesPerRow`](#min-pages-per-row) (if not, will be set to `minPagesPerRow`). This value is used by the grid slider and when validating the `n` [hash parameter](#js-hash-parameter). [Back to settings list](#js-settings-list)
+Controls the maximum number of pages per row to display in grid view. Should be equal to or greater than [`settings.minPagesPerRow`](#min-pages-per-row) (if not, will be set to `settings.minPagesPerRow`). This value is used by the grid slider and when validating the `n` [hash parameter](#js-hash-parameter). [Back to settings list](#js-settings-list)
+
 <a name="max-zoom-level"></a>
 ### maxZoomLevel
 
@@ -265,20 +283,23 @@ Controls the maximum number of pages per row to display in grid view. Should be 
 * **Mandatory**: No (defaults to the document-wide max zoom level returned by the divaserve script)
 
 Controls the maximum zoom level in document view. Should be equal to or less than the actual lowest max zoom level of the document, as determined by the divaserve script (if not, will be set to it). This value is used by the zoom slider and when validating the `z` [hash parameter](#js-hash-parameters). [Back to settings list](#js-settings-list)
+
 <a name="min-pages-per-row"></a>
 ### minPagesPerRow
 
 * **Type**: integer
 * **Mandatory**: No (defaults to 2)
 
-Controls the minimum number of pages per row to display in grid view. Should be at least 2 (if not, will be set to 2). This value is used by the slider and when validating the `n` [hash parameter](#js-hash-parameter). [Back to settings list](#js-settings-list)
+Controls the minimum number of pages per row to display in grid view. Should be at least 2 (if not, will be set to 2). This value is used by the slider and when validating the `n` [hash parameter](#js-hash-parameters). [Back to settings list](#js-settings-list)
+
 <a name="min-zoom-level"></a>
 ### minZoomLevel
 
 * **Type**: integer
 * **Mandatory**: No (defaults to 0)
 
-Controls the minimum zoom level in document view. This must be greater than or equal to 0 and less than `maxZoomLevel`](#max-zoom-level] (or equal to it, if you wish to disable zooming entirely). [Back to settings list](#js-settings-list)
+Controls the minimum zoom level in document view. This must be greater than or equal to 0 and less than [`settings.maxZoomLevel`](#max-zoom-level) (or equal to it, if you wish to disable zooming entirely). [Back to settings list](#js-settings-list)
+
 <a name="on-mode-toggle"></a>
 ### onModeToggle
 
@@ -286,6 +307,7 @@ Controls the minimum zoom level in document view. This must be greater than or e
 * **Mandatory**: No (defaults to null)
 
 Callback function, executed when the user enters or exits fullscreen mode. [Back to settings list](#js-settings-list)
+
 <a name="on-view-toggle"></a>
 ### onViewToggle
 
@@ -293,6 +315,7 @@ Callback function, executed when the user enters or exits fullscreen mode. [Back
 * **Mandatory**: No (defaults to null)
 
 Callback function, executed when the user enters or exits grid view. [Back to settings list](#js-settings-list)
+
 <a name="on-jump"></a>
 ### onJump
 
@@ -308,6 +331,7 @@ A callback function that will be executed each time the user attempts to go stra
     },
 ```
 [Back to settings list](#js-settings-list)
+
 <a name="on-ready"></a>
 ### onReady
 
@@ -315,6 +339,7 @@ A callback function that will be executed each time the user attempts to go stra
 * **Mandatory**: No (defaults to null)
 
 Callback function, executed when (and only when) the initial load is complete. Takes the `settings` object as an optional parameter (passed by reference, so any changes made to this object will affect the document viewer's settings). [Back to settings list](#js-settings-list)
+
 <a name="on-scroll"></a>
 ### onScroll
 
@@ -332,6 +357,7 @@ Wrap the function call(s) and/or steps in an anonymous function, in the followin
     },
 ```
 [Back to settings list](#js-settings-list)
+
 <a name="on-scroll-down"></a>
 ### onScrollDown
 
@@ -347,6 +373,7 @@ A callback function that is only executed when a user scrolls down. Format:
     },
 ```
 [Back to settings list](#js-settings-list)
+
 <a name="on-scroll-up"></a>
 ### onScrollUp
 
@@ -362,6 +389,7 @@ A callback function that is only executed when a user scrolls up. Format:
     },
 ```
 [Back to settings list](#js-settings-list)
+
 <a name="on-zoom"></a>
 ### onZoom
 
@@ -379,6 +407,7 @@ Format:
     },
 ```
 [Back to settings list](#js-settings-list)
+
 <a name="on-zoom-in"></a>
 ### onZoomIn
 
@@ -394,6 +423,7 @@ A callback function that is only executed when the user zooms in. Should be wrap
     },
 ```
 [Back to settings list](#js-settings-list)
+
 <a name="on-zoom-out"></a>
 ### onZoomOut
 
@@ -409,6 +439,7 @@ A callback function that is only executed when the user zooms out. Should be wra
     },
 ```
 [Back to settings list](#js-settings-list)
+
 <a name="pages-per-row"></a>
 ### pagesPerRow
 
@@ -416,13 +447,15 @@ A callback function that is only executed when the user zooms out. Should be wra
 * **Mandatory**: no (defaults to 5)
 
 The default number of pages to display per row in grid view. The width of each page is calculated based on this figure as well as the width of the document viewer's outer panel. [Back to settings list](#js-settings-list)
+
 <a name="tile-fade-speed"></a>
 ### tileFadeSpeed
 
 * **Type**: integer or string
 * **Mandatory**: No (defaults to 0)
 
-Used in conjunction with the jQuery [`fadeIn`](http://api.jquery.com/fadein/) method. Sets the duration of the animation, in milliseconds. The strings 'fast' and 'slow' can also be used to indicate durations of 200 and 600 milliseconds, respectively. This is set to 0 initially to disable this feature, which results in slightly faster loading times. [Back to settings list](#js-settings-list)
+Used in conjunction with the jQuery [`fadeIn()`](http://api.jquery.com/fadein/) method. Sets the duration of the animation, in milliseconds. The strings 'fast' and 'slow' can also be used to indicate durations of 200 and 600 milliseconds, respectively. This is set to 0 initially to disable this feature, which results in slightly faster loading times. [Back to settings list](#js-settings-list)
+
 <a name="tile-height"></a>
 ### tileHeight
 
@@ -430,6 +463,7 @@ Used in conjunction with the jQuery [`fadeIn`](http://api.jquery.com/fadein/) me
 * **Mandatory**: No (defaults to 256)
 
 The height of the tiles, in pixels. Usually tiles are 256x256, but if you have nonstandard tile sizes then you can change this. [Back to settings list](#js-settings-list)
+
 <a name="tile-width"></a>
 ### tileWidth
 
@@ -437,13 +471,15 @@ The height of the tiles, in pixels. Usually tiles are 256x256, but if you have n
 * **Mandatory**: No (defaults to 256)
 
 The width of the tiles, in pixels. Same as above. [Back to settings list](#js-settings-list)
+
 <a name="viewport-margin"></a>
 ### viewportMargin
 
 * **Type**: integer
 * **Mandatory**: No (defaults to 200)
 
-The distance beyond the edge of the viewport to be counted as "within for the viewport". Increasing this value results in slightly smoother scrolling, but can increase the amount of data transferred (and thus result in image loading delays when scrolling through the document). The default value of 200 was chosen because it provided a good valance between smooth scrolling and preventing unnecessary data transfer. [Back to settings list](#js-settings-list)
+The distance beyond the edge of the viewport to be counted as "within for the viewport". Increasing this value results in slightly smoother scrolling, but can increase the amount of data transferred (and thus result in image loading delays when scrolling through the document). The default value of 200 was chosen because it provided a good balance between smooth scrolling and preventing unnecessary data transfer. [Back to settings list](#js-settings-list)
+
 <a name="zoom-level"></a>
 ### zoomLevel
 
@@ -451,6 +487,7 @@ The distance beyond the edge of the viewport to be counted as "within for the vi
 * **Mandatory**: No (defaults to 2)
 
 The initial zoom level. If the zoom slider has been enabled, then this is the value the zoom slider will show. If this value does not lie between [`settings.minZoomLevel`](#min-zoom-level) and [`settings.maxZoomLevel`](#max-zoom-level), then `settings.minZoomLevel` will be used for the initial zoom level. [Back to settings list](#js-settings-list)
+
 <a name="js-private-functions"></a>
 Private functions
 -----------------
