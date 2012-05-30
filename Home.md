@@ -4,6 +4,7 @@ TABLE OF CONTENTS
 *    [Description](#description)
 *    [Usage instructions](#usage-instructions)
   *  [[JPEG 2000 Encoding]]
+  *  [[Plugins]]
 *    [Setup and installation](#setup-and-installation)
 *    [Process](#process)
 *    [Code documentation](#code-documentation)
