@@ -16,17 +16,17 @@ This plugin allows users to adjust the settings for a page, namely its brightnes
 
 ## Disabling a plugin
 
-To temporarily disable a plugin for testing or because you have no need of that functionality for a particular instance of Diva, set `disablePluginName` to true when instantiating the viewer. For instance, to disable the download plugin, the viewer instantiation might look something like this:
+To temporarily disable a plugin for testing or because you have no need of that functionality for a particular instance of Diva, set `enablePluginName` to false when instantiating the viewer. For instance, to disable the download plugin, the viewer instantiation might look something like this:
 
 ```js
         $('#diva-wrapper').diva({
             // ...
-            disableDownload: true
+            enableDownload: false,
             // ...
         });
 ```
 
-For Canvas, set `disableCanvas` to true. For custom plugins, if the plugin's name is `something`, the relevant setting would be `disableSomething` (note the camelCase).
+For the canvas plugin, set `enableCanvas` to false. For custom plugins, if the plugin's name is `something`, the relevant setting would be `enableSomething` (note the camelCase).
 
 ### Removing a plugin
 
