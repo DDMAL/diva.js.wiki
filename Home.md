@@ -26,7 +26,7 @@ To browse through the pages within a document, simply scroll through the documen
 
 For more, including usage instructions on touch devices, see the [[Usage instructions]].
 
-You can find a demo running at <http://ddmal.music.mcgill.ca/diva/demo/>.
+You can find a demo running at <http://ddmal.music.mcgill.ca/diva/examples>.
 
 <a name="wiki-setup-and-installation"></a>
 [[Setup and installation|Installation]]
