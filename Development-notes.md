@@ -1,10 +1,10 @@
 Development notes
 =================
 
-Here are some notes related to the development of the document viewer.
+This page contains information and notes on how some of the internal functions of Diva works. It is probably only useful or interesting if you wish to modify Diva.
 
 ## TABLE OF CONTENTS ##
-
+*   [Tools](#tools)
 *   [Compiling a minified version](#minified-version)
 *   [Container IDs](#container-ids)
 *   [Data received through AJAX request](#ajaxRequest)
@@ -12,6 +12,13 @@ Here are some notes related to the development of the document viewer.
 *   [Same-origin policy for AJAX requests](#same-origin)
 *   [Virtual rendering](#virtual-rendering)
 *   [loadRow image sizing](#loadrow-image-sizing)
+
+<a name="#wiki-tools"></a>
+## Tools
+
+Starting with Diva version 2.0, we have moved to a more tool-based development environment. We use the Fabric Python module for managing the build and packaging process, the Closure compiler for unifying and minifying the JavaScript source, and the LESS CSS language for developing the styles of the front-end.
+
+You should see `fabfile.py` to see how these are being used.
 
 <a name="wiki-minified-version"></a>
 ## Compiling a minified version ##
