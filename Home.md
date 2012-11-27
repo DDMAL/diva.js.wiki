@@ -10,7 +10,6 @@ TABLE OF CONTENTS
 *    [Code documentation](#code-documentation)
 *    [Development notes](#development-notes)
 *    [[Document security]]
-*    [FAQs](#faqs)
 
 <a name="wiki-description"></a>
 Description
