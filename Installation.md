@@ -19,11 +19,8 @@ Setting up the backend
 1.	Download the IIPImage server installation package for the operating system the server you have shell access to runs, from the [IIPImage website](http://iipimage.sourceforge.net/download/#software).
 2.	Install IIPImage following the instructions from their website. Set it up as a FastCGI module.
 **      If you wish to serve JPEG2000 images with IIP, it's a bit trickier. You will need to download the pre-compiled IIP binaries from [Old Maps Online](http://help.oldmapsonline.org/jpeg2000), since they require the Kakadu library. Alternatively, you can purchase the [source code to the Kakadu libraries](http://www.kakadusoftware.com) and compile your own version.
-3.	Convert your page images into one of two options: Pyramid TIFF or JPEG2000. We ship Diva with two scripts for processing these files, `process.py` and `process_jp2.py`. These can be used on the command line to convert an entire directory of image files into Pyramid TIFF or JPEG2000 files. See [their documentation](process-utilities) for more information.
-
-If you wish to use other utilities to convert your images, please see our [documentation on image processing](image-processing).
-
-4.	To test your IIPImage server installation, transfer your newly-generated .tif files onto the server running IIPImage, into a directory that is accessible by whatever the server process is running under (`www-data` for instance). Then try to load each image by doing this:
+3.	Convert your page images into one of two options: Pyramid TIFF or JPEG2000. We ship Diva with two scripts for processing these files, `process.py` and `process_jp2.py`. These can be used on the command line to convert an entire directory of image files into Pyramid TIFF or JPEG2000 files. See [their documentation](process-utilities) for more information. If you wish to use other utilities to convert your images, please see our [documentation on image processing](image-processing).
+4.	To test your IIPImage server installation, transfer your image files onto the server running IIPImage, into a directory that is accessible by whatever the server process is running under (`www-data` for instance). Then try to load each image by doing this:
 
 		http://www.your-domain.com/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image.tif&CVT=JPG
 	
@@ -32,10 +29,9 @@ If you wish to use other utilities to convert your images, please see our [docum
 
 		http://www.your-domain.com/divaserve.php?d=image_directory&z=2
 
-Where `image_directory` is the name of the image directory and the `z` parameter is the zoom level. Make sure to first configure the image and cache directories at the top of the PHP script (`$IMAGE_DIR` and `$CACHE_DIR`). The images are sorted lexicographically (using PHP's built-in `glob()` function), so if your images have numbers in them it's a good idea to pad the numbers with 0s (e.g., if the first page is named page1.tif and the last is named page2340.tif, then rename page1.tif to page0001.tif, page10.tif to page0010.tif, etc). This is taken care of by the `process.py` script, using the built-in Python string method `zfill()`.
+Where `image_directory` is the name of the image directory and the `z` parameter is the zoom level. You will need to configure the image and cache directories at the top of the PHP script (`$IMAGE_DIR` and `$CACHE_DIR`). The images are sorted lexicographically (using PHP's built-in `glob()` function), so if your images have numbers in them it's a good idea to pad the numbers with 0s (e.g., if the first page is named page1.tif and the last is named page2340.tif, then rename page1.tif to page0001.tif, page10.tif to page0010.tif, etc). (Image renaming is taken care of by the `process.py` and `process_jp2.py` scripts).
 
 <a name="configuring-the-frontend"></a>
-
 Configuring the frontend
 -----------------------
 
@@ -73,23 +69,11 @@ The body element should contain a block-level element, generally a `div`, with t
 	<div id="diva-wrapper"></div>
 </body>
 ```
+
 <a name="frontend-css"></a>
 ###The CSS###
 
-The included css file (`css/diva.css`) provides some basic styling. If you need to change anything, it may be easiest to just edit the file directly. The element IDs of the components are as follows:
-
-*	`1-diva-title` for the title of the document (this can be disabled by setting `enableAutoTitle` to false upon instantiation)
-*	`1-diva-fullscreen` for the icon in the top left corner to toggle fullscreen mode (this can be disabled by setting `enableFullscreen` to false)
-*	`1-diva-tools` for the div containing the zoom slider, the "current page" and the "Go to page" box; if both are disabled, then this div will not appear
-	*	`1-diva-zoom-slider` for the zoom slider (using the jQuery UI) - can be disabled by setting `enableZoomSlider` to false
-	*	`1-diva-goto-page` for the div containing the "Go to page" box - can be disabled by setting `enableGotoPage` to false
-		*	`1-diva-goto-input` for the text input box where the page number can be entered
-		*	`1-diva-goto-submit` for the submit button that can be clicked to go to a specific page
-	*	`1-diva-current` for the page the user is currently viewing - can be disabled by setting `enableCurrentPage` to false. The current page is given within a `span`, and the total number of pages within a `label`
-*	`1-diva-outer` for the outer element of the document viewer (required for the dragScrollable plugin); you can set the height and width of this element as desired within the CSS file
-*	`1-diva-inner` for the inner element; its height and width are determined dynamically (based on the dimensions of the images)
-
-Note that if you have multiple document viewers on a single page, then the components of the first document viewer will have their IDs prefixed by 1, the second 2, and so on. If you want to style all instances equally, using the `div[id$=diva-something]` type of CSS selector, as is done in `css/diva.css`, might be easiest. You can distinguish between individual instances using the ID of the element each has been created on (in `double.html`, for instance, the elements would be `#diva-one` and `#diva-two`).
+If you wish to simple styling of your Diva front-end you can hand-edit the css/diva.css file. If, however, you wish to perform more extensive modifications, it may be easier to instead edit the LESS source and re-compile the CSS. More information on this is available in the section on [development for Diva](diva-development).
 
 ## Advanced Topics
 If you are expecting to serve up many images, we have found that using load balancing across multiple IIP FastCGI instances, along with multiple Memcached stores, dramatically improves the performance of Diva. 
