@@ -73,8 +73,3 @@ If you need a more thorough explanation of the code than what's offered in the c
 There are a few things that you may need to watch out for if you're going to be altering the code - strange workarounds that aren't fully explained in the comments, unexpected behaviour, straight-out bugs, etc. These have been documented as thoroughly as possible in the [[Development notes]].
 
 For a list of known and past issues, check out the [issue tracker](/DDMAL/diva.js/issues).
-
-<a name="wiki-faqs"></a>
-[[FAQs]]
------------------------------------
-For answers to some frequently asked questions, see the [[FAQs]].
