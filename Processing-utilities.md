@@ -22,6 +22,9 @@ JPEG2000 (process_jp2.py)
 -------------------------
 
 Usage:
+
+```
     python process_jp2.py input_directory output_directory
+```
 
 Uses the `kdu_compress` utility to compress to JPEG2000. All images are first passed through the ImageMagick `convert` utility to convert them to lossless TIFF.
