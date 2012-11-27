@@ -7,7 +7,7 @@ This guide will assume that you already have a website set up on a server and th
 
 What you'll need
 ----------------
-*	IIPImage server installation package
+*	[IIPImage server](http://iipimage.sourceforge.net) installation package
 *	Some (probably scanned) images that you want to display using your document viewer
 *	The installation package for Diva.js
 
@@ -17,16 +17,16 @@ Setting up the backend
 ----------------------
 
 1.	Download the IIPImage server installation package for the operating system the server you have shell access to runs, from the [IIPImage website](http://iipimage.sourceforge.net/download/#software).
-2.	Install IIPImage following the instructions from the website. Set it up as a FastCGI module.
-3.	Convert the images of the pages of the document viewer into tiled multi-resolution tiff format. This can be most easily done from the command line, using the `process.py` script provided in the Diva.js installation package. If you want to write your own script to do this, or want to do it manually, you can use the `convert` command provided by the [ImageMagick software suite](http://www.imagemagick.org). For example, to convert a `JPEG` image named test.jpg into .tif format, you might use the following command:
+2.	Install IIPImage following the instructions from their website. Set it up as a FastCGI module.
+**      If you wish to serve JPEG2000 images with IIP, it's a bit trickier. You will need to download the pre-compiled IIP binaries from [Old Maps Online](http://help.oldmapsonline.org/jpeg2000), since they require the Kakadu library. Alternatively, you can purchase the [source code to the Kakadu libraries](http://www.kakadusoftware.com) and compile your own version.
+3.	Convert the images of the pages of the document viewer into tiled multi-resolution TIFF format or JPEG2000 (see the next section).
 
-		convert test.jpg -define tiff:tile-geometry=256x256 -compress jpeg 'ptif:0001.tif'
-	
-	Note that while the output file (`0001.tif` in this case) must have a `.tif` or `.ptif` extension, the rest of the filename can be whatever you wish. For more, see the ImageMagick manual (link?) The VIPS image processing suite can also be used, either using the VIPS GUI or the command line. Using the same example as above, you might run the following command:
-	
-		vips im_vips2tiff test.jpg 0001.tif:jpeg:75,tile:256x256,pyramid
-		
-	where `jpeg:75` is the level of compression (other options include `none` and `deflate`, but `jpeg` is recommended as `deflate` might not work with the Python Imaging Library and `none` results in uncompressed images. For more, see the VIPS manual (link?).
+Image Processing
+----------------
+
+For image formats you have two options: Pyramid TIFF or JPEG2000. We ship Diva with two scripts for processing these files, `process.py` and `process_jp2.py`. These can be used on the command line to convert an entire directory of image files into Pyramid TIFF or JPEG2000 files.
+
+If you wish to use other utilities to convert your images, please see our [documentation on image formats].
 
 4.	To test your IIPImage server installation, transfer your newly-generated .tif files onto the server running IIPImage, into a directory that is accessible by whatever the server process is running under (`www-data` for instance). Then try to load each image by doing this:
 
