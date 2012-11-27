@@ -2,7 +2,6 @@ TABLE OF CONTENTS
 ----------------
 
 *    [Description](#description)
-  *  [[Diva 2.0 Changelog]]
 *    [Usage instructions](#usage-instructions)
   *  [[JPEG 2000 Encoding]]
   *  [[Plugins]]
