@@ -5,9 +5,7 @@ Here are some notes related to the development of the document viewer.
 
 ## TABLE OF CONTENTS ##
 
-*   [Asynchronicity](#asynchronicity)
 *   [Compiling a minified version](#minified-version)
-*   [Console](#console)
 *   [Container IDs](#container-ids)
 *   [Data received through AJAX request](#ajaxRequest)
 *   [DragScrollable plugin](#dragscrollable)
