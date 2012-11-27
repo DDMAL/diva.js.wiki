@@ -18,7 +18,12 @@ This page contains information and notes on how some of the internal functions o
 
 Starting with Diva version 2.0, we have moved to a more tool-based development environment. We use the Fabric Python module for managing the build and packaging process, the Closure compiler for unifying and minifying the JavaScript source, and the LESS CSS language for developing the styles of the front-end.
 
-You should see `fabfile.py` to see how these are being used.
+You should see `fabfile.py` to see how these are being used. The commands available are:
+
+ * `fab less`: Compiles and minifies the LESS files into CSS.
+ * `fab minify`: Minifies the JavaScript files using the Closure compiler.
+ * `fab build`: Performs both less and minify.
+ * `fab release:xxx`: Builds the release package. :xxx is the release name, so fab release:2.0.0 will create diva-2.0.0.tar.gz.
 
 <a name="wiki-minified-version"></a>
 ## Compiling a minified version ##
