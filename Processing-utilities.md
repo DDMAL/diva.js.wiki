@@ -2,7 +2,10 @@ Pyramid TIFF (process.py)
 -------------------------
 
 Usage:
+
+```
      python process.py [OPTIONS] input_directory [output_directory]
+```
 
 Where options can be:
 
