@@ -1,4 +1,4 @@
-Diva.js uses a number of variables that behave like instance variables but are instead stored in a private `settings` object. Some can be set by the user, as explained in the [User-configurable settings]() section below. Others cannot be modified by the user when creating the document viewer, as their default values may be necessary for the document viewer for work; these settings are listed in the [Other settings][1] section.
+Diva.js uses a number of variables that behave like instance variables but are instead stored in a private `settings` object. Some can be set by the user, as explained in the User-configurable settings section below. Others cannot be modified by the user when creating the document viewer, as their default values may be necessary for the document viewer for work; these settings are listed in the [Other settings][1] section.
 
 These settings are all referenced in the form `settings.variableName` within the actual code. For instance, to access or change the fixedPadding while in diva.js (or from a plugin), use `settings.fixedPadding`.
 
