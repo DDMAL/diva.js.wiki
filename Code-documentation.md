@@ -30,7 +30,7 @@ A float, between 0 and 1, that determines the padding between pages (vertically)
 
 To disable adaptive padding and instead used a fixed padding per page, set this to 0; the fixed padding per page can then be set in [`settings.fixedPadding`][2].
 
-[Back to settings list][3]
+
 
 ### blockMobileMove
 
@@ -40,7 +40,7 @@ To disable adaptive padding and instead used a fixed padding per page, set this 
 
 By default, users viewing the document from a touch device (e.g. an iPad) are unable to move the webpage, to give it more of an app-like feel. This also results in users being unable to scroll the page, which is fine if the document viewer is the only element on the page; if this is not the case, then this behaviour is undesired, in which case it can be disabled by setting `blockMobileMove` to false.
 
-[Back to settings list][3]
+
 
 ### contained
 
@@ -49,8 +49,6 @@ By default, users viewing the document from a touch device (e.g. an iPad) are un
 *   **Comment (in the code):** Determines the location of the fullscreen icon
 
 This setting controls the position of the fullscreen icon. If set to true, as in `demo/integrated-demo.html`, then the `relative-position` class will be added to the container element (setting the container element's position to `relative`, and the slider section of the toolbar will be moved over slightly to make room for the fullscreen icon. Otherwise, the fullscreen icon will simply appear at the top left corner of the page. 
-
-[Back to settings list][3]
 
 ### divaserveURL
 
@@ -67,7 +65,7 @@ Format:
     });
     
 
-[Back to settings list][3]
+
 
 ### enableAutoHeight
 
@@ -77,7 +75,7 @@ Format:
 
 This setting controls automatic height detection. If set to false, the document viewer will not dynamically resize based on the height of the window (only outside of fullscreen mode; the document viewer will always dynamically resize in fullscreen mode). Enabling automatic height detection is only recommended if the viewer is the only element on the page, or if there is nothing beneath it. Consequently, this is disabled by default.
 
-[Back to settings list][3]
+
 
 ### enableAutoTitle
 
@@ -87,7 +85,7 @@ This setting controls automatic height detection. If set to false, the document 
 
 If set to true, a div element with id `?-diva-title` (where ? is the number of the document viewer, 1-indexed) will be created as the first child of the wrapper element (the element that the document viewer is created upon), and that div will contain the title of the document. This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the [`getItemTitle()`][4] MONKEY method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting the 'diva-title' class.
 
-[Back to settings list][3]
+
 
 ### enableAutoWidth
 
@@ -97,7 +95,7 @@ If set to true, a div element with id `?-diva-title` (where ? is the number of t
 
 If set to false, the document viewer will not dynamically resize based on the width of the window (only outside of fullscreen mode; the document viewer will always dynamically resize in fullscreen mode). To ensure that the viewer is always horizontally centred, set the horizontal margins to `auto` in the CSS (e.g. `margin: 0 auto`).
 
-[Back to settings list][3]
+
 
 ### enableCanvas
 
@@ -107,7 +105,7 @@ If set to false, the document viewer will not dynamically resize based on the wi
 
 Set this to false to disable the canvas plugin. A user's guide to the canvas plugin can be found [here][5]. You can also configure certain settings used by the canvas plugin; more information on that can be found [here][6] MONKEY.
 
-[Back to settings list][3]
+
 
 ### enableDownload
 
@@ -117,7 +115,7 @@ Set this to false to disable the canvas plugin. A user's guide to the canvas plu
 
 Set this to false to disable the download plugin. A user's guide to the download plugin can be found [here][7].
 
-[Back to settings list][3]
+
 
 ### enableFilename
 
@@ -127,7 +125,7 @@ Set this to false to disable the download plugin. A user's guide to the download
 
 If set to true, the `p` hash parameter will be disabled and the viewer will instead make use of the `i` [hash parameter][8] MONKEY, which uses the filename. For instance, to go to the second page, one would have to specify `i=bm_002.tif` instead of `p=2`.
 
-[Back to settings list][3]
+
 
 ### enableFullscreen
 
@@ -137,7 +135,7 @@ If set to true, the `p` hash parameter will be disabled and the viewer will inst
 
 Enable or disable the appearance of the fullscreen icon, which toggles fullscreen mode. If set to false, the icon will not appear, but it will still be possible to toggle fullscreen mode through the [public functions][9] and the `f` [hash parameter][9].
 
-[Back to settings list][3]
+
 
 ### enableGotoPage
 
@@ -149,7 +147,7 @@ Set to true if you want a "Go to page" input field, where the user can enter the
 
 ![Screenshot][10]
 
-[Back to settings list][3]
+
 
 ### enableGridIcon
 
@@ -159,7 +157,7 @@ Set to true if you want a "Go to page" input field, where the user can enter the
 
 Set to true if you want to enable the icon for toggling grid view. If this is set to false, the icon will not appear but it will still be possible to toggle grid view using the [public functions][9] and the `g` [hash parameter][9].
 
-[Back to settings list][3]
+
 
 ### enableGridSlider
 
@@ -169,7 +167,7 @@ Set to true if you want to enable the icon for toggling grid view. If this is se
 
 Controls the "pages per row" slider in grid view. If this is disabled, then it's not possible to change the number of pages per row except through the `n` [hash parameter][9] or the [`setPagesPerRow()`][9] public function.
 
-[Back to settings list][3]
+
 
 ### enableKeyScroll
 
@@ -179,7 +177,7 @@ Controls the "pages per row" slider in grid view. If this is disabled, then it's
 
 If set to true, the user can scroll down through the document by pressing the page up and page down keys anywhere on the page. This overrides the default page up/down key behaviour of scrolling the page (as opposed to the document viewer), and can be disabled if desired.
 
-[Back to settings list][3]
+
 
 ### enableLinkIcon
 
@@ -189,7 +187,7 @@ If set to true, the user can scroll down through the document by pressing the pa
 
 Controls the presence of the link icon, in the top right corner. If set to false, the icon will no longer appear but the [hash parameters][9] will still work. 
 
-[Back to settings list][3]
+
 
 ### enableSpaceScroll
 
@@ -199,7 +197,7 @@ Controls the presence of the link icon, in the top right corner. If set to false
 
 If set to true, the user can scroll down through the document by pressing the space key anywhere on the page. Set to false initially to prevent interference with possible search bars or input boxes.
 
-[Back to settings list][3]
+
 
 ### enableZoomSlider
 
@@ -209,7 +207,7 @@ If set to true, the user can scroll down through the document by pressing the sp
 
 Controls the zoom slider in document viewer. If there is no zoom slider, then the user can still zoom in and out, but can only do it through double-clicking (or pinch-zooming on a touch device).
 
-[Back to settings list][3]
+
 
 ### fixedPadding
 
@@ -219,7 +217,7 @@ Controls the zoom slider in document viewer. If there is no zoom slider, then th
 
 The number of pixels of padding between pages and on the left and right sides of pages. Only used if [`settings.adaptivePadding`][11] is set to 0. If the width of the pages is sufficiently smaller than the width of the document viewer, then the width will vary; however, this setting will always dictate the minimum width when adaptive padding is set to 0.
 
-[Back to settings list][3]
+
 
 ### fixedHeightGrid
 
@@ -237,7 +235,7 @@ The alternative for this document would be to set it to true, resulting in the f
 
 ![Screenshot][13]
 
-[Back to settings list][3]
+
 
 ### goDirectlyTo
 
@@ -247,7 +245,7 @@ The alternative for this document would be to set it to true, resulting in the f
 
 This determines the first page that is shown when loading the document viewer. Zero-indexed, so to load page 10, set this to 9. Overridden by the `p` or `i` [hash parameters][9] (see [`settings.enableFilename`][14]).
 
-[Back to settings list][3]
+
 
 ### iipServerURL
 
@@ -260,7 +258,7 @@ The address to the IIPImage server script, along with the absolute path to the d
     });
     
 
-[Back to settings list][3]
+
 
 ### inFullscreen
 
@@ -270,7 +268,7 @@ The address to the IIPImage server script, along with the absolute path to the d
 
 Set to true to enter fullscreen mode initially (upon page load). Can be overridden if the `f` [hash parameter][9] is set to false.
 
-[Back to settings list][3]
+
 
 ### inGrid
 
@@ -280,7 +278,7 @@ Set to true to enter fullscreen mode initially (upon page load). Can be overridd
 
 Set to true to enter grid view initially (upon page load). Can be overridden if the `g` [hash parameter][9] is set to false. 
 
-[Back to settings list][3]
+
 
 ### imageDir
 
@@ -293,7 +291,7 @@ The image directory, relative to the root defined in divaserve.php. No trailing 
     });
     
 
-[Back to settings list][3]
+
 
 ### maxPagesPerRow
 
@@ -303,7 +301,7 @@ The image directory, relative to the root defined in divaserve.php. No trailing 
 
 Controls the maximum number of pages per row to display in grid view. Should be equal to or greater than [`settings.minPagesPerRow`][15] (if not, will be set to `settings.minPagesPerRow`). This value is used by the grid slider and when validating the `n` [hash parameter][9].
 
-[Back to settings list][3]
+
 
 ### maxZoomLevel
 
@@ -313,7 +311,7 @@ Controls the maximum number of pages per row to display in grid view. Should be 
 
 Controls the maximum zoom level in document view. Should be equal to or less than the actual lowest max zoom level of the document, as determined by the divaserve script (if not, will be set to it). This value is used by the zoom slider and when validating the `z` [hash parameter][9].
 
-[Back to settings list][3]
+
 
 ### minPagesPerRow
 
@@ -323,7 +321,7 @@ Controls the maximum zoom level in document view. Should be equal to or less tha
 
 Controls the minimum number of pages per row to display in grid view. Should be at least 2 (if not, will be set to 2). This value is used by the slider and when validating the `n` [hash parameter][9].
 
-[Back to settings list][3]
+
 
 ### minZoomLevel
 
@@ -333,7 +331,7 @@ Controls the minimum number of pages per row to display in grid view. Should be 
 
 Controls the minimum zoom level in document view. This must be greater than or equal to 0 and less than [`settings.maxZoomLevel`][16] (or equal to it, if you wish to disable zooming entirely).
 
-[Back to settings list][3]
+
 
 ### onModeToggle
 
@@ -354,7 +352,7 @@ Format:
     });
     
 
-[Back to settings list][3]
+
 
 ### onViewToggle
 
@@ -375,7 +373,7 @@ Format:
     });
     
 
-[Back to settings list][3]
+
 
 ### onJump
 
@@ -396,7 +394,7 @@ Format:
     });
     
 
-[Back to settings list][3]
+
 
 ### onPageLoad
 
@@ -417,7 +415,7 @@ Format:
     });
     
 
-[Back to settings list][3]
+
 
 ### onReady
 
@@ -438,7 +436,7 @@ Format:
     });
     
 
-[Back to settings list][3]
+
 
 ### onScroll
 
@@ -463,7 +461,7 @@ Format:
     });
     
 
-[Back to settings list][3]
+
 
 ### onScrollDown
 
@@ -484,7 +482,7 @@ Format:
     });
     
 
-[Back to settings list][3]
+
 
 ### onScrollUp
 
@@ -505,7 +503,7 @@ Format:
     });
     
 
-[Back to settings list][3]
+
 
 ### onZoom
 
@@ -528,7 +526,7 @@ Format:
     });
     
 
-[Back to settings list][3]
+
 
 ### onZoomIn
 
@@ -549,7 +547,7 @@ Format:
     });
     
 
-[Back to settings list][3]
+
 
 ### onZoomOut
 
@@ -570,7 +568,7 @@ Format:
     });
     
 
-[Back to settings list][3]
+
 
 ### pageLoadTimeout
 
@@ -582,7 +580,7 @@ The number of milliseconds to wait before loading a page after first determining
 
 A longer timeout results in fewer pages unnecessarily loaded, but can result in scrolling that feels less smooth and pages taking longer to load (from a user's point of view). A shorter timeout results in pages loading more immediately, but scrolling through the document can lead to many more images being downloaded than is necessary, and since the downloads are queued up, subsequent page loads can be significantly slower. The default value has been tested on faster connections and seems to be a good middle ground, but it may not be optimal for slower connections, or for particular documents; in that case, you may wish to play around with the value until you can find one that seems optimal.
 
-[Back to settings list][3]
+
 
 ### pagesPerRow
 
@@ -592,7 +590,7 @@ A longer timeout results in fewer pages unnecessarily loaded, but can result in 
 
 The default number of pages to display per row in grid view. The width of each page is calculated based on this figure in conjunction with the width of the document viewer's outer panel.
 
-[Back to settings list][3]
+
 
 ### rowLoadTimeout
 
@@ -602,7 +600,7 @@ The default number of pages to display per row in grid view. The width of each p
 
 Similar to [`settings.pageLoadTimeout`][23], but for each row in grid view.
 
-[Back to settings list][3]
+
 
 ### throbberTimeout
 
@@ -616,7 +614,7 @@ The number of milliseconds to wait for the AJAX request to be returned before sh
 
 This is useful if a user is on a slow network connection or if the divaserve script is slow to respond.
 
-[Back to settings list][3]
+
 
 ### tileFadeSpeed
 
@@ -626,7 +624,7 @@ This is useful if a user is on a slow network connection or if the divaserve scr
 
 Used in conjunction with the jQuery [`fadeIn()`][25] method. Sets the duration of the animation, in milliseconds. The strings 'fast' and 'slow' can also be used to indicate durations of 200 and 600 milliseconds, respectively. Setting this to 0 disables the feature. This feature is initially disabled to make tile loads appear faster.
 
-[Back to settings list][3]
+
 
 ### tileHeight
 
@@ -636,7 +634,7 @@ Used in conjunction with the jQuery [`fadeIn()`][25] method. Sets the duration o
 
 The height of the tiles, in pixels (configured when processing the images into tiled images using either process.py or a custom script). Usually tiles are 256x256, but if you have nonstandard tile sizes then you can change this. 
 
-[Back to settings list][3]
+
 
 ### tileWidth
 
@@ -646,7 +644,7 @@ The height of the tiles, in pixels (configured when processing the images into t
 
 The width of the tiles, in pixels. See [`settings.tileHeight`][26].
 
-[Back to settings list][3]
+
 
 ### viewerHeightPadding
 
@@ -654,7 +652,7 @@ The width of the tiles, in pixels. See [`settings.tileHeight`][26].
 *   **Default value:** 15
 *   **Comment (in the code):** Vertical padding when resizing the viewer, if enableAutoHeight is set
 
-[Back to settings list][3]
+
 
 ### viewerWidthPadding
 
@@ -662,7 +660,7 @@ The width of the tiles, in pixels. See [`settings.tileHeight`][26].
 *   **Default value:** 30
 *   **Comment (in the code):** Horizontal padding when resizing the viewer, if enableAutoHeight is set
 
-[Back to settings list][3]
+
 
 ### viewportMargin
 
@@ -672,7 +670,7 @@ The width of the tiles, in pixels. See [`settings.tileHeight`][26].
 
 The distance beyond the edge of the viewport to be counted as "within for the viewport" when loading images. Increasing this value results in slightly smoother scrolling, but can increase the amount of data transferred unnecessarily (and thus result in image loading delays when scrolling through the document). The default value of 200 was chosen because it provided a good balance between smooth scrolling and preventing unnecessary data transfer.
 
-[Back to settings list][3]
+
 
 ### zoomLevel
 
@@ -682,7 +680,7 @@ The distance beyond the edge of the viewport to be counted as "within for the vi
 
 The initial zoom level. If the zoom slider has been enabled, then this is the value the zoom slider will show. If this value does not lie between [`settings.minZoomLevel`][27] and [`settings.maxZoomLevel`][16], then `settings.minZoomLevel` will be used for the initial zoom level.
 
-[Back to settings list][3]
+
 
 These are members of the `settings` object that can't be changed when initialising a viewer. They can, however, be changed in a callback function (i.e. [`settings.onReady`][28]) or from within a plugin.
 
