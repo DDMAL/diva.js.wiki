@@ -1208,45 +1208,45 @@ See [`settings.viewerXOffset`][42].
 
 * * *
 
- [1]: http://ddmal.music.mcgill.ca#other-settings
- [2]: http://ddmal.music.mcgill.ca#fixedPadding
- [3]: http://ddmal.music.mcgill.ca#other-settings-list
- [4]: http://ddmal.music.mcgill.ca#getItemTitle
- [5]: http://ddmal.music.mcgill.ca/using/plugins/#the-canvas-plugin
- [6]: http://ddmal.music.mcgill.ca/customising/configuring-plugins
- [7]: http://ddmal.music.mcgill.ca/using/plugin/#the-download-plugin
- [8]: http://ddmal.music.mcgill.ca#js-hash-parameters
- [9]: http://ddmal.music.mcgill.ca#MONKEY
+ [1]: #other-settings
+ [2]: #fixedPadding
+ [3]: #other-settings-list
+ [4]: #getItemTitle
+ [5]: /using/plugins/#the-canvas-plugin
+ [6]: /customising/configuring-plugins
+ [7]: /using/plugin/#the-download-plugin
+ [8]: #js-hash-parameters
+ [9]: #MONKEY
  [10]: http://ddmal.music.mcgill.ca/diva/static/img/docs/jumping-to-a-page.png
- [11]: http://ddmal.music.mcgill.ca#adaptivePadding
+ [11]: #adaptivePadding
  [12]: http://ddmal.music.mcgill.ca/diva/static/img/docs/fixed-width-grid.png
  [13]: http://ddmal.music.mcgill.ca/diva/static/img/docs/fixed-height-grid.png
- [14]: http://ddmal.music.mcgill.ca#enableFilename
- [15]: http://ddmal.music.mcgill.ca#minPagesPerRow
- [16]: http://ddmal.music.mcgill.ca#maxZoomLevel
- [17]: http://ddmal.music.mcgill.ca#enableGotoPage
- [18]: http://ddmal.music.mcgill.ca#enableKeyScroll
- [19]: http://ddmal.music.mcgill.ca#onScrollUp
- [20]: http://ddmal.music.mcgill.ca#onScrollDown
- [21]: http://ddmal.music.mcgill.ca#onZoomIn
- [22]: http://ddmal.music.mcgill.ca#onZoomOut
- [23]: http://ddmal.music.mcgill.ca#pageLoadTimeout
+ [14]: #enableFilename
+ [15]: #minPagesPerRow
+ [16]: #maxZoomLevel
+ [17]: #enableGotoPage
+ [18]: #enableKeyScroll
+ [19]: #onScrollUp
+ [20]: #onScrollDown
+ [21]: #onZoomIn
+ [22]: #onZoomOut
+ [23]: #pageLoadTimeout
  [24]: http://ddmal.music.mcgill.ca/diva/static/img/docs/throbber.png
  [25]: http://api.jquery.com/fadein/
- [26]: http://ddmal.music.mcgill.ca#tileHeight
- [27]: http://ddmal.music.mcgill.ca#minZoomLevel
- [28]: http://ddmal.music.mcgill.ca#onReady
- [29]: http://ddmal.music.mcgill.ca#user-configurable-settings-list
- [30]: http://ddmal.music.mcgill.ca#verticalPadding
- [31]: http://ddmal.music.mcgill.ca#horizontalPadding
- [32]: http://ddmal.music.mcgill.ca#averageHeights
- [33]: http://ddmal.music.mcgill.ca#selector
- [34]: http://ddmal.music.mcgill.ca#enableAutoTitle
- [35]: http://ddmal.music.mcgill.ca#fixedHeightGrid
+ [26]: #tileHeight
+ [27]: #minZoomLevel
+ [28]: #onReady
+ [29]: #user-configurable-settings-list
+ [30]: #verticalPadding
+ [31]: #horizontalPadding
+ [32]: #averageHeights
+ [33]: #selector
+ [34]: #enableAutoTitle
+ [35]: #fixedHeightGrid
  [36]: http://ddmal.music.mcgill.ca/diva/static/img/docs/document-viewer-pane.png
- [37]: http://ddmal.music.mcgill.ca#panelHeight
- [38]: http://ddmal.music.mcgill.ca#ID
+ [37]: #panelHeight
+ [38]: #ID
  [39]: https://github.com/DDMAL/diva.js/issues/19
- [40]: http://ddmal.music.mcgill.ca#throbberTimeout
- [41]: http://ddmal.music.mcgill.ca#horizontalOffset
- [42]: http://ddmal.music.mcgill.ca#viewerXOffset
+ [40]: #throbberTimeout
+ [41]: #horizontalOffset
+ [42]: #viewerXOffset
