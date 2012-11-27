@@ -691,7 +691,7 @@ These are members of the `settings` object that can't be changed when initialisi
 
 Used in [`loadPage`][9] for determining whether or not a page needs more tiles loaded.
 
-[Back to settings list][29]
+
 
 ### averageHeights
 
@@ -702,7 +702,7 @@ Used for calculating the vertical padding (stored in [`settings.verticalPadding`
 
 If adaptive padding is disabled, this setting is not used.
 
-[Back to settings list][29]
+
 
 ### averageWidths
 
@@ -711,7 +711,7 @@ If adaptive padding is disabled, this setting is not used.
 
 Used for calculating the horizontal padding (stored in [`settings.horizontalPadding`][31] if adaptive padding is enabled. See [`settings.averageHeights`][32].
 
-[Back to settings list][29]
+
 
 ### currentPageIndex
 
@@ -720,35 +720,35 @@ Used for calculating the horizontal padding (stored in [`settings.horizontalPadd
 
 This is used to store the number (with 0-based indexing) of the page considered the "current" page, so that it can be displayed to the user. If more than one page is visible at a given time, then the current page is determined according to the scroll direction; see [`setCurrentPage()`][9] for more information.
 
-[Back to settings list][29]
+
 
 ### dimAfterZoom
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Used for storing the item dimensions after zooming
 
-[Back to settings list][29]
+
 
 ### firstPageLoaded
 
 *   **Initial value:** -1
 *   **Comment (in the code):** The ID of the first page loaded (value set later)
 
-[Back to settings list][29]
+
 
 ### firstRowLoaded
 
 *   **Initial value:** -1
 *   **Comment (in the code):** The index of the first row loaded
 
-[Back to settings list][29]
+
 
 ### gridPageWidth
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Holds the max width of each row in grid view. Calculated in loadGrid()
 
-[Back to settings list][29]
+
 
 ### hashParamSuffix
 
@@ -759,7 +759,7 @@ If there is only one document viewer on the page, this will be empty, and you ca
 
 The generated link for each document viewer takes this into account, so there is no need to worry about this when using the [`getCurrentURL`][9] or [`getURLHash`][9] public methods (or the link icon).
 
-[Back to settings list][29]
+
 
 ### heightAbovePages
 
@@ -768,14 +768,13 @@ The generated link for each document viewer takes this into account, so there is
 
 Used when determining the amount to scroll when jumping to a page or changing the zoom level. Also used to determine the top offset when creating a page div (as they are absolutely-positioned). Consists of an array of `n` elements, where `n` is the number of pages in the document; each element is the height above the corresponding page.
 
-[Back to settings list][29]
+
 
 ### horizontalOffset
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Used in documentScroll for scrolling more precisely
 
-[Back to settings list][29]
 
 ### horizontalPadding
 
@@ -783,8 +782,6 @@ Used when determining the amount to scroll when jumping to a page or changing th
 *   **Comment (in the code):** Either the fixed padding or adaptive padding
 
 See [`settings.fixedPadding`][2] and [`settings.adaptivePadding`][11] for details on how this is calculated.
-
-[Back to settings list][29]
 
 ### ID
 
@@ -800,7 +797,7 @@ This is to ensure that all the elements have unique IDs (as is required for the 
 
 See also [`settings.selector`][33].
 
-[Back to settings list][29]
+
 
 ### innerSelector
 
@@ -809,7 +806,7 @@ See also [`settings.selector`][33].
 
 Used with jQuery: `$(settings.innerSelector)`.
 
-[Back to settings list][29]
+
 
 ### itemTitle
 
@@ -820,28 +817,28 @@ The title is determined from the name of the directory containing the images, wi
 
 If [`settings.enableAutoTitle`][34] is enabled, then this title is shown on the page within a div with class `.diva-title`. To prevent it from showing up, simply set `settings.enableAutoTitle` to false.
 
-[Back to settings list][29]
+
 
 ### lastPageLoaded
 
 *   **Initial value:** -1
 *   **Comment (in the code):** The ID of the last page loaded (value set later)
 
-[Back to settings list][29]
+
 
 ### lastRowLoaded
 
 *   **Initial value:** -1
 *   **Comment (in the code):** The index of the last row loaded
 
-[Back to settings list][29]
+
 
 ### leftScrollSoFar
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Current scroll from the left edge of the pane
 
-[Back to settings list][29]
+
 
 ### maxWidths
 
@@ -850,7 +847,7 @@ If [`settings.enableAutoTitle`][34] is enabled, then this title is shown on the 
 
 Used for determining the width of the `.diva-inner` element. At lower zoom levels, the widest page is usually less wide than the document viewer itself, in which case the width of the `.diva-inner` element will just be set to the width of the document viewer. Otherwise, the width of the widest page (plus the horizontal padding on either side, if any) will be the width of the inner element.
 
-[Back to settings list][29]
+
 
 ### maxRatio
 
@@ -859,7 +856,7 @@ Used for determining the width of the `.diva-inner` element. At lower zoom level
 
 This ratio is used only when [`settings.fixedHeightGrid`][35] is set to false; i.e., when all the pages are supposed to have the same width. In this case, the row height is calculated using this ratio (to accommodate the tallest page for a fixed page width).
 
-[Back to settings list][29]
+
 
 ### minHeight
 
@@ -868,7 +865,7 @@ This ratio is used only when [`settings.fixedHeightGrid`][35] is set to false; i
 
 If the `.diva-outer` element has a `min-height` attribute (as defined in the stylesheet, or programmatically using Javascript prior to the instantiation of the document viewer) then `settings.minHeight` will be set to that. The height of the document viewer cannot be made any smaller than this when the window is resized.
 
-[Back to settings list][29]
+
 
 ### minRatio
 
@@ -877,7 +874,7 @@ If the `.diva-outer` element has a `min-height` attribute (as defined in the sty
 
 This ratio is used only when [`settings.fixedHeightGrid`][35] is set to true; i.e., when all the pages are supposed to have the same height in grid view. In this case, the row height is calculated using this ratio (to accommodate the widest page for a fixed page height).
 
-[Back to settings list][29]
+
 
 ### minWidth
 
@@ -886,7 +883,7 @@ This ratio is used only when [`settings.fixedHeightGrid`][35] is set to true; i.
 
 If the `.diva-outer` element has a `min-width` attribute (as defined in the stylesheet, or programmatically using Javascript prior to the instantiation of the document viewer) then `settings.minWidth` will be set to that. The width of the document viewer cannot be made any smaller than this when the window is resized.
 
-[Back to settings list][29]
+
 
 ### mobileWebkit
 
@@ -895,42 +892,42 @@ If the `.diva-outer` element has a `min-width` attribute (as defined in the styl
 
 This setting is determined by checking if `window.orientation` is defined. If so, then the device is probably some sort of mobile or tablet device. The name `mobileWebkit` was chosen because all of the testing was done on iOS and Android, but this setting should cover those using other mobile/tablet devices as well.
 
-[Back to settings list][29]
+
 
 ### numPages
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Number of pages in the array
 
-[Back to settings list][29]
+
 
 ### numRows
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Number of rows
 
-[Back to settings list][29]
+
 
 ### oldPagesPerRow
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Holds the previous number of pages per row after it is changed
 
-[Back to settings list][29]
+
 
 ### oldZoomLevel
 
 *   **Initial value:** -1
 *   **Comment (in the code):** Holds the previous zoom level after zooming in or out
 
-[Back to settings list][29]
+
 
 ### orientationChange
 
 *   **Initial value:** false
 *   **Comment (in the code):** For handling device orientation changes for touch devices
 
-[Back to settings list][29]
+
 
 ### originalHeight
 
@@ -939,7 +936,7 @@ This setting is determined by checking if `window.orientation` is defined. If so
 
 Used when resizing the document viewer on non-mobile/tablet devices.
 
-[Back to settings list][29]
+
 
 ### originalWidth
 
@@ -948,7 +945,7 @@ Used when resizing the document viewer on non-mobile/tablet devices.
 
 Used when resizing the document viewer on non-mobile/tablet devices.
 
-[Back to settings list][29]
+
 
 ### outerSelector
 
@@ -957,7 +954,7 @@ Used when resizing the document viewer on non-mobile/tablet devices.
 
 Used with jQuery: `$(settings.outerSelector)`.
 
-[Back to settings list][29]
+
 
 ### pages
 
@@ -990,7 +987,7 @@ The format is given below (only the first page is shown, and only the data for t
     ]
     
 
-[Back to settings list][29]
+
 
 ### pageLeftOffsets
 
@@ -999,7 +996,7 @@ The format is given below (only the first page is shown, and only the data for t
 
 Used for positioning pages (and tiles) in [`loadPage`][9], and for checking if a tile is horizontally in the viewport ([`isTileVisible`][9]).
 
-[Back to settings list][29]
+
 
 ### pageTimeouts
 
@@ -1008,7 +1005,7 @@ Used for positioning pages (and tiles) in [`loadPage`][9], and for checking if a
 
 This is useful because there may be more than one page load timeout (set using `setTimeout`) at any given time, and all these timeout IDs need to be stored so that they can be cleared if it becomes necessary to stop loading a page (for instance, if the zoom level changes).
 
-[Back to settings list][29]
+
 
 ### pageTools
 
@@ -1026,7 +1023,7 @@ For example, if exactly one plugin (called `info`) were enabled, then `settings.
 
 The above would be appended to each page div, immediately before the first tile div.
 
-[Back to settings list][29]
+
 
 ### panelHeight
 
@@ -1041,7 +1038,7 @@ In fullscreen mode, this is the entire screen, minus the vertical scrollbar on t
 
 The height and width of this pane are stored as a means of determining whether or not certain pages should be loaded.
 
-[Back to settings list][29]
+
 
 ### panelWidth
 
@@ -1050,28 +1047,28 @@ The height and width of this pane are stored as a means of determining whether o
 
 See [`settings.panelHeight`][37].
 
-[Back to settings list][29]
+
 
 ### plugins
 
 *   **Initial value:** []
 *   **Comment (in the code):** Filled with the enabled plugins from window.divaPlugins
 
-[Back to settings list][29]
+
 
 ### previousTopScroll
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Used to determine vertical scroll direction
 
-[Back to settings list][29]
+
 
 ### preZoomOffset
 
 *   **Initial value:** null
 *   **Comment (in the code):** Holds the offset prior to zooming when double-clicking
 
-[Back to settings list][29]
+
 
 ### realMaxZoom
 
@@ -1080,28 +1077,28 @@ See [`settings.panelHeight`][37].
 
 This is assigned the value of `max_zoom` as returned by the divaserve script. This is necessary in cases where [`settings.maxZoomLevel`][16] is set to something less than the true maximum zoom level of the document. In that case, the user should be limited to the maximum zoom level specified by the site administrator, but the true maximum zoom level of the document is still needed for calculating the zoom level to pass to IIPImage for each individual image.
 
-[Back to settings list][29]
+
 
 ### resizeTimer
 
 *   **Initial value:** -1
 *   **Comment (in the code):** Holds the ID of the timeout used when resizing the window (for clearing)
 
-[Back to settings list][29]
+
 
 ### rowHeight
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Holds the max height of each row in grid view. Calculated in loadGrid()
 
-[Back to settings list][29]
+
 
 ### scaleWait
 
 *   **Initial value:** false
 *   **Comment (in the code):** For preventing double-zoom on touch devices (iPad, etc)
 
-[Back to settings list][29]
+
 
 ### selector
 
@@ -1113,7 +1110,7 @@ For example, to select an element with ID `1-diva-foo`, and given that there is 
 
 See [`settings.ID`][38].
 
-[Back to settings list][29]
+
 
 ### singleClick
 
@@ -1122,14 +1119,14 @@ See [`settings.ID`][38].
 
 This is a workaround to get control%2Bdouble-click events to work in Firefox on Macs. More information about the issue can be found in the issue tracker: [Ctrl %2B zooming doesn't work in Firefox on Mac][39]
 
-[Back to settings list][29]
+
 
 ### scrollbarWidth
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Set to the actual scrollbar width in init()
 
-[Back to settings list][29]
+
 
 ### throbberTimeoutID
 
@@ -1138,21 +1135,21 @@ This is a workaround to get control%2Bdouble-click events to work in Firefox on 
 
 Used to clear the timeout (with `clearTimeout()`) if the request completes before the timeout ends. See also [`settings.throbberTimeout`][40].
 
-[Back to settings list][29]
+
 
 ### toolbar
 
 *   **Initial value:** null
 *   **Comment (in the code):** Holds an object with some toolbar-related functions
 
-[Back to settings list][29]
+
 
 ### topScrollSoFar
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Holds the number of pixels of vertical scroll
 
-[Back to settings list][29]
+
 
 ### totalHeights
 
@@ -1161,14 +1158,14 @@ Used to clear the timeout (with `clearTimeout()`) if the request completes befor
 
 This is set to the value returned as `t_hei` in the JSON response from the divaserve script, so it does not include vertical padding.
 
-[Back to settings list][29]
+
 
 ### totalHeight
 
 *   **Initial value:** 0
 *   **Comment (in the code):** The total height for the current zoom level (including padding)
 
-[Back to settings list][29]
+
 
 ### verticalOffset
 
@@ -1177,7 +1174,7 @@ This is set to the value returned as `t_hei` in the JSON response from the divas
 
 [`settings.horizontalOffset`][41]
 
-[Back to settings list][29]
+
 
 ### verticalPadding
 
@@ -1186,7 +1183,7 @@ This is set to the value returned as `t_hei` in the JSON response from the divas
 
 See [`settings.fixedPadding`][2] and [`settings.adaptivePadding`][11] for details on how this is calculated.
 
-[Back to settings list][29]
+
 
 ### viewerXOffset
 
@@ -1195,7 +1192,7 @@ See [`settings.fixedPadding`][2] and [`settings.adaptivePadding`][11] for detail
 
 Used for determining the selected page when double-clicking in grid view. See [`handleGridDoubleClick`][9].
 
-[Back to settings list][29]
+
 
 ### viewerYOffset
 
@@ -1204,7 +1201,7 @@ Used for determining the selected page when double-clicking in grid view. See [`
 
 See [`settings.viewerXOffset`][42].
 
-[Back to settings list][29]
+
 
 * * *
 
