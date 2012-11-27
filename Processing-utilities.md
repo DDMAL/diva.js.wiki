@@ -2,13 +2,16 @@ Pyramid TIFF (process.py)
 -------------------------
 
 Usage:
-    python process.py [OPTIONS] input_directory [output_directory]
+     python process.py [OPTIONS] input_directory [output_directory]
 
 Where options can be:
-   -r --resize   Resizes all images so that they have the same number of zoom levels (Default: False)
-   -q --quality  JPEG Image Quality level for vips (0-100, Default: 75)
-   -s --tilesize Pyramid TIFF tile size (Default: 256)
-   -m --compression  The type of compression to use. Choose jpeg, none, or deflate (Default: jpeg)
+
+```
+    -r --resize   Resizes all images so that they have the same number of zoom levels (Default: False)
+    -q --quality  JPEG Image Quality level for vips (0-100, Default: 75)
+    -s --tilesize Pyramid TIFF tile size (Default: 256)
+    -m --compression  The type of compression to use. Choose jpeg, none, or deflate (Default: jpeg)
+```
 
 Uses the VIPS Python module exclusively for processing to Pyramid TIFF files.
 
