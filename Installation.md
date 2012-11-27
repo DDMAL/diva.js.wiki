@@ -26,7 +26,7 @@ Image Processing
 
 For image formats you have two options: Pyramid TIFF or JPEG2000. We ship Diva with two scripts for processing these files, `process.py` and `process_jp2.py`. These can be used on the command line to convert an entire directory of image files into Pyramid TIFF or JPEG2000 files.
 
-If you wish to use other utilities to convert your images, please see our [documentation on image formats].
+If you wish to use other utilities to convert your images, please see our [documentation on image formats][image-processing].
 
 4.	To test your IIPImage server installation, transfer your newly-generated .tif files onto the server running IIPImage, into a directory that is accessible by whatever the server process is running under (`www-data` for instance). Then try to load each image by doing this:
 
