@@ -15,29 +15,6 @@ Here are some notes related to the development of the document viewer.
 *   [Virtual rendering](#virtual-rendering)
 *   [loadRow image sizing](#loadrow-image-sizing)
 
-<a name="wiki-asynchronicity"></a>
-## Asynchronicity ##
-
-As is obvious from the name, AJAX requests are asynchronous. That means that anything that depends on the request being complete has to be put in the success callback function. For instance, if one wanted to append something to the document (e.g. put an image at the very end of the document) it would have to be put in the success function, probably near the end. If one were to do something like this
-
-```javascript
-ajaxRequest(2); // call the AJAX request with zoom 2
-doSomethingAfterAjaxRequest(); // call a random method after the AJAX request (not really)
-```
-
-then `doSomethingAfterAjaxRequest()` will probably be executed before the AJAX request is even complete, which is not the intended behaviour. Instead, one could do this:
-
-```javascript
-var ajaxRequest = function(zoomLevel) {
-    $.ajax({
-        ...
-        success: function(data) { // success callback function
-            ...
-            doSomethingAfterAjaxRequest(); // call a random method after the AJAX request (really)
-        }
-    });
-};
-```
 <a name="wiki-minified-version"></a>
 ## Compiling a minified version ##
 
@@ -49,15 +26,10 @@ cat diva-utils.js diva.js > diva-full.js && java -jar /path/to/compiler/compiler
 
 The compilation level `SIMPLE_OPTIMIZATION` is used, as the `ADVANCED_OPTIMIZATION` level results in non-functioning code due to overly aggressive renaming. This compilation level results in a file size decrease of ~70%.
 
-<a name="wiki-console"></a>
-## Console ##
-
-The console is a great developer's tool - just do `console.log("Testing to see if this prints out");` to print debugging statements as you would in other languages. However, some browsers that don't have a console (such as Firefox when Firebug is not opened) may refuse to run the Javascript at all if `console` is referenced, so make sure console is opened if you're doing any debugging. Pretty obvious, but easy to forget.
-
 <a name="wiki-container-ids"></a>
 ## Container IDs ##
 
-In order to allow more than one document viewer on a single page, we use the `$.generateId` plugin (included in `diva-utils.js`) to generate a prefix for the IDs of the elements of the document viewer. The first document viewer instantiated on the page will have an ID prefix of `1-diva-`, the second `2-diva-`, and so on. You can find all the IDs on the wiki page for Setup and installation, in [Configuring the frontend: The CSS](Installation#frontend-css).
+In order to allow more than one document viewer on a single page, we use the `$.generateId` plugin (included in `diva-utils.js`) to generate a prefix for the IDs of the elements of the document viewer. The first document viewer instantiated on the page will have an ID prefix of `1-diva-`, the second `2-diva-`, and so on. 
 
 To target all instances of a specific type of element using CSS, you can use `$=` (i.e., ends with). For example, to make the text within all title elements grey, you could do something like this:
 ```css
@@ -86,17 +58,7 @@ would result in a title of `This Is An Image Directory Name`.
 *    `max_zoom`: the lowest maximum zoom level among all the pages of the document. The usage of this variable is explained in [an above section](#varying-max-zoom)
 *    `pgs`: An array holding the data for all the pages in the document. See the explanation for the `pages` array in the [code documentation](Code documentation#pages) for more.
 
-The contents of the `pgs` array should be sorted chronologically - based on their filename - prior to the request, and returned in a sorted order, so that the user doesn't have to wait for it to be dynamically sorted.
-
-<a name="wiki-dragscrollable"></a>
-## DragScrollable plugin ##
-
-To make only the selected element drag-scrollable, set `acceptPropagatedEvents` to false; otherwise, if you want all children of that element (the images, for instance) to be drag-scrollable as well, set `acceptPropagatedEvents` to true. Typically, it will be set to true.
-
-<a name="wiki-jquery-namespace"></a>
-## Extending the jQuery namespace ##
-
-In order to write individual methods for diva.js without having to either pollute jQuery's plugin namespace or accept method calls through the first parameter of the plugin call, a template from [Virgen Technologies - Building an Object-Oriented jQuery plugin](http://www.virgentech.com/blog/2009/10/building-object-oriented-jquery-plugin.html) was used. This way, the methods and variables are not global, but are still easily accessible. See the link for more information.
+The contents of the `pgs` array should be sorted according on their filename prior to the request, and returned in a sorted order, so that the user doesn't have to wait for it to be dynamically sorted.
 
 <a name="wiki-varying-max-zoom"></a>
 ## Maximum zoom level calculations ##
