@@ -8,8 +8,6 @@ Here are some notes related to the development of the document viewer.
 *   [Compiling a minified version](#minified-version)
 *   [Container IDs](#container-ids)
 *   [Data received through AJAX request](#ajaxRequest)
-*   [DragScrollable plugin](#dragscrollable)
-*   [Extending the jQuery namespace](#jquery-namespace)
 *   [Maximum zoom level calculations](#varying-max-zoom)
 *   [Same-origin policy for AJAX requests](#same-origin)
 *   [Virtual rendering](#virtual-rendering)
