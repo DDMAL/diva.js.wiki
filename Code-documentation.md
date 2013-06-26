@@ -16,60 +16,6 @@ These settings can be set upon instantiating the document viewer, in the followi
 
 The full list of such settings is below.
 
-* adaptivePadding
-* blockMobileMove
-* contained
-* divaserveURL
-* enableAutoHeight
-* enableAutoTitle
-* enableAutoWidth
-* enableCanvas
-* enableDownload
-* enableFilename
-* enableFullscreen
-* enableGotoPage
-* enableGridIcon
-* enableGridSlider
-* enableKeyScroll
-* enableLinkIcon
-* enableSpaceScroll
-* enableZoomSlider
-* fixedPadding
-* fixedHeightGrid
-* goDirectlyTo
-* iipServerURL
-* inFullscreen
-* inGrid
-* imageDir
-* maxPagesPerRow
-* maxZoomLevel
-* minPagesPerRow
-* minZoomLevel
-* onModeToggle
-* onViewToggle
-* onJump
-* onPageLoad
-* onReady
-* onScroll
-* onScrollDown
-* onScrollUp
-* onZoom
-* onZoomIn
-* onZoomOut
-* pageLoadTimeout
-* pagesPerRow
-* rowLoadTimeout
-* throbberTimeout
-* tileFadeSpeed
-* tileHeight
-* tileWidth
-* viewerHeightPadding
-* viewerWidthPadding
-* viewportMargin
-* zoomLevel
-
-
-
 ### adaptivePadding
 
 *   **Mandatory:** No
