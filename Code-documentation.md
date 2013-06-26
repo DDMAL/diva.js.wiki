@@ -278,7 +278,10 @@ Set to true to enter grid view initially (upon page load). Can be overridden if 
 
 ### imageDir
 
-The image directory, relative to the root defined in divaserve.php. No trailing or leading slashes necessary. Format:
+*   **Mandatory:** Yes
+*   **Default value:** null
+
+The image directory, relative to the root defined in `imageRoot`. No trailing or leading slashes necessary. Format:
 
     $('#diva-wrapper').diva({
         // ...
@@ -288,6 +291,9 @@ The image directory, relative to the root defined in divaserve.php. No trailing 
     
 
 ### imageRoot
+
+*   **Mandatory:** Yes
+*   **Default value:** null
 
 The absolute path to the images on the IIP Image Server if you don't have the `FILESYSTEM_PREFIX` variable set for IIP; otherwise it's the path to the images relative to `FILESYSTEM_PREFIX`. Format:
 
@@ -651,6 +657,18 @@ The height of the tiles, in pixels (configured when processing the images into t
 
 The width of the tiles, in pixels. See [`settings.tileHeight`][26].
 
+### toolbarParentSelector: null, 
+
+*   **Mandatory:** No
+*   **Default value:** null
+
+The toolbar parent selector. If set to `null`, it defaults to the primary Diva element. This must be a jQuery selector, complete with a leading '#'. Format:
+
+    $('#diva-wrapper').diva({
+        // ...
+        toolbarParentSelector: '#myToolbarDiv',
+        // ...
+    });
 
 
 ### viewerHeightPadding
