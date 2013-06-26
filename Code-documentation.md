@@ -245,11 +245,11 @@ This determines the first page that is shown when loading the document viewer. Z
 
 ### iipServerURL
 
-The address to the IIPImage server script, along with the absolute path to the directory the images are stored in (keep the trailing slash). Format:
+The address to the IIPImage server script. Format:
 
     $('#diva-wrapper').diva({
         // ...
-        iipServerURL: "http://www.example.com/path-to-cgi-directory/iipsrv-script-name?FIF=/path/to/images/",
+        iipServerURL: "http://www.example.com/path-to-cgi-directory/iipsrv-script-name",
         // ...
     });
     
@@ -287,6 +287,17 @@ The image directory, relative to the root defined in divaserve.php. No trailing 
     });
     
 
+### imageRoot
+
+The absolute path to the images on the IIP Image Server if you don't have the `FILESYSTEM_PREFIX` variable set for IIP; otherwise it's the path to the images relative to `FILESYSTEM_PREFIX`. Format:
+
+    $('#diva-wrapper').diva({
+        // ...
+        imageRoot: "/mnt/images",
+        // ...
+    });
+
+Compatibility note: Previous versions of Diva appended this to the end of the `iipImageServer` setting. As of 2.2.1 this is a separate setting.
 
 
 ### maxPagesPerRow
