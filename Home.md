@@ -16,16 +16,13 @@ Description
 -------------
 Diva.js (Document Image Viewer with AJAX) is a Javascript frontend for viewing documents, designed to work with digital libraries to present multi-page documents as a single, continuous item. Using "lazy loading" methods for loading parts of a document on demand, it presents a quick and efficient way of displaying hundreds (or even thousands) of high-resolution page images from digitized books and other documents on a single web page.
 
-Version 2.0 (released Fall 2012) contains many new features and improvements:
+Version 3.0 (released Fall 2013) contains many new features and improvements:
 
- * Support for JPEG2000 images.
- * New plug-in architecture for extending the functionality of Diva without 'hacking' the core.
- * In-browser image manipulation for adjusting brightness, contrast, and page rotation.
- * Speed improvements thanks to fewer calls to the server.
- * A cleaner default interface.
- * Built using LESS for easier style development.
- * Lots and lots of bug-fixes (See our commits for more details).
-
+ * Optimized for speed!
+ * Simplified setup
+ * Expanded and improved API for use in external scripts
+ * New demo!
+ * Bug fixes (see commit log for details)
 <a name="wiki-usage-instructions"></a>
 [[Usage instructions]]
 ----------------------
@@ -39,14 +36,12 @@ You can find a demo running at <http://ddmal.music.mcgill.ca/diva/examples>.
 <a name="wiki-setup-and-installation"></a>
 [[Setup and installation|Installation]]
 ----------------------
-There are three main components to a diva.js install:
+There are two main components to a diva.js install:
 
 *   The [IIPImage](http://iipimage.sourceforge.net/) installation, which will serve the images of the pages of the documents
-*   The PHP script, which will obtain the dimensions of the images, perform some calculations, then return the JSON data containing information about the images at the requested zoom level
 *   The frontend for the document viewer, created using the diva.js jQuery plugin
-*   (Optional) A Memcached installation for caching the output from the tile server and the divaserve.php script.
 
-For a complete guide, see [[Installation]].
+Additionally, you will need to configure your web server (Apache, Nginx, or similar) to serve JSON files to your JavaScript front-end. For a complete guide, see [[Installation]].
 
 <a name="wiki-process"></a>
 [[Process]]
@@ -54,12 +49,11 @@ For a complete guide, see [[Installation]].
 This is a brief explanation of how the process works. For a more comprehensive overview of what exactly is happening when you request a document, see [[Process]].
 
 1.	The user loads the document viewer page, with a specific document being requested (as a GET variable, or as a flat page).
-2.	The viewer sends an AJAX request to a PHP script with the desired document ID and the initial zoom level (2 by default).
-3.	The PHP script returns a JSON response containing information (mainly page dimensions) about the desired document at the given zoom.
-4.	The viewer code then constructs the document viewer from the data, positioning the images as it sees fit.
-5.	The images themselves are then served by the IIPImage server, which can be on a different domain; IIPImage simply takes the pyramidal .tiff images hosted on the server and slices them into tiles, to improve loading speeds or something.
-6.	Only pages that are near the viewport are loaded initially, but any time a user scrolls somewhere or attempts to go to a page, more will load as necessary.
-7.     If the user wants to zoom in or out, a new AJAX request is fired, with the new zoom level, and the images are reloaded again.
+2.    The viewer sends an AJAX request to a web server for information about the document encoded in a JSON file.
+4.    The viewer code then constructs the document viewer from the data, creating the HTML elements for the pages and tiles.
+5.    The IIP Image Server takes the JPEG2000 or TIFF images hosted on the server and serves them as tile fragments of the full page image.
+6.    Only pages that are in or near the viewport are loaded. As the user scrolls or browses to a page, Diva will load the associated tile images as necessary.
+7.    Users may zoom in and out to view multiple sizes of the pages.
 
 <a name="wiki-code-documentation"></a>
 [[Code documentation]]
