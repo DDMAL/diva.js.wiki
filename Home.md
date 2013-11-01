@@ -23,6 +23,7 @@ Version 3.0 (released Fall 2013) contains many new features and improvements:
  * Expanded and improved API for use in external scripts
  * New demo!
  * Bug fixes (see commit log for details)
+
 <a name="wiki-usage-instructions"></a>
 [[Usage instructions]]
 ----------------------
