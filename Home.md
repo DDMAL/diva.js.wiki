@@ -2,12 +2,12 @@ TABLE OF CONTENTS
 ----------------
 
 *    [Description](#description)
-*    [Preparing your images for Diva]
+*    [[Preparing your images for Diva]]
 *    [Setup and installation](#setup-and-installation)
 *    [Usage instructions](#usage-instructions)
 *    [Code documentation](#code-documentation)
-*    [Integrating Diva] into existing webpages
-*    [The API and Plugins]: Using and extending Diva
+*    [[Integrating Diva]] into existing webpages
+*    [[The API and Plugins]]: Using and extending Diva
 *    [[Document security]]
 
 <a name="wiki-description"></a>
