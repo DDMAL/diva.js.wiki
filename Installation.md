@@ -15,12 +15,11 @@ What you'll need
 
 Setting up the backend
 ----------------------
-
-1.	Download the IIPImage server installation package for the operating system the server you have shell access to runs, from the [IIPImage website](http://iipimage.sourceforge.net/download/#software).
-2.	Install IIPImage following the instructions from their website. Set it up as a FastCGI module.
-* * If you wish to serve JPEG2000 images with IIP, it's a bit trickier. You will need to download the pre-compiled IIP binaries from [Old Maps Online](http://help.oldmapsonline.org/jpeg2000), since they require the Kakadu library. Alternatively, you can purchase the [source code to the Kakadu libraries](http://www.kakadusoftware.com) and compile your own version.
-3.	Convert your page images into one of two options: Pyramid TIFF or JPEG2000. We ship Diva with a script for processing these files, `process.py`. These can be used on the command line to convert an entire directory of image files into Pyramid TIFF or JPEG2000 files. See [their documentation](process-utilities) for more information. If you wish to use other utilities to convert your images, please see our [documentation on image processing](image-processing).
-4.	To test your IIPImage server installation, transfer your image files onto the server running IIPImage, into a directory that is accessible by whatever the server process is running under (`www-data` for instance). Then try to load each image by doing this:
+1. Download the IIPImage server installation package for the operating system the server you have shell access to runs, from the [IIPImage website](http://iipimage.sourceforge.net/download/#software).
+2. Install IIPImage following the instructions from their website. Set it up as a FastCGI module.
+ * * If you wish to serve JPEG2000 images with IIP, it's a bit trickier. You will need to download the pre-compiled IIP binaries from [Old Maps Online](http://help.oldmapsonline.org/jpeg2000), since they require the Kakadu library. Alternatively, you can purchase the [source code to the Kakadu libraries](http://www.kakadusoftware.com) and compile your own version.
+3. Convert your page images into one of two options: Pyramid TIFF or JPEG2000. We ship Diva with a script for processing these files, `process.py`. These can be used on the command line to convert an entire directory of image files into Pyramid TIFF or JPEG2000 files. See [their documentation](process-utilities) for more information. If you wish to use other utilities to convert your images, please see our [documentation on image processing](image-processing).
+4. To test your IIPImage server installation, transfer your image files onto the server running IIPImage, into a directory that is accessible by whatever the server process is running under (`www-data` for instance). Then try to load each image by doing this:
 
 		http://www.your-domain.com/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image.tif&CVT=JPG
 	
