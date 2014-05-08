@@ -18,18 +18,14 @@ Setting up the backend
 
 1.	Download the IIPImage server installation package for the operating system the server you have shell access to runs, from the [IIPImage website](http://iipimage.sourceforge.net/download/#software).
 2.	Install IIPImage following the instructions from their website. Set it up as a FastCGI module.
-**      If you wish to serve JPEG2000 images with IIP, it's a bit trickier. You will need to download the pre-compiled IIP binaries from [Old Maps Online](http://help.oldmapsonline.org/jpeg2000), since they require the Kakadu library. Alternatively, you can purchase the [source code to the Kakadu libraries](http://www.kakadusoftware.com) and compile your own version.
-3.	Convert your page images into one of two options: Pyramid TIFF or JPEG2000. We ship Diva with two scripts for processing these files, `process.py` and `process_jp2.py`. These can be used on the command line to convert an entire directory of image files into Pyramid TIFF or JPEG2000 files. See [their documentation](process-utilities) for more information. If you wish to use other utilities to convert your images, please see our [documentation on image processing](image-processing).
+* * If you wish to serve JPEG2000 images with IIP, it's a bit trickier. You will need to download the pre-compiled IIP binaries from [Old Maps Online](http://help.oldmapsonline.org/jpeg2000), since they require the Kakadu library. Alternatively, you can purchase the [source code to the Kakadu libraries](http://www.kakadusoftware.com) and compile your own version.
+3.	Convert your page images into one of two options: Pyramid TIFF or JPEG2000. We ship Diva with a script for processing these files, `process.py`. These can be used on the command line to convert an entire directory of image files into Pyramid TIFF or JPEG2000 files. See [their documentation](process-utilities) for more information. If you wish to use other utilities to convert your images, please see our [documentation on image processing](image-processing).
 4.	To test your IIPImage server installation, transfer your image files onto the server running IIPImage, into a directory that is accessible by whatever the server process is running under (`www-data` for instance). Then try to load each image by doing this:
 
 		http://www.your-domain.com/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image.tif&CVT=JPG
 	
 	(or how/wherever your IIPImage server process is started) and see if the image is displayed properly.
-5.	Now test the PHP script to make sure that it's working. Make sure it has permission to access the image folder. Try to load the relevant data at a given zoom as follows:
-
-		http://www.your-domain.com/divaserve.php?d=image_directory&z=2
-
-Where `image_directory` is the name of the image directory and the `z` parameter is the zoom level. You will need to configure the image and cache directories at the top of the PHP script (`$IMAGE_DIR` and `$CACHE_DIR`). The images are sorted lexicographically (using PHP's built-in `glob()` function), so if your images have numbers in them it's a good idea to pad the numbers with 0s (e.g., if the first page is named page1.tif and the last is named page2340.tif, then rename page1.tif to page0001.tif, page10.tif to page0010.tif, etc). (Image renaming is taken care of by the `process.py` and `process_jp2.py` scripts).
+5.      As part of the processing script in step 3, the system will generate a `.json` file containing the measurement information for your image collection. This file may be served using any web server, but it must be accessible to the front-end.
 
 <a name="configuring-the-frontend"></a>
 Configuring the frontend
@@ -49,8 +45,9 @@ Create an HTML file that will contain the document viewer. For an example, check
 	<script>
 	$(document).ready(function() {
 		$('#diva-wrapper').diva({
-			iipServerBaseUrl: "http://www.mydomain.com/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image_directory_name",
-			backendServer: "http://www.mydomain.com/divaserve.php?d=image_directory_name"
+			iipServerURL: "http://www.mydomain.com/fcgi-bin/iipsrv.fcgi",
+			objectData: "http://www.mydomain.com/data/image_collection.json",
+                        imageDir: "/path/to/images/on/your/server"
 			// Other options can be set here as well
 		});
 	});
@@ -111,19 +108,3 @@ You would configure this setup by pointing the `iipServerBaseUrl` to `http://exa
 ### Memcached
 
 The 0.9.9 release of the IIP Image Server supports the definition of multiple memcached instances for caching pre-processed images. This dramatically reduces the response time of the tile server, and is especially useful for often-consulted books. Notes on how to set this up are available on the IIP website.
-
-In addition, the divaserve.php script also accepts a memcached server for caching the JSON response to be sent to the browser.
-
-
-Alternatives
-------------
-
-*	What if I want to put the PHP script on a different server?
-
-proxy_pass
-
-*	What if I don't have a website yet but just want to test it out? slash, is there a demo available?
-
-*	What if I want to put two document viewers on the same page?
-
-Check out double.html for an example (the associated css file is `css/double.css`)
