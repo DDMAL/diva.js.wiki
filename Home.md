@@ -15,7 +15,7 @@ Description
 -------------
 Diva.js (Document Image Viewer with AJAX) is a Javascript frontend for viewing documents, designed to work with digital libraries to present multi-page documents as a single, continuous item. Using "lazy loading" methods for loading parts of a document on demand, it presents a quick and efficient way of displaying hundreds (or even thousands) of high-resolution page images from digitized books and other documents on a single web page.
 
-Version 3.0 (released Fall 2013) contains many new features and improvements:
+Version 3.0 contains many new features and improvements:
 
  * Optimized for speed!
  * Simplified setup
