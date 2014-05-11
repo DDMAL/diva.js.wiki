@@ -1,3 +1,5 @@
+> **This documentation is outdated and in need of review.**
+
 Setup and installation
 ======================
 
