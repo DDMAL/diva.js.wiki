@@ -9,16 +9,16 @@ This guide will assume that you already have a website set up on a server and th
 
 What you'll need
 ----------------
-*	[IIPImage server](http://iipimage.sourceforge.net) installation package
-*	Some (probably scanned) images that you want to display using your document viewer
+*	[IIPImage server](http://iipimage.sourceforge.net) installation package ([download](http://iipimage.sourceforge.net/download/#software))
+*	Some images that you want to display using Diva.js
 *	The installation package for Diva.js
 
 <a name="setting-up-the-backend"></a>
 
 Setting up the backend
 ----------------------
-1. Download the IIPImage server installation package for the operating system the server you have shell access to runs, from the [IIPImage website](http://iipimage.sourceforge.net/download/#software).
-2. Install IIPImage following the instructions from their website. Set it up as a FastCGI module.
+1. Download the IIPImage Server installation package from the [IIPImage website](http://iipimage.sourceforge.net/download/#software). Ensure you download the package compatible with your server's operating system.
+2. Install IIPImage as a FastCGI module (instructions here)[http://iipimage.sourceforge.net/documentation/server/].
  * * If you wish to serve JPEG2000 images with IIP, it's a bit trickier. You will need to download the pre-compiled IIP binaries from [Old Maps Online](http://help.oldmapsonline.org/jpeg2000), since they require the Kakadu library. Alternatively, you can purchase the [source code to the Kakadu libraries](http://www.kakadusoftware.com) and compile your own version.
 3. Convert your page images into one of two options: Pyramid TIFF or JPEG2000. We ship Diva with a script for processing these files, `process.py`. These can be used on the command line to convert an entire directory of image files into Pyramid TIFF or JPEG2000 files. See [their documentation](process-utilities) for more information. If you wish to use other utilities to convert your images, please see our [documentation on image processing](image-processing).
 4. To test your IIPImage server installation, transfer your image files onto the server running IIPImage, into a directory that is accessible by whatever the server process is running under (`www-data` for instance). Then try to load each image by doing this:<br />```
