@@ -25,7 +25,7 @@ Version 3.0 contains many new features and improvements:
 
 To browse through the pages within a document, simply scroll through the document panel using the scrollwheel, the scrollbar, the arrow keys or the page up/page down keys. To zoom in, either move the slider to the right or double-click the document viewer. To zoom out, move the slider to the left or hold control while double-clicking the document viewer. You can enter and subsequently exit fullscreen mode by clicking the icon in the top left corner.
 
-You can find a demo running at <http://ddmal.music.mcgill.ca/diva/examples>.
+You can try a demo installation [here](http://ddmal.music.mcgill.ca/newdiva/demo/single.html#z=1&i=bm_035.tif).
 
 <a name="wiki-setup-and-installation"></a>
 [[Setup and installation|Installation]]
