@@ -2,7 +2,7 @@
 
 ## Usage Instructions
 
-Go to a page with a document viewer serving up a specific document. For example, try (this demo instance)[http://ddmal.music.mcgill.ca/newdiva/demo/single.html#z=1&i=bm_035.tif].
+Go to a page with a document viewer serving up a specific document. For example, try [this demo instance](http://ddmal.music.mcgill.ca/newdiva/demo/single.html#z=1&i=bm_035.tif).
 
 * To browse through the pages, simply scroll up or down, using the scrollbar or the scrollwheel on your mouse. The page up and page down keys will also work.
 * To zoom in and out, move the slider to the left or right. The viewer will attempt to keep the current page in the viewport.
