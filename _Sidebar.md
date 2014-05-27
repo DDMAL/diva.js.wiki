@@ -7,5 +7,6 @@
 * [[Code documentation]]
     * [[The API and Plugins]]
     * [[Development notes]]
+    * [[Process]]
 * [[Document security]]
 * [[FAQ]]
