@@ -7,6 +7,7 @@ Go to a page with a document viewer serving up a specific document. For example,
 * To browse through the pages, simply scroll up or down, using the scrollbar or the scrollwheel on your mouse. The page up and page down keys will also work.
 
 * To zoom in and out, move the slider to the left or right. The viewer will attempt to keep the current page in the viewport.
+
 * To zoom in on a specific part of the document, double-click that region.
   * To zoom out, simply hold the control-key while double-clicking.
   * The viewer will attempt to keep the clicked region under the cursor (this is not always possible when zooming out).
