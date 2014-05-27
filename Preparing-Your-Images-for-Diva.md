@@ -1,5 +1,6 @@
-Pyramid TIFF
-------------
+# Image Processing
+
+## Pyramid TIFF
 
 To create Pyramid TIFF files we recommend the [VIPS image processing suite](http://www.vips.ecs.soton.ac.uk/index.php?title=VIPS). In our testing it has been the fastest and least memory intensive. The format of the command to convert to Pyramid TIFF
 	
@@ -14,8 +15,7 @@ You can use the `convert` command provided by the [ImageMagick software suite](h
 	
 Note that while the output file (`0001.tif` in this case) must have a `.tif` or `.ptif` extension, the rest of the filename can be whatever you wish. For more, see the ImageMagick manual.
 
-JPEG2000
---------
+## JPEG2000
 
 We have performed extensive testing on JPEG2000 images using the [Kakadu](http://www.kakadusoftware.com) tools, specifically `kdu_compress`. This software has hundreds of options for encoding JPEG2000 images, so you should check out the `kdu_compress -usage`. 
 
