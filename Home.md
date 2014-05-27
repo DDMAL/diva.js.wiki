@@ -1,14 +1,4 @@
-Table of Contents
-----------------
-
-*    [Description](#description)
-*    [[Preparing your images for Diva]]
-*    [Setup and installation](#setup-and-installation)
-*    [[Usage instructions]]
-*    [[Code documentation]]
-*    [[Integrating Diva]] into existing webpages
-*    [[The API and Plugins]]: Using and extending Diva
-*    [[Document security]]
+![diva.js](https://camo.githubusercontent.com/c2b235bfeb646049f503ebf0168f7a39d5da76a9/687474703a2f2f636f6c7472616e652e6d757369632e6d6367696c6c2e63612f416e647265772f64697661352e706e67)
 
 <a name="wiki-description"></a>
 Description
