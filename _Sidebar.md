@@ -5,5 +5,7 @@
 * [[Usage instructions]]
 * [[Integrating Diva]] into existing webpages
 * [[Code documentation]]
-    * [[The API and Plugins]]: Using and extending Diva
+    * [[The API and Plugins]]
+    * [[Development notes]]
 * [[Document security]]
+* [[FAQ]]
