@@ -1,4 +1,4 @@
-* Home
+* [[Home]]
 * [[Installation]]
 * [[Preparing your images for Diva]]
 * [[Usage instructions]]
