@@ -1,6 +1,6 @@
 > **This documentation is outdated and in need of review.**
 
-Frequently asked questions
+Frequently Asked Questions
 ==========================
 
 How do I get support?
