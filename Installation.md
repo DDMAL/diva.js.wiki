@@ -5,7 +5,7 @@ Setup and installation
 
 Here you'll find instructions on how to set up the document viewer on your own server. It can then be easily integrated into an existing website.
 
-This guide will assume that you already have a website set up on a server and that the images you want to display can be stored on a server capable of running IIPImage.
+This guide will assume that you already have a website set up on a server and that the images you want to display can be stored on a server capable of running the [IIPImage server](http://iipimage.sourceforge.net).
 
 What you'll need
 ----------------
