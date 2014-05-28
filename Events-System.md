@@ -23,8 +23,17 @@ In our Article example, we might want to call a function every time an article i
 
 If the article was supplied in the `args` array, it will be passed to the `Articles.validate` function.
 
+This method returns a `handle` that we use when unsubscribing from the Event.
+
 ### Unsubscribe and Event Handlers
-    Events.unsubscribe
+    Events.unsubscribe(handle, completely)
+
+The `handle` argument is an array of the form `[topic, callback]`. In our ArticleAdded example, this array would look like `["ArticleAdded", Articles.validate]`. We can pass the handle in manually, or we can use the handle returned by `Events.subscribe`.
+
+For example, when subscribing, we could do:
+    var myHandle = Events.subscribe("ArticleAdded", Articles.validate)
+Then to unsubscribe from the same event:
+    Events.unsubscribe(myHandle)
 
 (For further reference, the core of Diva's Events subsystem is located in ```utils.js``` on line 710.)
 
