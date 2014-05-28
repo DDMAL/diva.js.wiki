@@ -1,15 +1,22 @@
 > **This documentation is outdated and in need of review.**
 
-#### Table of Contents
---------------------------------------- |
 
-* Setting up the Backend (IIPImage)
-* Configuring the Frontend (Diva.js)
-    * The HTML File
-    * The CSS
-* Advanced Topics
-    * Load Balancing
-    * Memcached
+<table><tr><td>
+<h5>Contents</h5>
+<ol>
+<li>[Setting up the Backend (IIPImage)](#backend)</li>
+<li>Configuring the Frontend (Diva.js)</li>
+<ol>
+    <li>The HTML File</li>
+    <li>The CSS</li>
+</ol>
+<li>Advanced Topics</li>
+<ol>
+    <li>Load Balancing</li>
+    <li>Memcached</li>
+</ol>
+</ol>
+</td></tr></table>
 
 Here you'll find instructions on how to set up the document viewer on your own server. It can then be easily integrated into an existing website.
 
@@ -23,7 +30,7 @@ What you'll need
 
 <a name="setting-up-the-backend"></a>
 
-Setting up the backend
+<a name="wiki-setup-and-installation"></a>Setting up the backend
 ----------------------
 1. Download the IIPImage Server installation package from the [IIPImage website](http://iipimage.sourceforge.net/download/#software). Ensure you download the package compatible with your server's operating system.
 
