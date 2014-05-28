@@ -7,12 +7,12 @@
 <li><a href="#setting-up-the-backend">Setting up the Backend (IIPImage)</a></li>
 <li><a href="#configuring-the-frontend">Configuring the Frontend (Diva.js)</a></li>
 <ol>
-    <li><a href="#frontend-html">The HTML File</a></li>
-    <li><a href="#frontend-css">The CSS</a></li>
+    <li><a href="#the-html-file">The HTML File</a></li>
+    <li><a href="#the-css">The CSS</a></li>
 </ol>
-<li><a href="#advanced">Advanced Topics</a></li>
+<li><a href="#advanced-topics">Advanced Topics</a></li>
 <ol>
-    <li><a href="#balancing">Load Balancing</a></li>
+    <li><a href="#load-balancing">Load Balancing</a></li>
     <li><a href="#memcached">Memcached</a></li>
 </ol>
 </ol>
