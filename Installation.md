@@ -4,7 +4,7 @@
 <table><tr><td>
 <h5>Contents</h5>
 <ol>
-<li>[Setting up the Backend (IIPImage)](#backend)</li>
+<li><a href="#backend">Setting up the Backend (IIPImage)</a></li>
 <li>Configuring the Frontend (Diva.js)</li>
 <ol>
     <li>The HTML File</li>
@@ -28,9 +28,8 @@ What you'll need
 *	Some images that you want to display using Diva.js
 *	The installation package for Diva.js
 
-<a name="setting-up-the-backend"></a>
-
-<a name="wiki-setup-and-installation"></a>Setting up the backend
+<a name="backend"></a>
+Setting up the backend
 ----------------------
 1. Download the IIPImage Server installation package from the [IIPImage website](http://iipimage.sourceforge.net/download/#software). Ensure you download the package compatible with your server's operating system.
 
