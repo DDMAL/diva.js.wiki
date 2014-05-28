@@ -3,6 +3,7 @@
 <table><tr><td>
 <h5>Contents</h5>
 <ol>
+<li><a href="#what-youll-need">What You'll Need</a></li>
 <li><a href="#setting-up-the-backend-iipimage">Setting up the Backend (IIPImage)</a></li>
 <li><a href="#configuring-the-frontend-divajs">Configuring the Frontend (Diva.js)</a></li>
 <ol>
