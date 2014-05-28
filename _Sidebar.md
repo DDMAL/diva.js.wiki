@@ -2,8 +2,8 @@
 * Getting Started
     * [[Installation]]
     * [[Preparing Your Images]]
+    * [[Integrating Diva]]
 * [[Usage Instructions]]
-* [[Integrating Diva]]
 * [[Code Documentation]]
     * [[The API and Plugins]]
         * [[Events System]]
