@@ -28,8 +28,8 @@ What you'll need
 *	Some images that you want to display using Diva.js
 *	The installation package for Diva.js
 
-Setting up the backend
-----------------------
+Setting up the Backend (IIPImage)
+---------------------------------
 1. Download the IIPImage Server installation package from the [IIPImage website](http://iipimage.sourceforge.net/download/#software). Ensure you download the package compatible with your server's operating system.
 
 2. Install the IIPImage Server as a FastCGI module ([instructions here](http://iipimage.sourceforge.net/documentation/server/)).
@@ -43,8 +43,8 @@ http://www.your-domain.com/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image.tif&CV
 
 5. As part of the processing script in step 3, the system will generate a `.json` file containing the measurement information for your image collection. This file may be served using any web server, but it must be accessible to the front-end.
 
-Configuring the frontend
------------------------
+Configuring the Frontend (Diva.js)
+----------------------------------
 
 ###The HTML file###
 
