@@ -5,15 +5,15 @@
 <h5>Contents</h5>
 <ol>
 <li><a href="#backend">Setting up the Backend (IIPImage)</a></li>
-<li>Configuring the Frontend (Diva.js)</li>
+<li><a href="#frontend">Configuring the Frontend (Diva.js)</a></li>
 <ol>
-    <li>The HTML File</li>
-    <li>The CSS</li>
+    <li><a href="#html">The HTML File</a></li>
+    <li><a href="#css">The CSS</a></li>
 </ol>
-<li>Advanced Topics</li>
+<li><a href="#advanced">Advanced Topics</a></li>
 <ol>
-    <li>Load Balancing</li>
-    <li>Memcached</li>
+    <li><a href="#balancing">Load Balancing</a></li>
+    <li><a href="#memcached">Memcached</a></li>
 </ol>
 </ol>
 </td></tr></table>
@@ -48,7 +48,9 @@ http://www.your-domain.com/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image.tif&CV
 Configuring the frontend
 -----------------------
 
+<a href="#html">
 ###The HTML file###
+</a>
 
 Create an HTML file that will contain the document viewer. For an example, check out example.html in the Diva.js download. The important elements in the head are as follows:
 ```html
@@ -122,6 +124,7 @@ server {
 
 You would configure this setup by pointing the `iipServerBaseUrl` to `http://example.com:9000/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image_directory_name`.
 
+<a name="memcached"></a>
 ### Memcached
 
 The 0.9.9 release of the IIP Image Server supports the definition of multiple memcached instances for caching pre-processed images. This dramatically reduces the response time of the tile server, and is especially useful for often-consulted books. Notes on how to set this up are available on the IIP website.
