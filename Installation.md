@@ -7,8 +7,8 @@
 <li><a href="#backend">Setting up the Backend (IIPImage)</a></li>
 <li><a href="#frontend">Configuring the Frontend (Diva.js)</a></li>
 <ol>
-    <li><a href="#html">The HTML File</a></li>
-    <li><a href="#css">The CSS</a></li>
+    <li><a href="#frontend-html">The HTML File</a></li>
+    <li><a href="#frontend-css">The CSS</a></li>
 </ol>
 <li><a href="#advanced">Advanced Topics</a></li>
 <ol>
@@ -44,11 +44,11 @@ http://www.your-domain.com/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image.tif&CV
 
 5. As part of the processing script in step 3, the system will generate a `.json` file containing the measurement information for your image collection. This file may be served using any web server, but it must be accessible to the front-end.
 
-<a name="configuring-the-frontend"></a>
+<a name="frontend"></a>
 Configuring the frontend
 -----------------------
 
-<a href="#html">
+<a name="#frontend-html">
 ###The HTML file###
 </a>
 
