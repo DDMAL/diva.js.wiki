@@ -6,8 +6,8 @@ If you are writing your own plugins, you will likely want to subscribe to Events
 ### Publish
     Events.publish(topic, args, scope)
 
-Any arguments (`args`) you supply will be passed to subscribers of the event.
-The `scope` argument is optional.
+Any arguments (`args`) you supply will be passed to subscribers of the event. Arguments must be passed in as an array.
+The `scope` argument is optional. You can supply an Object (for example, `this`) within which the Event can be subscribed to.
 
 For example, we might want to create an Event for when a new Article is added, and pass the new article to any subscribers:
 
@@ -23,7 +23,7 @@ In our Article example, we might want to call a function every time an article i
 If the article was supplied in the `args` array, it will be passed to the `Articles.validate` function.
 
 ### Unsubscribe and Event Handlers
-
+    Events.unsubscribe
 
 (For further reference, the core of Diva's Events subsystem is located in ```utils.js``` on line 710.)
 
