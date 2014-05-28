@@ -1,7 +1,15 @@
 > **This documentation is outdated and in need of review.**
 
-Setup and installation
-======================
+#### Table of Contents
+--------------------------------------- |
+
+* Setting up the Backend (IIPImage)
+* Configuring the Frontend (Diva.js)
+    * The HTML File
+    * The CSS
+* Advanced Topics
+    * Load Balancing
+    * Memcached
 
 Here you'll find instructions on how to set up the document viewer on your own server. It can then be easily integrated into an existing website.
 
