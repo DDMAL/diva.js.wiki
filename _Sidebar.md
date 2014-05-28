@@ -8,6 +8,7 @@
 * [[Code Documentation]]
     * [[The API and Plugins]]
     * [[Development Notes]]
+    * [[Events System]]
     * [[Process]]
 * [[Document Security]]
 * [[FAQ]]
