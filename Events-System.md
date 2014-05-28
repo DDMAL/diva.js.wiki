@@ -10,35 +10,35 @@ Any arguments (`args`) you supply will be passed to subscribers of the event. Ar
 
 The `scope` argument is optional. Using the `scope` argument, you may supply an Object (for example, the default `this`) within which the Event can be subscribed to.
 
-For example, we might want to create an Event for when a new Article is added, and pass the new article to any subscribers:
+For example, we might want to create an Event for when a new page has loaded, and pass the new page index, filename, and selector (stored in the variables pageIndex, filename, and pageSelector respectively) to any subscribers:
 
-    Events.publish("ArticleAdded", [article])
+    Events.publish("PageDidLoad", [pageIndex, filename, pageSelector])
 
 ### Subscribe
     Events.subscribe(topic, callback)
 
-In our Article example, we might want to call a function every time an article is added:
+In our PageDidLoad example, we might want to call a function every time a page has loaded:
 
-    Events.subscribe("ArticleAdded", Articles.validate)
+    Events.subscribe("PageDidLoad", highlight)
 
-If the article was supplied in the `args` array, it will be passed to the `Articles.validate` function.
+If the pageIndex, filename, and pageSelector were supplied in the `args` array, they will be passed to the `highlight` function.
 
-This method returns a `handle` that we use when unsubscribing from the Event.
+`Events.subscribe` returns a `handle` that we can use when unsubscribing from the Event.
 
 ### Unsubscribe and Event Handlers
     Events.unsubscribe(handle, completely)
 
-The `handle` argument is an array of the form `[topic, callback]`. In our ArticleAdded example, this array would look like `["ArticleAdded", Articles.validate]`. We can pass the handle in manually, or we can use the handle returned by `Events.subscribe`.
+The `handle` argument is an array of the form `[topic, callback]`. In our PageDidLoad example, this array would look like `["PageDidLoad", highlight]`. We can pass the handle in manually, or we can use the handle returned by `Events.subscribe`.
 
 For example, when subscribing, we could write:
 
-    var myHandle = Events.subscribe("ArticleAdded", Articles.validate)
+    var myHandle = Events.subscribe("PageDidLoad", highlight)
 
 Then to unsubscribe from the same event:
 
     Events.unsubscribe(myHandle)
 
-(For further reference, the core of Diva's Events subsystem is located in ```utils.js``` on line 710.)
+(For further reference, the core of Diva's Events subsystem is located in `utils.js` on line 710.)
 
 ## Core Events ##
 Here find a comprehensive list of Events that Diva publishes so far. Subscribe to these in your plugin, and/or fork `diva.js/develop` and add more! 
