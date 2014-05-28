@@ -30,9 +30,12 @@ This method returns a `handle` that we use when unsubscribing from the Event.
 
 The `handle` argument is an array of the form `[topic, callback]`. In our ArticleAdded example, this array would look like `["ArticleAdded", Articles.validate]`. We can pass the handle in manually, or we can use the handle returned by `Events.subscribe`.
 
-For example, when subscribing, we could do:
+For example, when subscribing, we could write:
+
     var myHandle = Events.subscribe("ArticleAdded", Articles.validate)
+
 Then to unsubscribe from the same event:
+
     Events.unsubscribe(myHandle)
 
 (For further reference, the core of Diva's Events subsystem is located in ```utils.js``` on line 710.)
