@@ -17,7 +17,7 @@ To browse through the pages within a document, simply scroll through the documen
 You can try a demo installation [here](http://ddmal.music.mcgill.ca/newdiva/demo/single.html#z=1&i=bm_035.tif).
 
 <a name="wiki-setup-and-installation"></a>
-[[Setup and installation|Installation]]
+Setup and installation
 ----------------------
 There are two main components to a diva.js install:
 
