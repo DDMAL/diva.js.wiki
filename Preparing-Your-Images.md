@@ -51,7 +51,7 @@ Note that while the output file (`0001.tif` in this case) must have a `.tif` or 
 
 ## JPEG2000
 
-We have performed extensive testing on JPEG2000 images using the [Kakadu](http://www.kakadusoftware.com) tools, specifically `kdu_compress`. This software has hundreds of options for encoding JPEG2000 images, so you should check out the `kdu_compress -usage`. 
+We have performed [[extensive testing|JPEG 2000 encoding with Kakadu]] on JPEG2000 images using the [Kakadu](http://www.kakadusoftware.com) tools, specifically `kdu_compress`. This software has hundreds of options for encoding JPEG2000 images, so you should check out the `kdu_compress -usage`. 
 
 Our `process_jp2.py` script uses a set of options which we have determined are a good tradeoff between quality and filesize (Note the quotation marks around some options are required). 
 
