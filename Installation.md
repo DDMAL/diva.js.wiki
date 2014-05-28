@@ -19,16 +19,15 @@
 
 Here you'll find instructions on how to set up the document viewer on your own server. It can then be easily integrated into an existing website.
 
-This guide will assume that you already have a website set up on a server and that the images you want to display can be stored on a server capable of running the [IIPImage server](http://iipimage.sourceforge.net).
 
-What you'll need
-----------------
+## What you'll need
+This guide assumes that you already have a website set up on a server and that the images you want to display can be stored on a server capable of running the [IIPImage server](http://iipimage.sourceforge.net).
+
 *	[IIPImage server](http://iipimage.sourceforge.net) installation package ([download](http://iipimage.sourceforge.net/download/#software))
 *	Some images that you want to display using Diva.js
 *	The installation package for Diva.js
 
-Setting up the Backend (IIPImage)
----------------------------------
+## Setting up the Backend (IIPImage)
 1. Download the IIPImage Server installation package from the [IIPImage website](http://iipimage.sourceforge.net/download/#software). Ensure you download the package compatible with your server's operating system.
 
 2. Install the IIPImage Server as a FastCGI module ([instructions here](http://iipimage.sourceforge.net/documentation/server/)).
@@ -42,10 +41,9 @@ http://www.your-domain.com/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image.tif&CV
 
 5. As part of the processing script in step 3, the system will generate a `.json` file containing the measurement information for your image collection. This file may be served using any web server, but it must be accessible to the front-end.
 
-Configuring the Frontend (Diva.js)
-----------------------------------
+## Configuring the Frontend (Diva.js)
 
-###The HTML file###
+### The HTML file
 
 Create an HTML file that will contain the document viewer. For an example, check out example.html in the Diva.js download. The important elements in the head are as follows:
 ```html
@@ -81,7 +79,7 @@ The body element should contain a block-level element, generally a `div`, with t
 </body>
 ```
 
-###The CSS
+### The CSS
 
 If you wish to simple styling of your Diva front-end you can hand-edit the css/diva.css file. If, however, you wish to perform more extensive modifications, it may be easier to instead edit the LESS source and re-compile the CSS. More information on this is available in the section on [development for Diva](Development-notes).
 
