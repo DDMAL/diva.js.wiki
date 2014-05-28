@@ -8,6 +8,6 @@
     * [[The API and Plugins]]
         * [[Events System]]
     * [[Development Notes]]
-    * [[Process]]
+    * [[The Rendering Process]]
 * [[Document Security]]
 * [[FAQ]]
