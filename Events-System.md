@@ -41,9 +41,9 @@ Here find a comprehensive list of Events that Diva publishes so far:
     GridRowNumberDidChange
     PageHasLoaded
 
-## plugins/highlight.js ##
+### plugins/highlight.js
     HighlightCompleted
 
-## plugins/canvas.js ##
+### plugins/canvas.js
     CanvasViewDidHide
     CanvasViewDidActivate
