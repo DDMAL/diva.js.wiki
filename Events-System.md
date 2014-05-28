@@ -41,7 +41,7 @@ Then to unsubscribe from the same event:
 (For further reference, the core of Diva's Events subsystem is located in ```utils.js``` on line 710.)
 
 ## Core Events ##
-Here find a comprehensive list of Events that Diva publishes so far:
+Here find a comprehensive list of Events that Diva publishes so far. Subscribe to these in your plugin, and/or fork `diva.js/develop` and add more! 
 
     VisiblePageDidChange
     DocumentHasFinishedLoading
