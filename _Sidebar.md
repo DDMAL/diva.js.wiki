@@ -2,7 +2,6 @@
 * Getting Started
     * [[Installation]]
     * [[Preparing Your Images]]
-        * [[JPEG 2000 encoding]]
 * [[Usage Instructions]]
 * [[Integrating Diva]]
 * [[Code Documentation]]
