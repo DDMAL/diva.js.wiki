@@ -1,7 +1,6 @@
 > **This documentation is outdated and in need of review.**
 
-Process outline
-===============
+# Rendering Process outline
 
 Here is a more thorough explanation of what is happening "behind the scenes" when a document is loaded.
 
