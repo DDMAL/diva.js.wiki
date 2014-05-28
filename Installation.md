@@ -44,7 +44,6 @@ http://www.your-domain.com/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image.tif&CV
 
 5. As part of the processing script in step 3, the system will generate a `.json` file containing the measurement information for your image collection. This file may be served using any web server, but it must be accessible to the front-end.
 
-<a name="frontend"></a>
 Configuring the frontend
 -----------------------
 
