@@ -47,9 +47,7 @@ http://www.your-domain.com/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image.tif&CV
 Configuring the frontend
 -----------------------
 
-<a name="#frontend-html">
 ###The HTML file###
-</a>
 
 Create an HTML file that will contain the document viewer. For an example, check out example.html in the Diva.js download. The important elements in the head are as follows:
 ```html
