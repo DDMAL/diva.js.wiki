@@ -10,17 +10,17 @@ For reference, the core of Diva's Events subsystem is located in ```utils.js``` 
 ### Core Events ###
 Here find a comprehensive list of Events that Diva publishes so far:
 
-```VisiblePageDidChange```
-```DocumentHasFinishedLoading```
-```ViewerHasFinishedLoading```
-```ModeDidSwitch```
-```ModeHasChanged```
-```VisiblePageDidChange```
-```ViewDidSwitch```
-```ZoomLevelDidChange```
-```GridRowNumberDidChange```
-```PageHasLoaded```
+    VisiblePageDidChange
+    DocumentHasFinishedLoading
+    ViewerHasFinishedLoading
+    ModeDidSwitch
+    ModeHasChanged
+    VisiblePageDidChange
+    ViewDidSwitch
+    ZoomLevelDidChange
+    GridRowNumberDidChange
+    PageHasLoaded
 
 ### plugins/canvas.js ###
-```CanvasViewDidHide```
-```CanvasViewDidActivate```
+    CanvasViewDidHide
+    CanvasViewDidActivate
