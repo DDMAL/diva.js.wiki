@@ -28,7 +28,6 @@ What you'll need
 *	Some images that you want to display using Diva.js
 *	The installation package for Diva.js
 
-<a name="backend"></a>
 Setting up the backend
 ----------------------
 1. Download the IIPImage Server installation package from the [IIPImage website](http://iipimage.sourceforge.net/download/#software). Ensure you download the package compatible with your server's operating system.
@@ -83,7 +82,6 @@ The body element should contain a block-level element, generally a `div`, with t
 </body>
 ```
 
-<a name="frontend-css"></a>
 ###The CSS
 
 If you wish to simple styling of your Diva front-end you can hand-edit the css/diva.css file. If, however, you wish to perform more extensive modifications, it may be easier to instead edit the LESS source and re-compile the CSS. More information on this is available in the section on [development for Diva](Development-notes).
@@ -121,7 +119,6 @@ server {
 
 You would configure this setup by pointing the `iipServerBaseUrl` to `http://example.com:9000/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image_directory_name`.
 
-<a name="memcached"></a>
 ### Memcached
 
 The 0.9.9 release of the IIP Image Server supports the definition of multiple memcached instances for caching pre-processed images. This dramatically reduces the response time of the tile server, and is especially useful for often-consulted books. Notes on how to set this up are available on the IIP website.
