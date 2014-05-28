@@ -43,16 +43,15 @@ Then to unsubscribe from the same event:
 ## Core Events ##
 Here find a comprehensive list of Events that Diva publishes so far. Subscribe to these in your plugin, and/or fork `diva.js/develop` and add more! 
 
-    VisiblePageDidChange
-    DocumentHasFinishedLoading
-    ViewerHasFinishedLoading
+    DocumentDidLoad
+    ViewerDidLoad
+    PageWillLoad
+    PageDidLoad
     ModeDidSwitch
-    ModeHasChanged
-    VisiblePageDidChange
     ViewDidSwitch
+    VisiblePageDidChange
     ZoomLevelDidChange
     GridRowNumberDidChange
-    PageHasLoaded
 
 ### plugins/highlight.js
     HighlightCompleted
