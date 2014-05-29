@@ -51,7 +51,13 @@ Here find a comprehensive list of Events that Diva publishes so far. Subscribe t
     ViewDidSwitch
     VisiblePageDidChange
     ZoomLevelDidChange
+    ViewerDidZoomIn
+    ViewerDidZoomOut
     GridRowNumberDidChange
+    ViewerDidScroll
+    ViewerDidScrollUp
+    ViewerDidScrollDown
+    ViewerDidJump
 
 ### plugins/highlight.js
     HighlightCompleted
