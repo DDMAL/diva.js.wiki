@@ -68,21 +68,21 @@ Create an HTML file that will contain the document viewer. For an example, check
 </head>
 ```
 
-To see the other options that can be set upon instantiation, see the [overrideable settings](Code-documentation#overrideable-settings) section. Such options include setting a fixed (as opposed to adaptive) interpage padding, enabling the use of the space key to scroll down, and making use of callback functions for document viewer events like jumping to a specific page, zooming in or out, or scrolling.
+To see the other options that can be set upon instantiation, see the [[Settings]] page. Such options include setting a fixed (as opposed to adaptive) interpage padding, enabling the use of the space key to scroll down, and making use of callback functions for document viewer events like jumping to a specific page, zooming in or out, or scrolling.
 
-It is not recommended to use a DOCTYPE of strict for the document, as that causes problem with support for Apple touch devices.
+It is not recommended to use a DOCTYPE of strict for the document, as that causes problems with support for Apple touch devices.
 
 The body element should contain a block-level element, generally a `div`, with the ID specified above (`diva-wrapper` in this case, although any unique ID is valid, as long as the same one is used within the script tags above). For instance:
 
 ```html
 <body>
-	<div id="diva-wrapper"></div>
+    <div id="diva-wrapper"></div>
 </body>
 ```
 
 ### The CSS
 
-If you wish to simple styling of your Diva front-end you can hand-edit the css/diva.css file. If, however, you wish to perform more extensive modifications, it may be easier to instead edit the LESS source and re-compile the CSS. More information on this is available in the section on [development for Diva](Development-notes).
+If you wish to style your Diva front-end you can hand-edit the css/diva.css file. If, however, you wish to perform more extensive modifications, it may be easier to instead edit the LESS source and re-compile the CSS. More information on this is available in the section on [development for Diva](Development-notes).
 
 ## Advanced Topics
 If you are expecting to serve up many images, we have found that using load balancing across multiple IIP FastCGI instances, along with multiple Memcached stores, dramatically improves the performance of Diva. 
