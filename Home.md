@@ -8,6 +8,7 @@ Version 3.0 contains many new features and improvements:
 
  * Optimized for speed!
  * Simplified setup
+ * New Events system for easy extensibility 
  * Expanded and improved API for use in external scripts
  * New demo!
  * Bug fixes (see commit log for details)
