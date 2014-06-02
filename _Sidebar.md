@@ -1,7 +1,7 @@
 * [[Home]]
 * Getting Started
     * [[Installation]]
-    * [[Preparing Your Images]]
+        * [[Preparing Your Images]]
     * [[Integrating Diva]]
 * [[Usage Instructions]]
 * Code Documentation
