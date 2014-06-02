@@ -2,7 +2,7 @@
 
 # Processing Utilities
 
-## Pyramid TIFF (process.py)
+## process.py
 
 Usage:
 
@@ -13,9 +13,10 @@ Usage:
 Where options can be:
 
 ```
-    -r --resize   Resizes all images so that they have the same number of zoom levels (Default: False)
-    -q --quality  JPEG Image Quality level for vips (0-100, Default: 75)
-    -s --tilesize Pyramid TIFF tile size (Default: 256)
+    -t --type         The type of images this script should produce. Options are 'jpeg' or 'tiff'.
+    -r --resize       Resizes all images so that they have the same number of zoom levels (Default: False)
+    -q --quality      JPEG Image Quality level for vips (0-100, Default: 75)
+    -s --tilesize     Pyramid TIFF tile size (Default: 256)
     -m --compression  The type of compression to use. Choose jpeg, none, or deflate (Default: jpeg)
 ```
 
