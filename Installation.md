@@ -46,15 +46,12 @@ http://www.your-domain.com/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image.tif&CV
 
 ### The HTML file
 
-Create an HTML file that will contain the document viewer. For an example, check out example.html in the Diva.js download. The important elements in the head are as follows:
+Create an HTML file that will contain the document viewer. For an example, see `demo/diva/single.html`. The important elements in the head are as follows:
 ```html
 <head>
-	<link rel="stylesheet" href="css/diva.css" type="text/css" />
-	<link rel="stylesheet" href="css/ui-lightness/jquery-ui-1.8.9.custom.css" type="text/css" />
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.5.2/jquery.min.js"></script>
-	<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.11/jquery-ui-min.js"></script>
-	<script src="js/diva-utils.js"></script>
-	<script src="js/diva.js"></script>
+	<link rel="stylesheet" href="/css/diva.min.css" />
+	<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js" type="text/javascript"></script>
+        <script src="/js/diva.min.js" type="text/javascript"></script>
 	<script>
 	$(document).ready(function() {
 		$('#diva-wrapper').diva({
@@ -82,7 +79,7 @@ The body element should contain a block-level element, generally a `div`, with t
 
 ### The CSS
 
-If you wish to style your Diva front-end you can hand-edit the css/diva.css file. If, however, you wish to perform more extensive modifications, it may be easier to instead edit the LESS source and re-compile the CSS. More information on this is available in the section on [development for Diva](Development-notes).
+If you wish to style your Diva front-end you can hand-edit the css/diva.css file and include it in your <head>. If, however, you wish to perform more extensive modifications, it may be easier to instead edit the LESS source and re-compile the CSS. More information on this is available in the section on [development for Diva](Development-notes).
 
 ## Advanced Topics
 If you are expecting to serve up many images, we have found that using load balancing across multiple IIP FastCGI instances, along with multiple Memcached stores, dramatically improves the performance of Diva. 
