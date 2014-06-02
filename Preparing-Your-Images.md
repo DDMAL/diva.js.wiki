@@ -20,18 +20,19 @@ Where options can be:
 
 Uses the VIPS Python module exclusively for processing to Pyramid TIFF files.
 
-## JPEG2000 (process_jp2.py)
+## Converting to JPEG2000
 
-Usage:
-
-```
-    python process_jp2.py input_directory output_directory
-```
+    python process.py -t jpeg [ADDITIONAL OPTIONS] input_directory [output_directory]
 
 Uses the `kdu_compress` utility to compress to JPEG2000. All images are first passed through the ImageMagick `convert` utility to convert them to lossless TIFF.
 
-# Image Processing
-> ** Old section, refactoring **
+### Details of the JPEG2000 Processing Procedure
+
+We have performed [[extensive testing|JPEG 2000 encoding with Kakadu]] on JPEG2000 images using the [Kakadu](http://www.kakadusoftware.com) tools, specifically `kdu_compress`. This software has hundreds of options for encoding JPEG2000 images, so you should check out the `kdu_compress -usage`. 
+
+Our `process_jp2.py` script uses a set of options which we have determined are a good tradeoff between quality and filesize (Note the quotation marks around some options are required). 
+
+     kdu_compress -i input_file -o output_file "Clevels=5" "Cblk={64,64}" "Cprecincts={256,256},{256,256},{128,128}" "Creversible=yes" "Cuse_sop=yes" "Corder=LRCP" "ORGgen_plt=yes" "ORGtparts=R" -rate -,1,0.5,0.25
 
 ## Pyramid TIFF
 
@@ -47,11 +48,3 @@ You can use the `convert` command provided by the [ImageMagick software suite](h
 		convert test.jpg -define tiff:tile-geometry=256x256 -compress jpeg 'ptif:0001.tif'
 	
 Note that while the output file (`0001.tif` in this case) must have a `.tif` or `.ptif` extension, the rest of the filename can be whatever you wish. For more, see the ImageMagick manual.
-
-## JPEG2000
-
-We have performed [[extensive testing|JPEG 2000 encoding with Kakadu]] on JPEG2000 images using the [Kakadu](http://www.kakadusoftware.com) tools, specifically `kdu_compress`. This software has hundreds of options for encoding JPEG2000 images, so you should check out the `kdu_compress -usage`. 
-
-Our `process_jp2.py` script uses a set of options which we have determined are a good tradeoff between quality and filesize (Note the quotation marks around some options are required). 
-
-     kdu_compress -i input_file -o output_file "Clevels=5" "Cblk={64,64}" "Cprecincts={256,256},{256,256},{128,128}" "Creversible=yes" "Cuse_sop=yes" "Corder=LRCP" "ORGgen_plt=yes" "ORGtparts=R" -rate -,1,0.5,0.25
