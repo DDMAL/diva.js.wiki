@@ -25,8 +25,8 @@ Here you'll find instructions on how to set up the document viewer on your own s
 This guide assumes that you already have a website set up on a server and that the images you want to display can be stored on a server capable of running the [IIPImage server](http://iipimage.sourceforge.net).
 
 *    [IIPImage server](http://iipimage.sourceforge.net) installation package ([download](http://iipimage.sourceforge.net/download/#software))
-*    The [ImageMagick](http://www.imagemagick.org/script/binary-releases.php) and [Kakadu](http://www.kakadusoftware.com/index.php?option=com_content&task=view&id=26&Itemid=22) libraries to process your images
 *    Some images that you want to display using Diva.js
+*    The [ImageMagick](http://www.imagemagick.org/script/binary-releases.php) and [Kakadu](http://www.kakadusoftware.com/index.php?option=com_content&task=view&id=26&Itemid=22) libraries to process your images
 *    The installation package for Diva.js
 
 ## Setting up the Backend (IIPImage)
