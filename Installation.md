@@ -79,7 +79,7 @@ The body element should contain a block-level element, generally a `div`, with t
 
 ### The CSS
 
-If you wish to style your Diva front-end you can hand-edit the css/diva.css file and include it in your <head>. If, however, you wish to perform more extensive modifications, it may be easier to instead edit the LESS source and re-compile the CSS. More information on this is available in the section on [development for Diva](Development-notes).
+If you wish to style your Diva front-end you can hand-edit the css/diva.css file and include it in your `<head>`. If, however, you wish to perform more extensive modifications, it may be easier to instead edit the LESS source and re-compile the CSS. More information on this is available in the section on [development for Diva](Development-notes).
 
 ## Advanced Topics
 If you are expecting to serve up many images, we have found that using load balancing across multiple IIP FastCGI instances, along with multiple Memcached stores, dramatically improves the performance of Diva. 
