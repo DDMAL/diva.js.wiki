@@ -2,7 +2,9 @@
 
 # Processing Utilities
 
-`build/processing/process.py`
+## process.py
+
+`process.py` is a custom image processing script written to streamline the image conversion and scaling process. It is located in `build/processing/process.py`.
 
 Usage:
 
