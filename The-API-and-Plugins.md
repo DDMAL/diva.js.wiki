@@ -16,6 +16,13 @@ The Javascript part of the plugin does not need any configuration.
 
 This plugin allows users to adjust the settings for a page, namely its brightness, contrast, and rotation, in a popup pane that makes use of the HTML5 canvas element. Canvas support is lacking in some older browsers, most notably Internet Explorer 8.0 and lower, and so this functionality is simply not available to those using certain browsers.
 
+#### A note about `<canvas>` and cross-site data
+
+There are security features built into modern browsers that prevent image data from a server other than that serving the HTML to be loaded into a <canvas> element (as used by the canvas plugin). These features prevent the possibility of an attacker hijacking a page and serving users malicious image data. They also prevent legitimate cross-site data (such as images requested from a separate IIPImage Server by Diva) from passing through.
+
+There are a few options for serving image data to a <canvas> from another server:
+* One can serve a simple PHP file that proxies responses back through the HTTP server. For an example of this method, see [`legacy/demo/canvas.php`](https://github.com/DDMAL/diva.js/blob/master/legacy/demo/canvas.php). To enable this setup, set `proxyURL` to the PHP file when instantiating Diva. (See example in the [[Settings]] documentation.)
+
 ## Disabling a plugin
 
 To temporarily disable a plugin for testing or because you have no need of that functionality for a particular instance of Diva, set `enablePluginName` to false when instantiating the viewer. For instance, to disable the download plugin, the viewer instantiation might look something like this:
