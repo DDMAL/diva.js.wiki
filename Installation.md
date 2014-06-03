@@ -47,7 +47,7 @@ http://www.your-domain.com/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image.tif&CV
 
 ### The HTML file
 
-Create an HTML file that will contain the document viewer. For an example, see `demo/diva/single.html`. The important elements in the head are as follows:
+Create an HTML file that will contain the document viewer. For an example, see [`demo/diva/single.html`](https://github.com/DDMAL/diva.js/blob/develop/demo/diva/single.html). The important elements in the head are as follows:
 ```html
 <head>
     <link rel="stylesheet" href="/css/diva.min.css" />
