@@ -50,19 +50,19 @@ http://www.your-domain.com/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image.tif&CV
 Create an HTML file that will contain the document viewer. For an example, see `demo/diva/single.html`. The important elements in the head are as follows:
 ```html
 <head>
-	<link rel="stylesheet" href="/css/diva.min.css" />
-	<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js" type="text/javascript"></script>
-        <script src="/js/diva.min.js" type="text/javascript"></script>
-	<script>
-	$(document).ready(function() {
-		$('#diva-wrapper').diva({
-			iipServerURL: "http://www.mydomain.com/fcgi-bin/iipsrv.fcgi",
-			objectData: "http://www.mydomain.com/data/image_collection.json",
-                        imageDir: "/path/to/images/on/your/server"
-			// Other options can be set here as well
-		});
-	});
-	</script>
+    <link rel="stylesheet" href="/css/diva.min.css" />
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js" type="text/javascript"></script>
+    <script src="/js/diva.min.js" type="text/javascript"></script>
+    <script>
+    $(document).ready(function() {
+        $('#diva-wrapper').diva({
+            iipServerURL: "http://www.mydomain.com/fcgi-bin/iipsrv.fcgi",
+            objectData: "http://www.mydomain.com/data/image_collection.json",
+            imageDir: "/path/to/images/on/your/server"
+            // Other options can be set here as well
+        });
+    });
+    </script>
 </head>
 ```
 
