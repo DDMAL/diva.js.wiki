@@ -7,6 +7,7 @@ This page contains information and notes on how some of the internal functions o
 
 ## TABLE OF CONTENTS ##
 *   [Tools](#tools)
+*   [Debugging setup](#debugging-setup)
 *   [Compiling a minified version](#minified-version)
 *   [Container IDs](#container-ids)
 *   [Data received through AJAX request](#ajaxRequest)
@@ -34,21 +35,22 @@ In order to effectively debug Diva (i.e. using your browser's developer tools), 
 In order to do this, you may wish to create a new HTML file based off of [`demo/diva/single.html`](https://github.com/DDMAL/diva.js/blob/develop/demo/diva/single.html). To include the full sources, the head of your HTML file should look like this:
 
 ```html
-        <head>
-            <meta charset="utf-8" />
-            <title>Diva.js Demo Page</title>
-            <link rel="stylesheet" href="/css/diva.css" />
-            <!--[if IE]>
-            <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-            <![endif]-->
-            <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js" type="text/javascript"></script>
-            <script src="/js/utils.js" type="text/javascript"></script>
-            <script src="/js/diva.js" type="text/javascript"></script>
-            <script src="/js/plugins/highlight.js" type="text/javascript"></script>
+    <head>
+        <meta charset="utf-8" />
+        <title>Diva.js Demo Page</title>
+        <link rel="stylesheet" href="/css/diva.css" />
+        <!--[if IE]>
+        <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+        <![endif]-->
+        <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js" type="text/javascript"></script>
+        <script src="/js/utils.js" type="text/javascript"></script>
+        <script src="/js/diva.js" type="text/javascript"></script>
+        <script src="/js/plugins/highlight.js" type="text/javascript"></script>
+</head>
 ```
 Critically, we've replaced `diva.min.js` with `utils.js`, `diva.js`, and `highlight.js`. For CSS debugging, we've replaced `diva.min.css` with `diva.css`.
 
-Once you have the source files included as above, you can run `./build.sh all` from the `diva.js` project root directory
+Once you have the source files included as above, you can run `./build.sh` from the `diva.js` project root directory (as documented above), which will copy the relevant source files to the build/ directory. Then you can simply launch your webserver with `build/` as your webserver root directory. I like to use `$ python -m SimpleHTTPServer` in `build/` as my development server.
 
 <a name="wiki-minified-version"></a>
 ## Compiling a minified version ##
