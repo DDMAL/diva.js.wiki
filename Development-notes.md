@@ -30,7 +30,7 @@ You should see `build.sh` to see how these are being used and to customize the p
  * `./build.sh release VERSION`: Builds the release package. `VERSION` is the release name, so `./build.sh release 3.0.0` will create `diva-3.0.0.tar.gz`. 
 
 ## Debugging setup
-In order to effectively debug Diva (i.e. using your browser's developer tools), you may wish to load the un-minified source code as opposed to the compiled, minified versions. This will allow you to make full use of your browser's error reporting and debugging functions.
+In order to effectively debug Diva (i.e. using your browser's developer tools), you may wish to load the un-minified source code as opposed to the compiled, minified versions. Since the build process compiles several source files into `diva.min.js`, if you wish to debug, you'll need to include more than just `diva.js` in your `<head>`. Once you include the sources as below, you may make full use of your browser's error reporting and debugging functions.
 
 In order to do this, you may wish to create a new HTML file based off of [`demo/diva/single.html`](https://github.com/DDMAL/diva.js/blob/develop/demo/diva/single.html). To include the full sources, the head of your HTML file should look like this:
 
