@@ -18,14 +18,37 @@ This page contains information and notes on how some of the internal functions o
 <a name="#wiki-tools"></a>
 ## Tools
 
-Starting with Diva version 2.0, we have moved to a more tool-based development environment. We use the Fabric Python module for managing the build and packaging process, the Closure compiler for unifying and minifying the JavaScript source, and the LESS CSS language for developing the styles of the front-end.
+Starting with Diva version 2.0, we have moved to a more tool-based development environment. We use the Closure compiler for unifying and minifying the JavaScript source and the LESS CSS language for developing the styles of the front-end.
 
-You should see `fabfile.py` to see how these are being used and to customize the paths to these tools in your own environment. The commands available are:
+You should see `build.sh` to see how these are being used and to customize the paths to these tools in your own environment. The commands available are:
 
- * `fab less`: Compiles and minifies the LESS files into CSS.
- * `fab minify`: Minifies the JavaScript files using the Closure compiler.
- * `fab build`: Performs both less and minify.
- * `fab release:xxx`: Builds the release package. :xxx is the release name, so fab release:2.0.0 will create diva-2.0.0.tar.gz.
+ * `./build.sh less`: Compiles and minifies the LESS files into CSS.
+ * `./build.sh minify`: Minifies the JavaScript files using the Closure compiler.
+ * `./build.sh all`: Performs both less and minify. (Also copies relevant source files to the build directory.)
+ * `./build.sh test`: Runs Diva's unit tests with [PhantomJS](http://phantomjs.org/).
+ * `./build.sh release VERSION`: Builds the release package. `VERSION` is the release name, so `./build.sh release 3.0.0` will create `diva-3.0.0.tar.gz`. 
+
+## Debugging setup
+In order to effectively debug Diva (i.e. using your browser's developer tools), you may wish to load the un-minified source code as opposed to the compiled, minified versions.
+
+In order to do this, you may wish to create a new HTML file based off of [`demo/diva/single.html`](https://github.com/DDMAL/diva.js/blob/develop/demo/diva/single.html). To include the full sources, the head of your HTML file should look like this:
+
+```html
+        <head>
+            <meta charset="utf-8" />
+            <title>Diva.js Demo Page</title>
+            <link rel="stylesheet" href="/css/diva.css" />
+            <!--[if IE]>
+            <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+            <![endif]-->
+            <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js" type="text/javascript"></script>
+            <script src="/js/utils.js" type="text/javascript"></script>
+            <script src="/js/diva.js" type="text/javascript"></script>
+            <script src="/js/plugins/highlight.js" type="text/javascript"></script>
+```
+Critically, we've replaced `diva.min.js` with `utils.js`, `diva.js`, and `highlight.js`. For CSS debugging, we've replaced `diva.min.css` with `diva.css`.
+
+Once you have the source files included as above, you can run `./build.sh all` from the `diva.js` project root directory
 
 <a name="wiki-minified-version"></a>
 ## Compiling a minified version ##
