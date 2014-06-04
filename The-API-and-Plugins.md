@@ -8,7 +8,7 @@ This page is still under construction, and will be updated when changes are made
 
 ## Configuring the download plugin
 
-This plugin allows users to download the image for a page, in JPEG format, at the current resolution. The most basic version results in a new tab or window opened containing the image rather than the image actually being downloaded, due to limitations in client-side scripts. It is, however, possible to route it through another service, for instance a PHP script, which can send the `Content-disposition` header
+This plugin allows users to download the image for a page, in JPEG format, at the current resolution. The most basic version results in a new tab or window opened containing the image rather than the image actually being downloaded, due to limitations in client-side scripts. It is, however, possible to route it through another service, for instance a PHP script, which can send the `Content-disposition` header. This header tells the browser to download the file rather than displaying it, i.e. `Content-Disposition: attachment; filename="<image.jpg>`.
 
 The Javascript part of the plugin does not need any configuration.
 
