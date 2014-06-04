@@ -106,4 +106,10 @@ $ mkdir -p /usr/local/share/iipimage
 $ cp iipsrv.fcgi /usr/local/share/iipimage
 ```
 
-10.
+10. We must make a socket to enable supervisor to run.
+```
+$ sudo mkdir -p /var/run/supervisor
+$ sudo touch /var/run/supervisor/iipserver.sock
+```
+
+11. 
