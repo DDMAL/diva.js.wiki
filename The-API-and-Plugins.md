@@ -20,10 +20,109 @@ This plugin allows users to adjust the settings for a page, namely its brightnes
 
 There are security features built into modern browsers that prevent image data from a server other than that serving the HTML to be loaded into a <canvas> element (as used by the canvas plugin). These features prevent the possibility of an attacker hijacking a page and serving users malicious image data. They also prevent legitimate cross-site data (such as images requested from a separate IIPImage Server by Diva) from passing through.
 
-There are a few options for serving image data to a <canvas> from another server:
+There are a few options for serving image data to a `<canvas>` from another server:
 * The best solution is to configure your webserver to send `Access-Control-Allow-Origin` along with HTTP headers. For further details, see http://en.wikipedia.org/wiki/Cross-origin_resource_sharing and http://enable-cors.org/
-* Alternately, you can serve a simple PHP file that proxies responses back through the HTTP server. For an example of this method, see [`legacy/demo/canvas.php`](https://github.com/DDMAL/diva.js/blob/master/legacy/demo/canvas.php). To enable this setup, set `proxyURL` to the PHP file when instantiating Diva. (See example in the [[Settings]] documentation.)
 
+For the nginx webserver, a configuration that would allow you to use the canvas plugin cross-origin looks like this (taken from http://enable-cors.org/server_nginx.html):
+
+```
+location / {
+
+    # if the request included an Origin: header with an origin on the whitelist,
+    # then it is some kind of CORS request.
+
+    # specifically, this example allow CORS requests from
+    #  scheme    : http or https
+    #  authority : any authority ending in ".mckinsey.com"
+    #  port      : nothing, or :
+    if ($http_origin ~* (https?://[^/]*\.mckinsey\.com(:[0-9]+)?)) {
+        set $cors "true";
+    }
+
+    # OPTIONS indicates a CORS pre-flight request
+    if ($request_method = 'OPTIONS') {
+        set $cors "${cors}options";  
+    }
+
+    # non-OPTIONS indicates a normal CORS request
+    if ($request_method = 'GET') {
+        set $cors "${cors}get";  
+    }
+    if ($request_method = 'POST') {
+        set $cors "${cors}post";
+    }
+
+    # if it's a GET or POST, set the standard CORS responses header
+    if ($cors = "trueget") {
+        # Tells the browser this origin may make cross-origin requests
+        # (Here, we echo the requesting origin, which matched the whitelist.)
+        add_header 'Access-Control-Allow-Origin' "$http_origin";
+        # Tells the browser it may show the response, when XmlHttpRequest.withCredentials=true.
+        add_header 'Access-Control-Allow-Credentials' 'true';
+        # # Tell the browser which response headers the JS can see, besides the "simple response headers"
+        # add_header 'Access-Control-Expose-Headers' 'myresponseheader';
+    }
+
+    if ($cors = "truepost") {
+        # Tells the browser this origin may make cross-origin requests
+        # (Here, we echo the requesting origin, which matched the whitelist.)
+        add_header 'Access-Control-Allow-Origin' "$http_origin";
+        # Tells the browser it may show the response, when XmlHttpRequest.withCredentials=true.
+        add_header 'Access-Control-Allow-Credentials' 'true';
+        # # Tell the browser which response headers the JS can see, besides the "simple response headers"
+        # add_header 'Access-Control-Expose-Headers' 'myresponseheader';
+    }
+
+    # if it's OPTIONS, then it's a CORS preflight request so respond immediately with no response body
+    if ($cors = "trueoptions") {
+        # Tells the browser this origin may make cross-origin requests
+        # (Here, we echo the requesting origin, which matched the whitelist.)
+        add_header 'Access-Control-Allow-Origin' "$http_origin";
+        # in a preflight response, tells browser the subsequent actual request can include user credentials (e.g., cookies)
+        add_header 'Access-Control-Allow-Credentials' 'true';
+
+        #
+        # Return special preflight info
+        #
+        
+        # Tell browser to cache this pre-flight info for 20 days
+        add_header 'Access-Control-Max-Age' 1728000;
+
+        # Tell browser we respond to GET,POST,OPTIONS in normal CORS requests.
+
+        # We should only need this header for non-simple requests
+        # methods (e.g., DELETE), or custom request methods (e.g., XMODIFY)
+        add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
+        
+        # Tell browser we accept these headers in the actual request
+        # 
+
+        add_header 'Access-Control-Allow-Headers' 'Authorization,Content-Type,Accept,Origin,User-Agent,DNT,Cache-Control,X-Mx-ReqToken,Keep-Alive,X-Requested-With,If-Modified-Since';
+
+        # build entire response to the preflight request
+        # no body in this response
+        add_header 'Content-Length' 0;
+        # (should not be necessary, but included for non-conforming browsers)
+        add_header 'Content-Type' 'text/plain charset=UTF-8';
+        # indicate successful return with no content
+        return 204;
+    }
+    # --PUT YOUR REGULAR NGINX CODE HERE--
+}
+```
+
+Here is a Cross-Origin image configuration for Apache (see https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_enabled_image for full details):
+
+```
+<IfModule mod_setenvif.c>
+    <IfModule mod_headers.c>
+        <FilesMatch "\.(cur|gif|ico|jpe?g|png|svgz?|webp)$">
+            SetEnvIf Origin ":" IS_CORS
+            Header set Access-Control-Allow-Origin "*" env=IS_CORS
+        </FilesMatch>
+    </IfModule>
+</IfModule>
+```
 
 ## Disabling a plugin
 
