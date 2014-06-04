@@ -62,8 +62,10 @@ The following instructions detail how to install and configure the [IIPImage ser
     The shortcut to create the default configuration is:
 
         $ echo_supervisord_conf > /usr/local/etc/supervisord.conf
+
     We must replace the last line of the file (the `files` option of the `[include]` block) with the following:
-        files =/usr/local/etc/supervisor/conf.d/*.conf
+
+        files=/usr/local/etc/supervisor/conf.d/*.conf
 
     Now we need to configure IIPImage to work with supervisor, in `/usr/local/etc/supervisor/conf.d/iipserver.conf`:
 
