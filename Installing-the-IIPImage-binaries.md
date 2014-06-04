@@ -114,4 +114,4 @@ The following instructions detail how to install and configure the [IIPImage ser
         $ supervisord
         $ nginx
 
-In your browser, navigate to `http://localhost:8001`. You should now see the IIPImage splash page!
+In your browser, navigate to `http://localhost:8001/fcgi-bin/iipserver.fcgi`. You should now see the IIPImage splash page!
