@@ -10,7 +10,7 @@ The following instructions detail how to install and configure the [IIPImage ser
         $ mkdir -p sites-available
         $ touch sites-available/iipserver.conf
 
-Use your favorite text editor to insert the following into `iipserver.conf`:
+    Use your favorite text editor to insert the following into `iipserver.conf`:
 
         upstream iip {
             server unix:/var/run/supervisor/iipserver.sock fail_timeout=0;
@@ -54,21 +54,21 @@ Use your favorite text editor to insert the following into `iipserver.conf`:
 
         $ pip install supervisor
 
-If you do not have `pip` installed, first install it using `$ brew install pip`.
+    If you do not have `pip` installed, first install it using `$ brew install pip`.
 
-If running `$ supervisorctl` returns `command not found`, you may need to include `/usr/local/share/python` in your `$PATH`.
+    If running `$ supervisorctl` returns `command not found`, you may need to include `/usr/local/share/python` in your `$PATH`.
 
 6. To configure supervisor, we'll be using the default configuration file.
 The shortcut to create the default configuration is:
 
         $ echo_supervisord_conf > /usr/local/etc/supervisord.conf
 
-Now we need to configure IIPImage to work with supervisor, in `/usr/local/etc/supervisor/conf.d/iipserver.conf`:
+    Now we need to configure IIPImage to work with supervisor, in `/usr/local/etc/supervisor/conf.d/iipserver.conf`:
 
         $ mkdir -p /usr/local/etc/supervisor/conf.d
         $ touch /usr/local/etc/supervisor/conf.d/iipserver.conf
 
-In iipserver.conf, insert the following, replacing `YOURUSERNAMEHERE` with your short username:
+    In iipserver.conf, insert the following, replacing `YOURUSERNAMEHERE` with your short username:
 
         [fcgi-program:iipserver]
         command=/usr/local/share/iipimage/iipsrv.fcgi
@@ -87,7 +87,7 @@ In iipserver.conf, insert the following, replacing `YOURUSERNAMEHERE` with your 
 
         $ install_name_tool -change /usr/lib/libfcgi.0.dylib /usr/local/lib/libfcgi.0.dylib iipsrv.fcgi
 
-To test that this worked, we can do
+    To test that this worked, we can do
 
         otool -L iipsrv.fcgi
 
