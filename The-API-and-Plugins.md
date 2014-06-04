@@ -23,91 +23,17 @@ There are security features built into modern browsers that prevent image data f
 There are a few options for serving image data to a `<canvas>` from another server:
 * The best solution is to configure your webserver to send `Access-Control-Allow-Origin` along with HTTP headers. For further details, see http://en.wikipedia.org/wiki/Cross-origin_resource_sharing and http://enable-cors.org/
 
-For the nginx webserver, a configuration that would allow you to use the canvas plugin cross-origin looks like this (taken from http://enable-cors.org/server_nginx.html):
+For the nginx webserver, a configuration block that would allow you to use the canvas plugin cross-origin with IIPImage looks like this (source: https://gist.github.com/michiel/1064640):
 
 ```
-location / {
-
-    # if the request included an Origin: header with an origin on the whitelist,
-    # then it is some kind of CORS request.
-
-    # specifically, this example allow CORS requests from
-    #  scheme    : http or https
-    #  authority : any authority ending in ".mckinsey.com"
-    #  port      : nothing, or :
-    if ($http_origin ~* (https?://[^/]*\.mckinsey\.com(:[0-9]+)?)) {
-        set $cors "true";
-    }
-
-    # OPTIONS indicates a CORS pre-flight request
-    if ($request_method = 'OPTIONS') {
-        set $cors "${cors}options";  
-    }
-
-    # non-OPTIONS indicates a normal CORS request
-    if ($request_method = 'GET') {
-        set $cors "${cors}get";  
-    }
-    if ($request_method = 'POST') {
-        set $cors "${cors}post";
-    }
-
-    # if it's a GET or POST, set the standard CORS responses header
-    if ($cors = "trueget") {
-        # Tells the browser this origin may make cross-origin requests
-        # (Here, we echo the requesting origin, which matched the whitelist.)
-        add_header 'Access-Control-Allow-Origin' "$http_origin";
-        # Tells the browser it may show the response, when XmlHttpRequest.withCredentials=true.
-        add_header 'Access-Control-Allow-Credentials' 'true';
-        # # Tell the browser which response headers the JS can see, besides the "simple response headers"
-        # add_header 'Access-Control-Expose-Headers' 'myresponseheader';
-    }
-
-    if ($cors = "truepost") {
-        # Tells the browser this origin may make cross-origin requests
-        # (Here, we echo the requesting origin, which matched the whitelist.)
-        add_header 'Access-Control-Allow-Origin' "$http_origin";
-        # Tells the browser it may show the response, when XmlHttpRequest.withCredentials=true.
-        add_header 'Access-Control-Allow-Credentials' 'true';
-        # # Tell the browser which response headers the JS can see, besides the "simple response headers"
-        # add_header 'Access-Control-Expose-Headers' 'myresponseheader';
-    }
-
-    # if it's OPTIONS, then it's a CORS preflight request so respond immediately with no response body
-    if ($cors = "trueoptions") {
-        # Tells the browser this origin may make cross-origin requests
-        # (Here, we echo the requesting origin, which matched the whitelist.)
-        add_header 'Access-Control-Allow-Origin' "$http_origin";
-        # in a preflight response, tells browser the subsequent actual request can include user credentials (e.g., cookies)
-        add_header 'Access-Control-Allow-Credentials' 'true';
-
-        #
-        # Return special preflight info
-        #
-        
-        # Tell browser to cache this pre-flight info for 20 days
-        add_header 'Access-Control-Max-Age' 1728000;
-
-        # Tell browser we respond to GET,POST,OPTIONS in normal CORS requests.
-
-        # We should only need this header for non-simple requests
-        # methods (e.g., DELETE), or custom request methods (e.g., XMODIFY)
-        add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
-        
-        # Tell browser we accept these headers in the actual request
-        # 
-
-        add_header 'Access-Control-Allow-Headers' 'Authorization,Content-Type,Accept,Origin,User-Agent,DNT,Cache-Control,X-Mx-ReqToken,Keep-Alive,X-Requested-With,If-Modified-Since';
-
-        # build entire response to the preflight request
-        # no body in this response
-        add_header 'Content-Length' 0;
-        # (should not be necessary, but included for non-conforming browsers)
-        add_header 'Content-Type' 'text/plain charset=UTF-8';
-        # indicate successful return with no content
-        return 204;
-    }
-    # --PUT YOUR REGULAR NGINX CODE HERE--
+location /fcgi-bin/iipserver.fcgi {
+    fastcgi_pass    iip;
+    fastcgi_param   PATH_INFO $fastcgi_script_name;
+    fastcgi_param   REQUEST_METHOD $request_method;
+    fastcgi_param   QUERY_STRING $query_string;
+    fastcgi_param   CONTENT_TYPE $content_type;
+    fastcgi_param   CONTENT_LENGTH $content_length;
+    add_header 'Access-Control-Allow-Origin' '*';
 }
 ```
 
