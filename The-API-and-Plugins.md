@@ -23,7 +23,7 @@ There are security features built into modern browsers that prevent image data f
 There are a few options for serving image data to a `<canvas>` from another server:
 * The best solution is to configure your webserver to send `Access-Control-Allow-Origin` along with HTTP headers. For further details, see http://en.wikipedia.org/wiki/Cross-origin_resource_sharing and http://enable-cors.org/
 
-For the nginx webserver, a configuration block that would allow you to use the canvas plugin cross-origin with IIPImage looks like this (source: https://gist.github.com/michiel/1064640):
+For the nginx webserver, a configuration block that would allow you to use the canvas plugin cross-origin with IIPImage looks like this (notice the `add_header` line) (source: https://gist.github.com/michiel/1064640):
 
 ```
 location /fcgi-bin/iipserver.fcgi {
