@@ -2,11 +2,17 @@ The following instructions detail how to install and configure the [IIPImage ser
 
 This guide assumes you have [Homebrew](http://brew.sh/) installed.
 
-1. Install nginx using your package manager.
+1. Install nginx and fcgi using your package manager.
 
-        $ brew install nginx
+        $ brew install nginx fcgi
 
-2. Make a file called `iipserver.conf` in the `sites-available` directory within your nginx configuration directory. The default nginx configuration directory when installed with Homebrew is `/usr/local/etc/nginx`.
+2. Download the IIPImage JPEG2000 binaries and move `iipsrv.fcgi` into a location where it can be accessed by supervisor. First download `iipsrv-0.9.9-j2k-OSX.zip` from https://code.google.com/p/oldmapsonline/downloads/list. Then:
+
+        $ cd ~/Downloads/iipsrv-0.9.9-j2k-OSX # cd to the location where you downloaded the binaries
+        $ mkdir -p /usr/local/share/iipimage
+        $ cp iipsrv.fcgi /usr/local/share/iipimage
+
+3. Make a file called `iipserver.conf` in the `sites-available` directory within your nginx configuration directory. The default nginx configuration directory when installed with Homebrew is `/usr/local/etc/nginx`.
 
         $ cd /usr/local/etc/nginx
         $ mkdir -p sites-available
@@ -15,7 +21,7 @@ This guide assumes you have [Homebrew](http://brew.sh/) installed.
     Use your favorite text editor to insert the following into `iipserver.conf`:
 
         upstream iip {
-            server unix:/var/run/supervisor/iipserver.sock fail_timeout=0;
+            server unix:/tmp/iipserver.sock fail_timeout=0;
         }
         server {
             listen         8001;
@@ -78,18 +84,14 @@ This guide assumes you have [Homebrew](http://brew.sh/) installed.
 
         [fcgi-program:iipserver]
         command=/usr/local/share/iipimage/iipsrv.fcgi
-        socket=unix:///var/run/supervisor/iipserver.sock
+        socket=unix:///tmp/iipserver.sock
         user=YOURUSERNAMEHERE
         autostart=true
         autorestart=unexpected
         redirect_stderr=true
         redirect_stdout=true
 
-7. We must install fcgi.
-
-        $ brew install fcgi
-
-8. Because the binaries point to libraries that are not in their default location, issue the following command to point IIPImage at the fcgi library on our system:
+7. Because the IIPImage binaries point to libraries that are not in their default location, issue the following command to point IIPImage at the fcgi library on our system:
 
         $ install_name_tool -change /usr/lib/libfcgi.0.dylib /usr/local/lib/libfcgi.0.dylib iipsrv.fcgi
 
@@ -97,21 +99,7 @@ This guide assumes you have [Homebrew](http://brew.sh/) installed.
 
         otool -L iipsrv.fcgi
 
-9. We must download the IIPImage JPEG2000 binaries and move `iipsrv.fcgi` into a location where it can be accessed by supervisor. First download `iipsrv-0.9.9-j2k-OSX.zip` from https://code.google.com/p/oldmapsonline/downloads/list. Then:
-
-        $ cd ~/Downloads/iipsrv-0.9.9-j2k-OSX # cd to the location where you downloaded the binaries
-        $ mkdir -p /usr/local/share/iipimage
-        $ cp iipsrv.fcgi /usr/local/share/iipimage
-
-10. We must make a socket to enable supervisor to run.
-
-        $ sudo mkdir -p /var/run/supervisor
-        $ sudo touch /var/run/supervisor/iipserver.sock
-        $ sudo chmod +x /var/run/supervisor/iipserver.sock
-        $ sudo chown YOURUSERNAME /var/run/supervisor/iipserver.sock
-        $ sudo chown YOURUSERNAME /var/run/supervisor/
-
-11. We can finally run our services!
+8. We can now run our services!
 
         $ supervisord
         $ nginx
