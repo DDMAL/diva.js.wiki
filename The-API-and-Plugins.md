@@ -76,15 +76,15 @@ If you're compiling the CSS from the LESS files, delete the `[pluginname].less` 
 
 **The Javascript**
 
-If you're using the minified version, it's recommended that you re-minify from the source files rather than modifying `diva.min.js` directly. Simply exclude the relevant `source/js/plugins/pluginname.js` file from the compilation command, or, if you're using the `minify` command in the provided fabfile, just delete the Javascript file for the plugin.
+If you're using the minified version, it's recommended that you re-minify from the source files rather than modifying `diva.min.js` directly. Simply exclude the relevant `source/js/plugins/pluginname.js` file from the compilation command, or, if you're using the `minify` command of `build.sh`, just delete the Javascript file for the plugin.
 
 **Images**
 
 The plugin icon should be found in `build/img/plugins/pluginname.png`, which can be safely deleted if you wish to remove that plugin. If the plugin comes with other images, they will be found under the `build/img/plugins/pluginname/` directory. The default plugins don't make use of any other images.
 
-# Writing your own plugin
+# Tutorial: Writing your own plugin
 
-Tutorial on how to write your own plugin. Based on a simple "info" plugin. This plugin is left as a tutorial instead of being included in the codebase because it's highly dependent on what is being served etc (depends on the needs of the user).
+For this tutorial, we will write a simple "info" plugin. This plugin is left as a tutorial instead of being included in the codebase because it's highly dependent on what is being served, etc. (depends on the needs of the user).
 
 ## The Javascript
 
