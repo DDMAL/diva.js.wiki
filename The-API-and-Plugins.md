@@ -200,7 +200,7 @@ Then, we add this line to `source/css/imports.less`, to the end of the file:
 @import "plugins/info.less";
 ```
 
-Then we would simply need to compile the LESS (`lessc source/css/imports.less > build/css/diva.css`, with the optional `-x` flag for minifying, or just `fab less` if fabric is installed). One of the benefits of writing in LESS rather than CSS is that you can use any of the mixins and variables defined for other components of Diva (the `.pretty-shadow` mixin used above is one example).
+Then we would simply need to compile the LESS (`lessc source/css/imports.less > build/css/diva.css`, with the optional `-x` flag for minifying, or just `./build.sh less` using the build script). One of the benefits of writing in LESS rather than CSS is that you can use any of the mixins and variables defined for other components of Diva (the `.pretty-shadow` mixin used above is one example).
 
 ## The images
 
