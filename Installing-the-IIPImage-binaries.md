@@ -99,4 +99,11 @@ To test that this worked, we can do
 otool -L iipsrv.fcgi
 ```
 
-9. 
+9. We must download the IIPImage JPEG2000 binaries and move `iipsrv.fcgi` into a location where it can be accessed by supervisor. First download `iipsrv-0.9.9-j2k-OSX.zip` from https://code.google.com/p/oldmapsonline/downloads/list. Then:
+```
+$ cd ~/Downloads/iipsrv-0.9.9-j2k-OSX # cd to the location where you downloaded the binaries
+$ mkdir -p /usr/local/share/iipimage
+$ cp iipsrv.fcgi /usr/local/share/iipimage
+```
+
+10.
