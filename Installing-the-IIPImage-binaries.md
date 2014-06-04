@@ -30,10 +30,10 @@ The following instructions detail how to install and configure the [IIPImage ser
             }
         }
 
-3. We now must create a symbolic link to this file from the sites-enabled directory:
+3. We now must create a symbolic link to this file from the sites-enabled directory (using an absolute path for the link target is important!):
 
         $ mkdir sites-enabled
-        $ ln -s sites-available/iipserver.conf /usr/local/etc/nginx/sites-enabled/iipserver.conf
+        $ ln -s /usr/local/etc/nginx/sites-available/iipserver.conf /usr/local/etc/nginx/sites-enabled/iipserver.conf
 
 
 4. Now edit the main nginx configuration file at `/usr/local/etc/nginx` and insert the following (the important bit being the inclusion of the sites-enabled directory):
