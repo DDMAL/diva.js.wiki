@@ -53,7 +53,7 @@ http {
 }
 ```
 
-5. We'll be using [Supervisor](http://supervisord.org/) to manage nginx. To install Supervisor, run
+5. We'll be using [Supervisor](http://supervisord.org/) to manage IIPImage. To install Supervisor, run
 ```
 $ pip install supervisor
 ```
@@ -110,6 +110,15 @@ $ cp iipsrv.fcgi /usr/local/share/iipimage
 ```
 $ sudo mkdir -p /var/run/supervisor
 $ sudo touch /var/run/supervisor/iipserver.sock
+$ sudo chmod +x /var/run/supervisor/iipserver.sock
+$ sudo chown YOURUSERNAME /var/run/supervisor/iipserver.sock
+$ sudo chown YOURUSERNAME /var/run/supervisor/
 ```
 
-11. 
+11. Run our services.
+```
+$ supervisord
+$ nginx
+```
+
+In your browser, navigate to `http://localhost:8001`. You should now see the IIPImage splash page!
