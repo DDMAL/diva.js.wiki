@@ -1,4 +1,4 @@
-The following instructions detail how to install and configure the [IIPImage server binaries](http://sourceforge.net/projects/iipimage/files/IIP%20Server/iipsrv-0.9.9/) as an fcgi module with the [nginx](http://wiki.nginx.org/) under Mac OS X 10.9. This guide assumes you have [Homebrew](http://brew.sh/) installed.
+The following instructions detail how to install and configure the [IIPImage server binaries](http://sourceforge.net/projects/iipimage/files/IIP%20Server/iipsrv-0.9.9/) as an fcgi module with [nginx](http://wiki.nginx.org/) under Mac OS X 10.9. This guide assumes you have [Homebrew](http://brew.sh/) installed.
 
 1. Install nginx.
 ```
@@ -19,7 +19,7 @@ upstream iip {
 server {
     listen         8001;
     server_name  localhost;
-    root /html/;
+    root /usr/local/var/www;
     location /fcgi-bin/iipserver.fcgi {
         fastcgi_pass    iip;
         fastcgi_param   PATH_INFO $fastcgi_script_name;
