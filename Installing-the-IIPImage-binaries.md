@@ -1,16 +1,18 @@
 The following instructions detail how to install and configure the [IIPImage server binary](http://sourceforge.net/projects/iipimage/files/IIP%20Server/iipsrv-0.9.9/) as an fcgi module with [nginx](http://wiki.nginx.org/) under Mac OS X 10.9. Even if you are not using OS X, included below are useful default configurations for getting IIPImage up and running with nginx.
 
-This guide assumes you have [Homebrew](http://brew.sh/) installed.
+This guide assumes you have the [Homebrew package manager](http://brew.sh/) installed.
 
 1. Install nginx and fcgi using your package manager.
 
         $ brew install nginx fcgi
 
-2. Download the IIPImage JPEG2000 binaries and move `iipsrv.fcgi` into a location where it can be accessed by supervisor. First download `iipsrv-0.9.9-j2k-OSX.zip` from https://code.google.com/p/oldmapsonline/downloads/list. Then:
+2. We will now download the IIPImage JPEG2000 binaries appropriate for our operating system and move `iipsrv.fcgi` into an easily accessible location.
 
-        $ cd ~/Downloads/iipsrv-0.9.9-j2k-OSX # cd to the location where you downloaded the binaries
+    First download and unzip `iipsrv-0.9.9-j2k-OSX.zip` from https://code.google.com/p/oldmapsonline/downloads/list. Then:
+
+        $ cd ~/Downloads/iipsrv-0.9.9-j2k-OSX # cd to the location where you downloaded and unzipped the binaries
         $ mkdir -p /usr/local/share/iipimage
-        $ cp iipsrv.fcgi /usr/local/share/iipimage
+        $ cp iipsrv.fcgi /usr/local/share/iipimage/
 
 3. Make a file called `iipserver.conf` in the `sites-available` directory within your nginx configuration directory. The default nginx configuration directory when installed with Homebrew is `/usr/local/etc/nginx`.
 
@@ -38,13 +40,12 @@ This guide assumes you have [Homebrew](http://brew.sh/) installed.
             }
         }
 
-3. We now must create a symbolic link to this file from the sites-enabled directory (using an absolute path for the link target is important!):
+3. We now must create a symbolic link to our `iipserver.conf` from the sites-enabled directory (using an absolute path for the link target is important!):
 
         $ mkdir sites-enabled
         $ ln -s /usr/local/etc/nginx/sites-available/iipserver.conf /usr/local/etc/nginx/sites-enabled/iipserver.conf
 
-
-4. Now edit the main nginx configuration file at `/usr/local/etc/nginx` and insert the following (the important bit being the inclusion of the sites-enabled directory):
+4. Now edit the main nginx configuration file at `/usr/local/etc/nginx` and insert the following (the important bit being the inclusion of the `sites-enabled` directory):
 
         worker_processes  1;
         events {
@@ -64,7 +65,7 @@ This guide assumes you have [Homebrew](http://brew.sh/) installed.
 
     If you do not have `pip` installed, first install it using `$ brew install pip`.
 
-    If running `$ supervisorctl` returns `command not found`, you may need to include `/usr/local/share/python` in your `$PATH`.
+    (If running `$ supervisorctl` returns `command not found`, you may need to include `/usr/local/share/python` in your `$PATH`.)
 
 6. To configure supervisor, we'll be using the default configuration file.
     The shortcut to create the default configuration is:
@@ -80,7 +81,7 @@ This guide assumes you have [Homebrew](http://brew.sh/) installed.
         $ mkdir -p /usr/local/etc/supervisor/conf.d
         $ touch /usr/local/etc/supervisor/conf.d/iipserver.conf
 
-    In iipserver.conf, insert the following, replacing `YOURUSERNAMEHERE` with your short username:
+    In `iipserver.conf`, insert the following, replacing `YOURUSERNAMEHERE` with your short username:
 
         [fcgi-program:iipserver]
         command=/usr/local/share/iipimage/iipsrv.fcgi
@@ -104,4 +105,4 @@ This guide assumes you have [Homebrew](http://brew.sh/) installed.
         $ supervisord
         $ nginx
 
-In your browser, navigate to `http://localhost:8001/fcgi-bin/iipserver.fcgi`. You should now see the IIPImage splash page!
+In your browser, navigate to `http://localhost:8001/fcgi-bin/iipserver.fcgi`. You should now see the IIPImage splash page, indicating that the IIPImage server has been successfully installed and configured!
