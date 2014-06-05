@@ -2,6 +2,13 @@ The following instructions detail how to install and configure the [IIPImage ser
 
 This guide assumes you have the [Homebrew package manager](http://brew.sh/) installed.
 
+<table><tr><td>
+<h5>Contents</h5>
+<ol>
+<li><a href="#installing-iipimage-with-nginx">Installing IIPImage with NginX</a></li>
+<li><a href="#installing-iipimage-with-apache">Installing IIPImage with Apache</a></li>
+</td></tr></table>
+
 ## Installing IIPImage with NginX
 
 1. Install nginx and fcgi using your package manager.
