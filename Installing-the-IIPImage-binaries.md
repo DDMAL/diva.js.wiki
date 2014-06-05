@@ -111,9 +111,9 @@ In your browser, navigate to `http://localhost:8001/fcgi-bin/iipserver.fcgi`. Yo
 
 ## Installing IIPImage with Apache
 
-1. Install Apache using your package manager.
+1. Install `mod_fcgi` using your package manager.
         
-        $ brew install httpd
+        $ brew install mod_fcgi
 
 2. We will now download the IIPImage JPEG2000 binaries appropriate for our operating system and move `iipsrv.fcgi` into an easily accessible location.
 
@@ -123,15 +123,15 @@ In your browser, navigate to `http://localhost:8001/fcgi-bin/iipserver.fcgi`. Yo
         $ mkdir -p /usr/local/share/iipimage
         $ cp iipsrv.fcgi /usr/local/share/iipimage/
 
-3. We will now configure Apache to talk to IIPImage. When installed with `brew`, the default location for the main configuration file is `/usr/local/etc/apache2`.
+3. We will now configure Apache to talk to IIPImage. The default location for the main configuration file is `/etc/apache2/httpd.conf`.
 
-        $ cd /usr/local/etc/apache2
+    Use your favorite text editor to open `/etc/apache2/httpd.conf`.
 
-    Use your favorite text editor to open `httpd.conf` in this directory. We will make the following modifications:
+    First, we'll include mod_fcgi into our Apache configuration. You should see a whole lot of `LoadModule` lines around line 55 of your config file. At the end of the block of `LoadModule` lines, insert the following (being sure that the path to `mod_fastcgi.so` as installed by the package manager is valid):
 
-    Configure the server to listen on port 8001 by removing `Listen 80` and adding `Listen 8001` on line 41.
+        LoadModule fastcgi_module /usr/local/Cellar/mod_fastcgi/2.4.6/libexec/mod_fastcgi.so
 
-    Insert the following block below the default `<Directory />` block (line 190):
+    Now, to configure Apache with IIPImage, insert the following block below the default `<Directory />` block:
 
         <Directory "/usr/local/share/iipimage">
         AllowOverride None
@@ -150,7 +150,8 @@ In your browser, navigate to `http://localhost:8001/fcgi-bin/iipserver.fcgi`. Yo
         -initial-env MAX_IMAGE_CACHE_SIZE=10 \
         -initial-env MAX_CVT=3000
 
-    *Issue: `brew unlink httpd && brew link --overwrite httpd` is not overwriting default Apple install of Apache. Had to manually rename `/usr/sbin/apache[ctl]` to something else to get them out of the way.*
-    *Possible solution: modify $PATH to put `/usr/local/sbin` first?*
-
 4. Now we will start Apache.
+
+        $ sudo apachectl start
+
+5. 
