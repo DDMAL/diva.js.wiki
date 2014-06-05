@@ -10,9 +10,9 @@ This guide assumes you have the [Homebrew package manager](http://brew.sh/) inst
 
 2. We will now download the IIPImage JPEG2000 binaries appropriate for our operating system and move `iipsrv.fcgi` into an easily accessible location.
 
-    First download and unzip `iipsrv-0.9.9-j2k-OSX.zip` from https://code.google.com/p/oldmapsonline/downloads/list. Then:
+    First download and unzip `iipsrv-0.9.9-j2k-OSX.zip` from https://code.google.com/p/oldmapsonline/downloads/list. Then `cd` to where you unzipped the images:
 
-        $ cd ~/Downloads/iipsrv-0.9.9-j2k-OSX # cd to the location where you downloaded and unzipped the binaries
+        $ cd ~/Downloads/iipsrv-0.9.9-j2k-OSX
         $ mkdir -p /usr/local/share/iipimage
         $ cp iipsrv.fcgi /usr/local/share/iipimage/
 
