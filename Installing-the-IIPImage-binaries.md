@@ -127,11 +127,12 @@ In your browser, navigate to `http://localhost:8001/fcgi-bin/iipserver.fcgi`. Yo
 
         $ cd /usr/local/etc/apache2
 
-Use your favorite text editor to open `httpd.conf` in this directory. We will make the following modifications:
+    Use your favorite text editor to open `httpd.conf` in this directory. We will make the following modifications:
 
-Configure the server to listen on port 8001 by removing `Listen 80` and adding `Listen 8001` on line 41.
+    Configure the server to listen on port 8001 by removing `Listen 80` and adding `Listen 8001` on line 41.
 
-Insert the following block below the default `<Directory />` block (line 190):
+    Insert the following block below the default `<Directory />` block (line 190):
+
         <Directory "/usr/local/share/iipimage">
         AllowOverride None
         Options None
@@ -149,3 +150,7 @@ Insert the following block below the default `<Directory />` block (line 190):
         -initial-env MAX_IMAGE_CACHE_SIZE=10 \
         -initial-env MAX_CVT=3000
 
+    *Issue: `brew unlink httpd && brew link --overwrite httpd` is not overwriting default Apple install of Apache. Had to manually rename `/usr/sbin/apache[ctl]` to something else to get them out of the way.*
+    *Possible solution: modify $PATH to put `/usr/local/sbin` first?*
+
+4. Now we will start Apache.
