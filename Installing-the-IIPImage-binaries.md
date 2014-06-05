@@ -120,10 +120,10 @@ In your browser, navigate to `http://localhost:8001/fcgi-bin/iipserver.fcgi`. Yo
     First download and unzip `iipsrv-0.9.9-j2k-OSX.zip` from https://code.google.com/p/oldmapsonline/downloads/list. Then:
 
         $ cd ~/Downloads/iipsrv-0.9.9-j2k-OSX # cd to the location where you downloaded and unzipped the binaries
-        $ mkdir -p /usr/local/share/iipimage
-        $ cp iipsrv.fcgi /usr/local/share/iipimage/
+        $ sudo mkdir -p /Library/WebServer/Documents/fcgi-bin/
+        $ sudo cp iipsrv.fcgi /Library/WebServer/Documents/fcgi-bin/
 
-3. We will now configure Apache to talk to IIPImage. The default location for the main configuration file is `/etc/apache2/httpd.conf`.
+3. We will now configure Apache to talk to IIPImage. The default location for the main configuration file under OS X's Apache installation is `/etc/apache2/httpd.conf`.
 
     Use your favorite text editor to open `/etc/apache2/httpd.conf`.
 
@@ -133,14 +133,15 @@ In your browser, navigate to `http://localhost:8001/fcgi-bin/iipserver.fcgi`. Yo
 
     Now, to configure Apache with IIPImage, insert the following block below the default `<Directory />` block:
 
-        <Directory "/usr/local/share/iipimage">
+        <Directory "/Library/WebServer/Documents/fcgi-bin">
         AllowOverride None
         Options None
         Order allow,deny
         Allow from all
+        Options +ExecCGI
         </Directory>
 
-        AddHandler fastcgi-script fcg fcgi fpl
+        AddHandler fastcgi-script .fcg .fcgi .fpl
 
         # Initialise the FCGI server - set some default values
         FastCgiServer /usr/local/share/iipimage/iipsrv.fcgi \
@@ -150,16 +151,23 @@ In your browser, navigate to `http://localhost:8001/fcgi-bin/iipserver.fcgi`. Yo
         -initial-env MAX_IMAGE_CACHE_SIZE=10 \
         -initial-env MAX_CVT=3000
 
+    Finally, we'll be changing the port that Apache will listen on. This is optional. Replace `Listen 80` towards the top of the file with your chosen port. We'll be using port `8001`.
+
+        Listen 8001
+
 4. Because the IIPImage binaries point to libraries that are not in their default location, issue the following command to point IIPImage at the fcgi library on our system:
 
+        $ cd 
         $ install_name_tool -change /usr/lib/libfcgi.0.dylib /usr/local/lib/libfcgi.0.dylib iipsrv.fcgi
 
     To test that this worked, we can do
 
-        otool -L iipsrv.fcgi
-
+        $ otool -L iipsrv.fcgi
 
 5. Now we will start Apache.
 
         $ sudo apachectl start
 
+    If you navigate your browser to `localhost:8001` (or just `localhost` if you did not change the listen port), you should now see the IIPImage initialization page. IIPImage is ready to go!
+
+![IIPImage Setup Finished!](http://i.imgur.com/fSmfQLr.png)
