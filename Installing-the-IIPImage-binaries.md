@@ -1,8 +1,8 @@
 The following instructions detail how to install and configure the [IIPImage server binary](http://sourceforge.net/projects/iipimage/files/IIP%20Server/iipsrv-0.9.9/) as an fcgi module with either [nginx](http://wiki.nginx.org/) or the popular [Apache](http://httpd.apache.org/) webserver under Mac OS X 10.9. Even if you are not using OS X, included below are useful default configurations for getting IIPImage up and running with nginx.
 
-## Installing IIPImage with NginX
-
 This guide assumes you have the [Homebrew package manager](http://brew.sh/) installed.
+
+## Installing IIPImage with NginX
 
 1. Install nginx and fcgi using your package manager.
 
@@ -110,3 +110,42 @@ This guide assumes you have the [Homebrew package manager](http://brew.sh/) inst
 In your browser, navigate to `http://localhost:8001/fcgi-bin/iipserver.fcgi`. You should now see the IIPImage splash page, indicating that the IIPImage server has been successfully installed and configured!
 
 ## Installing IIPImage with Apache
+
+1. Install Apache using your package manager.
+        
+        $ brew install httpd
+
+2. We will now download the IIPImage JPEG2000 binaries appropriate for our operating system and move `iipsrv.fcgi` into an easily accessible location.
+
+    First download and unzip `iipsrv-0.9.9-j2k-OSX.zip` from https://code.google.com/p/oldmapsonline/downloads/list. Then:
+
+        $ cd ~/Downloads/iipsrv-0.9.9-j2k-OSX # cd to the location where you downloaded and unzipped the binaries
+        $ mkdir -p /usr/local/share/iipimage
+        $ cp iipsrv.fcgi /usr/local/share/iipimage/
+
+3. We will now configure Apache to talk to IIPImage. When installed with `brew`, the default location for the main configuration file is `/usr/local/etc/apache2`.
+
+        $ cd /usr/local/etc/apache2
+
+Use your favorite text editor to open `httpd.conf` in this directory. We will make the following modifications:
+
+Configure the server to listen on port 8001 by removing `Listen 80` and adding `Listen 8001` on line 41.
+
+Insert the following block below the default `<Directory />` block (line 190):
+        <Directory "/usr/local/share/iipimage">
+        AllowOverride None
+        Options None
+        Order allow,deny
+        Allow from all
+        </Directory>
+
+        AddHandler fastcgi-script fcg fcgi fpl
+
+        # Initialise the FCGI server - set some default values
+        FastCgiServer /usr/local/share/iipimage/iipsrv.fcgi \
+        -initial-env LOGFILE=/tmp/iipsrv.log \
+        -initial-env VERBOSITY=2 \
+        -initial-env JPEG_QUALITY=50 \
+        -initial-env MAX_IMAGE_CACHE_SIZE=10 \
+        -initial-env MAX_CVT=3000
+
