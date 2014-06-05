@@ -150,8 +150,16 @@ In your browser, navigate to `http://localhost:8001/fcgi-bin/iipserver.fcgi`. Yo
         -initial-env MAX_IMAGE_CACHE_SIZE=10 \
         -initial-env MAX_CVT=3000
 
-4. Now we will start Apache.
+4. Because the IIPImage binaries point to libraries that are not in their default location, issue the following command to point IIPImage at the fcgi library on our system:
+
+        $ install_name_tool -change /usr/lib/libfcgi.0.dylib /usr/local/lib/libfcgi.0.dylib iipsrv.fcgi
+
+    To test that this worked, we can do
+
+        otool -L iipsrv.fcgi
+
+
+5. Now we will start Apache.
 
         $ sudo apachectl start
 
-5. 
