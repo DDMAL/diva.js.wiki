@@ -117,9 +117,9 @@ In your browser, navigate to `http://localhost:8001/fcgi-bin/iipserver.fcgi`. Yo
 
 2. We will now download the IIPImage JPEG2000 binaries appropriate for our operating system and move `iipsrv.fcgi` into an easily accessible location.
 
-    First download and unzip `iipsrv-0.9.9-j2k-OSX.zip` from https://code.google.com/p/oldmapsonline/downloads/list. Then:
+    First download and unzip `iipsrv-0.9.9-j2k-OSX.zip` from https://code.google.com/p/oldmapsonline/downloads/list. Then cd to the location where you downloaded and unzipped the binaries:
 
-        $ cd ~/Downloads/iipsrv-0.9.9-j2k-OSX # cd to the location where you downloaded and unzipped the binaries
+        $ cd ~/Downloads/iipsrv-0.9.9-j2k-OSX
         $ sudo mkdir -p /Library/WebServer/Documents/fcgi-bin/
         $ sudo cp iipsrv.fcgi /Library/WebServer/Documents/fcgi-bin/
 
