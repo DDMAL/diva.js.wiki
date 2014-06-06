@@ -120,7 +120,8 @@ In your browser, navigate to `http://localhost:8001/fcgi-bin/iipserver.fcgi`. Yo
 
 1. Install `mod_fcgi` using your package manager.
         
-        $ brew install mod_fcgi
+        $ brew tap homebrew/apache
+        $ brew install mod_fastcgi
 
 2. We will now download the IIPImage JPEG2000 binaries appropriate for our operating system and move `iipsrv.fcgi` into an easily accessible location.
 
