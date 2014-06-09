@@ -66,19 +66,38 @@ Fires when Diva switches in and out of Grid view. Passes a boolean that is true 
 #### VisiblePageDidChange [pageIndex, filename]
 Fires when the page considered "visible" by Diva changes. The visible page is that which takes up most of the document viewer. For example, if the user is scrolled to page 9 and it fills up 1/4 of the viewport, and page 10 fills up 3/4 of the viewport, page 10 is the visible page. This event passes the visible page and its filename to subscribed functions.
 
-#### ZoomLevelDidChange [null]
-#### ViewerDidZoomIn [new zoom level]
-#### ViewerDidZoomOut [new zoom level]
-#### GridRowNumberDidChange [null]
+#### ZoomLevelDidChange [zoomLevel]
+Fires when the viewer has zoomed in or out. Passes the new zoom level to subscribers.
+
+#### ViewerDidZoomIn [zoomLevel]
+Fires when the viewer has zoomed in. Passes the new zoom level to subscribers.
+
+#### ViewerDidZoomOut [zoomLevel]
+Fires when the viewer has zoomed out. Passes the new zoom level to subscribers.
+
+#### GridRowNumberDidChange [currentRow]
+Fires when the grid row number changes. Passes the new row number to subscribers.
+
 #### ViewerDidScroll [settings.topScrollSoFar]
+Fires every time the viewer scrolls. This Event fires a lot, so if you don't want your subscribing function to fire every single time a scroll event occurs, you might want to wrap it in a Javascript [`setTimeout()`](https://developer.mozilla.org/en/docs/Web/API/window.setTimeout) call.
+Passes the current scroll position in pixels (measured from the top of the document) to subscribers.
+
 #### ViewerDidScrollUp  [settings.topScrollSoFar]
+Fires when the viewer has been scrolled up. Passes the current scroll position in pixels (measured from the top of the document) to subscribers.
+
 #### ViewerDidScrollDown [settings.topScrollSoFar]
+Fires when the viewer has been scrolled down. Passes the current scroll position in pixels (measured from the top of the document) to subscribers.
+
 #### ViewerDidJump [pageIndex]
+Fires when the "Go to Page" box has been used. Passes the index of the requested page to subscribers.
 
 ### plugins/highlight.js
 #### HighlightCompleted
 If the highlight plugin is loaded, this event fires when the highlight function has finished highlighting the current page. The highlight function is called every time the current page changes, regardless of whether there is anything to be highlighted on the current page (it is itself subscribed to the **PageWillLoad** event).
 
 ### plugins/canvas.js
-    CanvasViewDidHide
-    CanvasViewDidActivate
+#### CanvasViewDidHide
+If the canvas plugin is loaded, this event fires when the user closes Canvas view.
+
+#### CanvasViewDidActivate
+If the canvas plugin is loaded, this event fires when the user opens Canvas view.
