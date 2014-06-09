@@ -18,7 +18,7 @@
 </ol>
 </td></tr></table>
 
-Here you'll find instructions on how to set up the document viewer on your own server. It can then be easily integrated into an existing website.
+Here you'll find instructions on how to install and set up the document viewer on your own server. It can then be easily integrated into an existing website.
 
 
 ## What you'll need
