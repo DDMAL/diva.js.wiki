@@ -41,23 +41,33 @@ Then to unsubscribe from the same event:
 (For further reference, the core of Diva's Events subsystem is located in `utils.js` on line 700.)
 
 ## Core Events ##
-Here find a comprehensive list of Events that Diva publishes so far. Subscribe to these in your plugin, and/or fork `diva.js/develop` and add more! 
+These are the Events that Diva publishes so far. The arguments in brackets are passed to subscribed functions.<br />Subscribe to these in your plugin, and/or fork `diva.js/develop` and add more! 
 
-    DocumentDidLoad [settings.lastPageLoaded, fileName]
-    ViewerDidLoad [settings]
-    PageWillLoad [pageIndex, filename, pageSelector]
-    PageDidLoad [pageIndex, filename, pageSelector]
-    ModeDidSwitch [settings.inFullscreen]
-    ViewDidSwitch [settings.inGrid]
-    VisiblePageDidChange [pageToConsider, filename]
-    ZoomLevelDidChange [null]
-    ViewerDidZoomIn [z] (new zoom level)
-    ViewerDidZoomOut [z] (new zoom level)
-    GridRowNumberDidChange [null]
-    ViewerDidScroll [settings.topScrollSoFar]
-    ViewerDidScrollUp  [settings.topScrollSoFar]
-    ViewerDidScrollDown [settings.topScrollSoFar]
-    ViewerDidJump [pageIndex]
+#### DocumentDidLoad [firstPageIndex, fileName]
+Fires when the entire document has finished loading. Passes the page index and filename of the first page to subscribing functions.
+
+#### ViewerDidLoad [settings]
+Fires when the document viewer has finished loading. Passes the entire settings object to subscribed functions. Note that the settings object is also available from the diva instance by calling `$('#diva-wrapper').diva.getSettings();`.
+
+#### PageWillLoad [pageIndex, filename, pageSelector]
+Fires when Diva starts preparing the next page to load.
+As the next page is entering the Document Viewer Pane, Diva loads the necessary structures to display the page before loading the page itself. This event fires when a page container (a `div` in HTML) enters the DOM.
+Passes the page index, filename, and CSS selector of the `<div>` element of the page to be loaded.
+
+#### PageDidLoad [pageIndex, filename, pageSelector]
+Fires when a page has finished loading. Passes the page index, filename, and CSS selector of the `<div>` element of the page to be loaded. Subject to `settings.pageLoadTimeout` (Document view) or `settings.rowLoadTimeout` (Grid view), which wait for an interval to see if the user is scrolling past the current page or not.
+
+#### ModeDidSwitch [settings.inFullscreen]
+#### ViewDidSwitch [settings.inGrid]
+#### VisiblePageDidChange [pageToConsider, filename]
+#### ZoomLevelDidChange [null]
+#### ViewerDidZoomIn [new zoom level]
+#### ViewerDidZoomOut [new zoom level]
+#### GridRowNumberDidChange [null]
+#### ViewerDidScroll [settings.topScrollSoFar]
+#### ViewerDidScrollUp  [settings.topScrollSoFar]
+#### ViewerDidScrollDown [settings.topScrollSoFar]
+#### ViewerDidJump [pageIndex]
 
 ### plugins/highlight.js
 #### HighlightCompleted
