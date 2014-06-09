@@ -63,8 +63,8 @@ Fires when Diva switches in and out of fullscreen mode. Passes a boolean that is
 #### ViewDidSwitch [settings.inGrid]
 Fires when Diva switches in and out of Grid view. Passes a boolean that is true if the viewer is entering Grid view, and false if exiting Grid view.
 
-#### VisiblePageDidChange [pageToConsider, filename]
-
+#### VisiblePageDidChange [pageIndex, filename]
+Fires when the page considered "visible" by Diva changes. The visible page is that which takes up most of the document viewer. For example, if the user is scrolled to page 9 and it fills up 1/4 of the viewport, and page 10 fills up 3/4 of the viewport, page 10 is the visible page. This event passes the visible page and its filename to subscribed functions.
 
 #### ZoomLevelDidChange [null]
 #### ViewerDidZoomIn [new zoom level]
