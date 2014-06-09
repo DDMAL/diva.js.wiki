@@ -43,24 +43,25 @@ Then to unsubscribe from the same event:
 ## Core Events ##
 Here find a comprehensive list of Events that Diva publishes so far. Subscribe to these in your plugin, and/or fork `diva.js/develop` and add more! 
 
-    DocumentDidLoad
-    ViewerDidLoad
-    PageWillLoad
-    PageDidLoad
-    ModeDidSwitch
-    ViewDidSwitch
-    VisiblePageDidChange
-    ZoomLevelDidChange
-    ViewerDidZoomIn
-    ViewerDidZoomOut
-    GridRowNumberDidChange
-    ViewerDidScroll
-    ViewerDidScrollUp
-    ViewerDidScrollDown
-    ViewerDidJump
+    DocumentDidLoad [settings.lastPageLoaded, fileName]
+    ViewerDidLoad [settings]
+    PageWillLoad [pageIndex, filename, pageSelector]
+    PageDidLoad [pageIndex, filename, pageSelector]
+    ModeDidSwitch [settings.inFullscreen]
+    ViewDidSwitch [settings.inGrid]
+    VisiblePageDidChange [pageToConsider, filename]
+    ZoomLevelDidChange [null]
+    ViewerDidZoomIn [z] (new zoom level)
+    ViewerDidZoomOut [z] (new zoom level)
+    GridRowNumberDidChange [null]
+    ViewerDidScroll [settings.topScrollSoFar]
+    ViewerDidScrollUp  [settings.topScrollSoFar]
+    ViewerDidScrollDown [settings.topScrollSoFar]
+    ViewerDidJump [pageIndex]
 
 ### plugins/highlight.js
-    HighlightCompleted
+#### HighlightCompleted
+If the highlight plugin is loaded, this event fires when the highlight function has finished highlighting the current page. The highlight function is called every time the current page changes, regardless of whether there is anything to be highlighted on the current page (it is itself subscribed to the **PageWillLoad** event).
 
 ### plugins/canvas.js
     CanvasViewDidHide
