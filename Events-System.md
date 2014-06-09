@@ -58,8 +58,14 @@ Passes the page index, filename, and CSS selector of the `<div>` element of the 
 Fires when a page has finished loading. Passes the page index, filename, and CSS selector of the `<div>` element of the page to be loaded. Subject to `settings.pageLoadTimeout` (Document view) or `settings.rowLoadTimeout` (Grid view), which wait for an interval to see if the user is scrolling past the current page or not.
 
 #### ModeDidSwitch [settings.inFullscreen]
+Fires when Diva switches in and out of fullscreen mode. Passes a boolean that is true if the viewer is entering fullscreen mode, and false if exiting fullscreen mode.
+
 #### ViewDidSwitch [settings.inGrid]
+Fires when Diva switches in and out of Grid view. Passes a boolean that is true if the viewer is entering Grid view, and false if exiting Grid view.
+
 #### VisiblePageDidChange [pageToConsider, filename]
+
+
 #### ZoomLevelDidChange [null]
 #### ViewerDidZoomIn [new zoom level]
 #### ViewerDidZoomOut [new zoom level]
