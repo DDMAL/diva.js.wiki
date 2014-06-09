@@ -21,7 +21,7 @@ In our PageDidLoad example, we might want to call a function every time a page h
 
     diva.Events.subscribe("PageDidLoad", highlight)
 
-If the pageIndex, filename, and pageSelector were supplied in the `args` array, they will be passed to the `highlight` function.
+In the instance above, `highlight(pageIndex, filename, pageSelector)` will be called every time a page loads. This is because the PageDidLoad event publishes `[pageIndex, filename, pageSelector]`. For a list of default events and what they publish, see [Core Events](#core-events).
 
 `diva.Events.subscribe` returns a `handle` that we can use when unsubscribing from the Event.
 
