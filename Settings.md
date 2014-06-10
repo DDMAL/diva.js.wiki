@@ -627,7 +627,7 @@ The distance beyond the edge of the viewport to be counted as "within for the vi
 *   **Comment (in the code):** The initial zoom level (used to store the current zoom level)
 
 The initial zoom level. If the zoom slider has been enabled, then this is the value the zoom slider will show. If this value does not lie between [`settings.minZoomLevel`][27] and [`settings.maxZoomLevel`][16], then `settings.minZoomLevel` will be used for the initial zoom level.
-
+# Other Settings
 These are members of the `settings` object that can't be changed when initialising a viewer. They can, however, be changed in a callback function (i.e. [`settings.onReady`][28]) or from within a plugin.
 
 ### allTilesLoaded
