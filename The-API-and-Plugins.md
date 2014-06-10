@@ -206,6 +206,6 @@ Then we would simply need to compile the LESS (`lessc source/css/imports.less > 
 
 Save the page tool icon (the one that appears above each page) as `build/img/plugins/info.png`. It is suggested that the icon be approximately 20 by 20 pixels with a predominantly dark grey background (the default plugin icons use #424242).
 
-Here's an example of an info icon (feel free to use it for any purpose): ![Example info icon](http://i.imgur.com/Y9dEq.png)
+Here's an example of an info icon (feel free to use it for any purpose): ![Example info icon](img/info-icon.png)
 
 If other images are needed for this plugin, they should be placed in a directory called `info/` under `build/img/plugins`.
