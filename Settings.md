@@ -1010,44 +1010,43 @@ See [`settings.viewerXOffset`][42].
 * * *
 
  [1]: #other-settings
- [2]: #fixedPadding
- [3]: #other-settings-list
- [4]: #getItemTitle
+ [2]: #fixedpadding
+ [4]: #getitemtitle
  [5]: /using/plugins/#the-canvas-plugin
  [6]: /customising/configuring-plugins
  [7]: /using/plugin/#the-download-plugin
  [8]: #js-hash-parameters
  [9]: #MONKEY
  [10]: http://ddmal.music.mcgill.ca/diva/static/img/docs/jumping-to-a-page.png
- [11]: #adaptivePadding
+ [11]: #adaptivepadding
  [12]: http://ddmal.music.mcgill.ca/diva/static/img/docs/fixed-width-grid.png
  [13]: http://ddmal.music.mcgill.ca/diva/static/img/docs/fixed-height-grid.png
- [14]: #enableFilename
- [15]: #minPagesPerRow
- [16]: #maxZoomLevel
- [17]: #enableGotoPage
- [18]: #enableKeyScroll
- [19]: #onScrollUp
- [20]: #onScrollDown
- [21]: #onZoomIn
- [22]: #onZoomOut
- [23]: #pageLoadTimeout
+ [14]: #enablefilename
+ [15]: #minpagesperrow
+ [16]: #maxzoomlevel
+ [17]: #enablegotopage
+ [18]: #enablekeyscroll
+ [19]: #onscrollup
+ [20]: #onscrolldown
+ [21]: #onzoomin
+ [22]: #onzoomout
+ [23]: #pageloadtimeout
  [24]: http://ddmal.music.mcgill.ca/diva/static/img/docs/throbber.png
  [25]: http://api.jquery.com/fadein/
- [26]: #tileHeight
- [27]: #minZoomLevel
- [28]: #onReady
+ [26]: #tileheight
+ [27]: #minzoomlevel
+ [28]: #onready
  [29]: #user-configurable-settings-list
- [30]: #verticalPadding
- [31]: #horizontalPadding
- [32]: #averageHeights
+ [30]: #verticalpadding
+ [31]: #horizontalpadding
+ [32]: #averageheights
  [33]: #selector
- [34]: #enableAutoTitle
- [35]: #fixedHeightGrid
+ [34]: #enableautotitle
+ [35]: #fixedheightgrid
  [36]: http://ddmal.music.mcgill.ca/diva/static/img/docs/document-viewer-pane.png
- [37]: #panelHeight
- [38]: #ID
+ [37]: #panelheight
+ [38]: #id
  [39]: https://github.com/DDMAL/diva.js/issues/19
- [40]: #throbberTimeout
- [41]: #horizontalOffset
- [42]: #viewerXOffset
+ [40]: #throbbertimeout
+ [41]: #horizontaloffset
+ [42]: #viewerxoffset
