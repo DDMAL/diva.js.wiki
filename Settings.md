@@ -1019,8 +1019,8 @@ See [`settings.viewerXOffset`][42].
  [9]: #gethashparams
  [10]: img/jumping-to-a-page.png
  [11]: #adaptivepadding
- [12]: http://ddmal.music.mcgill.ca/diva/static/img/docs/fixed-width-grid.png
- [13]: http://ddmal.music.mcgill.ca/diva/static/img/docs/fixed-height-grid.png
+ [12]: img/fixed-width-grid.png
+ [13]: img/fixed-height-grid.png
  [14]: #enablefilename
  [15]: #minpagesperrow
  [16]: #maxzoomlevel
@@ -1031,7 +1031,7 @@ See [`settings.viewerXOffset`][42].
  [21]: #onzoomin
  [22]: #onzoomout
  [23]: #pageloadtimeout
- [24]: http://ddmal.music.mcgill.ca/diva/static/img/docs/throbber.png
+ [24]: img/throbber.png
  [25]: http://api.jquery.com/fadein/
  [26]: #tileheight
  [27]: #minzoomlevel
@@ -1043,7 +1043,7 @@ See [`settings.viewerXOffset`][42].
  [33]: #selector
  [34]: #enableautotitle
  [35]: #fixedheightgrid
- [36]: http://ddmal.music.mcgill.ca/diva/static/img/docs/document-viewer-pane.png
+ [36]: img/document-viewer-pane.png
  [37]: #panelheight
  [38]: #id
  [39]: https://github.com/DDMAL/diva.js/issues/19
