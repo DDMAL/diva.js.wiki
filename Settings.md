@@ -54,11 +54,11 @@ Relative and absolute URLs should all work. There is no need to include the doma
 Format:
 
 ```javascript
-    $('#diva-wrapper').diva({
-        // ...
-        backendServer: "divaserve.php",
-        // ...
-    });
+$('#diva-wrapper').diva({
+    // ...
+    backendServer: "divaserve.php",
+    // ...
+});
 ```    
 
 ### enableAutoHeight
