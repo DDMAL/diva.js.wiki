@@ -2,6 +2,9 @@
 
 Here you will find information on how to integrate Diva into existing websites.
 # Layout
+## A note about Diva's CSS
+Generally, CSS classes control the base styles of all Diva instances at once, while IDs control different styles for each instance. If you look at the HTML in your browser's inspector, you'll notice that classes look like `.diva-outer`, while IDs look like `#1-diva-outer`. The ID prefix allows you to control the styles of each Diva instance separately if you have multiple instances on the same page.
+
 ## Settings
 Here is a selection of settings that you may wish to change in order to successfully integrate Diva with your page layout.
 #### blockMobileMove
@@ -12,7 +15,7 @@ Here is a selection of settings that you may wish to change in order to successf
 
 This setting controls automatic height detection.
 
-When enableAutoHeight is set to false, Diva will not dynamically resize based on the height of the window (only outside of fullscreen mode; the document viewer will always dynamically resize in fullscreen mode).
+When enableAutoHeight is set to false, Diva will not dynamically resize based on the height of the window (only outside of fullscreen mode; the document viewer will always dynamically resize in fullscreen mode). You can set Diva's height by setting the `height` property of the `.diva-outer` class in your CSS. Currently, using percentage heights is unsupported because of the way the `#diva-inner` element works.
 
 When enableAutoHeight is set to true, Diva will dynamically resize to maintain its initial proportion to the window height. Enabling automatic height detection is only recommended if the viewer is the only element on the page, or if there is nothing beneath it. Consequently, this is disabled by default.
 
