@@ -18,7 +18,7 @@
 </ol>
 </td></tr></table>
 
-Here you'll find instructions on how to set up the document viewer on your own server. It can then be easily integrated into an existing website.
+Here you'll find instructions on how to install and set up the document viewer on your own server. It can then be easily integrated into an existing website.
 
 
 ## What you'll need
@@ -32,8 +32,8 @@ This guide assumes that you already have a website set up on a server and that t
 ## Setting up the Backend (IIPImage)
 1. Download the IIPImage Server installation package from the [IIPImage website](http://iipimage.sourceforge.net/download/#software). Ensure you download the package compatible with your server's operating system.
 
-2. Install the IIPImage Server as a FastCGI module ([instructions here](http://iipimage.sourceforge.net/documentation/server/)).
-    * *If you wish to serve JPEG2000 images with IIP, it's a bit trickier. You will need to download the pre-compiled IIP binaries from [Old Maps Online](http://help.oldmapsonline.org/jpeg2000), since they require the Kakadu library. Alternatively, you can purchase the [source code to the Kakadu libraries](http://www.kakadusoftware.com) and compile your own version.*
+2. Install the IIPImage Server as a FastCGI module ([instructions here](http://iipimage.sourceforge.net/documentation/server/)). If you wish to serve JPEG2000 and install from the binaries, see [[our installation instructions|Installing the IIPImage binaries]].
+    * *If you wish to serve JPEG2000 images with IIP, it's a bit trickier. You will need to download the pre-compiled IIP binaries from [Old Maps Online](http://help.oldmapsonline.org/jpeg2000), since they require the Kakadu JPEG2000 library. Alternatively, you can purchase the [source code to the Kakadu libraries](http://www.kakadusoftware.com) and compile your own version.*
 
 3. Convert your page images into one of two options: Pyramid TIFF or JPEG2000. We ship Diva with a script for processing these files, [[process.py|Preparing your images]]. It can be used on the command line to convert an entire directory of image files into Pyramid TIFF or JPEG2000 files. See [the process.py documentation](https://github.com/DDMAL/diva.js/wiki/Preparing-Your-Images#processing-utilities) for more information. If you wish to use other utilities to convert your images, please see our [documentation on image processing](https://github.com/DDMAL/diva.js/wiki/Preparing-Your-Images#image-processing).
 

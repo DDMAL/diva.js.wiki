@@ -21,7 +21,7 @@ In our PageDidLoad example, we might want to call a function every time a page h
 
     diva.Events.subscribe("PageDidLoad", highlight)
 
-If the pageIndex, filename, and pageSelector were supplied in the `args` array, they will be passed to the `highlight` function.
+In the instance above, `highlight(pageIndex, filename, pageSelector)` will be called every time a page loads. This is because the PageDidLoad event publishes `[pageIndex, filename, pageSelector]`. For a list of default events and what they publish, see [Core Events](#core-events).
 
 `diva.Events.subscribe` returns a `handle` that we can use when unsubscribing from the Event.
 
@@ -41,27 +41,63 @@ Then to unsubscribe from the same event:
 (For further reference, the core of Diva's Events subsystem is located in `utils.js` on line 700.)
 
 ## Core Events ##
-Here find a comprehensive list of Events that Diva publishes so far. Subscribe to these in your plugin, and/or fork `diva.js/develop` and add more! 
+These are the Events that Diva publishes so far. The arguments in brackets are passed to subscribed functions.<br />Subscribe to these in your plugin, and/or fork `diva.js/develop` and add more! 
 
-    DocumentDidLoad
-    ViewerDidLoad
-    PageWillLoad
-    PageDidLoad
-    ModeDidSwitch
-    ViewDidSwitch
-    VisiblePageDidChange
-    ZoomLevelDidChange
-    ViewerDidZoomIn
-    ViewerDidZoomOut
-    GridRowNumberDidChange
-    ViewerDidScroll
-    ViewerDidScrollUp
-    ViewerDidScrollDown
-    ViewerDidJump
+#### DocumentDidLoad [firstPageIndex, fileName]
+Fires when the entire document has finished loading. Passes the page index and filename of the first page to subscribing functions.
+
+#### ViewerDidLoad [settings]
+Fires when the document viewer has finished loading. Passes the entire settings object to subscribed functions. Note that the settings object is also available from the diva instance by calling `$('#diva-wrapper').diva.getSettings();`.
+
+#### PageWillLoad [pageIndex, filename, pageSelector]
+Fires when Diva starts preparing the next page to load.
+As the next page is entering the Document Viewer Pane, Diva loads the necessary structures to display the page before loading the page itself. This event fires when a page container (a `div` in HTML) enters the DOM.
+Passes the page index, filename, and CSS selector of the `<div>` element of the page to be loaded.
+
+#### PageDidLoad [pageIndex, filename, pageSelector]
+Fires when a page has finished loading. Passes the page index, filename, and CSS selector of the `<div>` element of the page to be loaded. Subject to `settings.pageLoadTimeout` (Document view) or `settings.rowLoadTimeout` (Grid view), which wait for an interval to see if the user is scrolling past the current page or not.
+
+#### ModeDidSwitch [settings.inFullscreen]
+Fires when Diva switches in and out of fullscreen mode. Passes a boolean that is true if the viewer is entering fullscreen mode, and false if exiting fullscreen mode.
+
+#### ViewDidSwitch [settings.inGrid]
+Fires when Diva switches in and out of Grid view. Passes a boolean that is true if the viewer is entering Grid view, and false if exiting Grid view.
+
+#### VisiblePageDidChange [pageIndex, filename]
+Fires when the page considered "visible" by Diva changes. The visible page is that which takes up most of the document viewer. For example, if the user is scrolled to page 9 and it fills up 1/4 of the viewport, and page 10 fills up 3/4 of the viewport, page 10 is the visible page. This event passes the visible page and its filename to subscribed functions.
+
+#### ZoomLevelDidChange [zoomLevel]
+Fires when the viewer has zoomed in or out. Passes the new zoom level to subscribers.
+
+#### ViewerDidZoomIn [zoomLevel]
+Fires when the viewer has zoomed in. Passes the new zoom level to subscribers.
+
+#### ViewerDidZoomOut [zoomLevel]
+Fires when the viewer has zoomed out. Passes the new zoom level to subscribers.
+
+#### GridRowNumberDidChange [currentRow]
+Fires when the grid row number changes. Passes the new row number to subscribers.
+
+#### ViewerDidScroll [settings.topScrollSoFar]
+Fires every time the viewer scrolls. This Event fires a lot, so if you don't want your subscribing function to fire every single time a scroll event occurs, you might want to wrap it in a Javascript [`setTimeout()`](https://developer.mozilla.org/en/docs/Web/API/window.setTimeout) call.
+Passes the current scroll position in pixels (measured from the top of the document) to subscribers.
+
+#### ViewerDidScrollUp  [settings.topScrollSoFar]
+Fires when the viewer has been scrolled up. Passes the current scroll position in pixels (measured from the top of the document) to subscribers.
+
+#### ViewerDidScrollDown [settings.topScrollSoFar]
+Fires when the viewer has been scrolled down. Passes the current scroll position in pixels (measured from the top of the document) to subscribers.
+
+#### ViewerDidJump [pageIndex]
+Fires when the "Go to Page" box has been used. Passes the index of the requested page to subscribers.
 
 ### plugins/highlight.js
-    HighlightCompleted
+#### HighlightCompleted
+If the highlight plugin is loaded, this event fires when the highlight function has finished highlighting the current page. The highlight function is called every time the current page changes, regardless of whether there is anything to be highlighted on the current page (it is itself subscribed to the **PageWillLoad** event).
 
 ### plugins/canvas.js
-    CanvasViewDidHide
-    CanvasViewDidActivate
+#### CanvasViewDidHide
+If the canvas plugin is loaded, this event fires when the user closes Canvas view.
+
+#### CanvasViewDidActivate
+If the canvas plugin is loaded, this event fires when the user opens Canvas view.
