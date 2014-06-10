@@ -1016,8 +1016,8 @@ See [`settings.viewerXOffset`][42].
  [6]: /customising/configuring-plugins
  [7]: /using/plugin/#the-download-plugin
  [8]: #js-hash-parameters
- [9]: #MONKEY
- [10]: http://ddmal.music.mcgill.ca/diva/static/img/docs/jumping-to-a-page.png
+ [9]: #gethashparams
+ [10]: img/jumping-to-a-page.png
  [11]: #adaptivepadding
  [12]: http://ddmal.music.mcgill.ca/diva/static/img/docs/fixed-width-grid.png
  [13]: http://ddmal.music.mcgill.ca/diva/static/img/docs/fixed-height-grid.png
