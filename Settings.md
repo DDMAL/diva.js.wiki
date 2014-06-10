@@ -616,7 +616,7 @@ $('#diva-wrapper').diva({
 
 *   **Mandatory:** No
 *   **Default value:** 200
-*   **Comment (in the code):** Pretend tiles %2B/- 200px away from viewport are in
+*   **Comment (in the code):** Pretend tiles +/- 200px away from viewport are in
 
 The distance beyond the edge of the viewport to be counted as "within for the viewport" when loading images. Increasing this value results in slightly smoother scrolling, but can increase the amount of data transferred unnecessarily (and thus result in image loading delays when scrolling through the document). The default value of 200 was chosen because it provided a good balance between smooth scrolling and preventing unnecessary data transfer.
 
@@ -722,7 +722,7 @@ See also [`settings.selector`][33].
 ### innerSelector
 
 *   **Initial value:** ''
-*   **Comment (in the code):** settings.selector %2B 'inner', for selecting the .diva-inner element
+*   **Comment (in the code):** settings.selector + 'inner', for selecting the .diva-inner element
 
 Used with jQuery: `$(settings.innerSelector)`.
 
@@ -834,7 +834,7 @@ Used when resizing the document viewer on non-mobile/tablet devices.
 ### outerSelector
 
 *   **Initial value:** ''
-*   **Comment (in the code):** settings.selector %2B 'outer', for selecting the .diva-outer element
+*   **Comment (in the code):** settings.selector + 'outer', for selecting the .diva-outer element
 
 Used with jQuery: `$(settings.outerSelector)`.
 
@@ -955,17 +955,16 @@ This is assigned the value of `max_zoom` as returned by the divaserve script. Th
 *   **Initial value:** ''
 *   **Comment (in the code):** Uses the generated ID prefix to easily select elements
 
-For example, to select an element with ID `1-diva-foo`, and given that there is only one document viewer on the page, one would do `$(settings.selector %2B
-'foo')`.
+For example, to select an element with ID `1-diva-foo`, and given that there is only one document viewer on the page, one would do `$(settings.selector + 'foo')`.
 
 See [`settings.ID`][38].
 
 ### singleClick
 
 *   **Initial value:** false
-*   **Comment (in the code):** Used for catching ctrl%2Bdouble-click events in Firefox in Mac OS
+*   **Comment (in the code):** Used for catching ctrl + double-click events in Firefox in Mac OS
 
-This is a workaround to get control%2Bdouble-click events to work in Firefox on Macs. More information about the issue can be found in the issue tracker: [Ctrl %2B zooming doesn't work in Firefox on Mac][39]
+This is a workaround to get control + double-click events to work in Firefox on Macs. More information about the issue can be found in the issue tracker: [Ctrl + zooming doesn't work in Firefox on Mac][39]
 
 ### scrollbarWidth
 
