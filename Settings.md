@@ -8,13 +8,14 @@ These are settings that can be specified by the user when creating the diva.js i
 
 These settings can be set upon instantiating the document viewer, in the following format:
 
-    $('#diva-wrapper').diva({
-        // ...
-        settingName: 'Some string',
-        anotherSettingName: false,
-        // ...
-    });
-    
+```javascript
+$('#diva-wrapper').diva({
+    // ...
+    settingName: 'Some string',
+    anotherSettingName: false,
+    // ...
+});
+```
 
 The full list of such settings is below.
 
@@ -52,12 +53,13 @@ Relative and absolute URLs should all work. There is no need to include the doma
 
 Format:
 
+```javascript
     $('#diva-wrapper').diva({
         // ...
         backendServer: "divaserve.php",
         // ...
     });
-    
+```    
 
 ### enableAutoHeight
 
@@ -205,17 +207,17 @@ The alternative for this document would be to set it to true, resulting in the f
 
 This determines the first page that is shown when loading the document viewer. Zero-indexed, so to load page 10, set this to 9. Overridden by the `p` or `i` [hash parameters][9] (see [`settings.enableFilename`][14]).
 
-
-
 ### iipServerURL
 
 The address to the IIPImage server script. Format:
 
-    $('#diva-wrapper').diva({
-        // ...
-        iipServerURL: "http://www.example.com/path-to-cgi-directory/iipsrv-script-name",
-        // ...
-    });
+```javascript
+$('#diva-wrapper').diva({
+    // ...
+    iipServerURL: "http://www.example.com/path-to-cgi-directory/iipsrv-script-name",
+    // ...
+});
+```
 
 ### inFullscreen
 
@@ -240,12 +242,13 @@ Set to true to enter grid view initially (upon page load). Can be overridden if 
 
 The image directory, relative to the root defined in `imageRoot`. No trailing or leading slashes necessary. Format:
 
-    $('#diva-wrapper').diva({
-        // ...
-        imageDir: "beromunster",
-        // ...
-    });
-    
+```javascript
+$('#diva-wrapper').diva({
+    // ...
+    imageDir: "beromunster",
+    // ...
+});
+```
 
 ### imageRoot
 
@@ -254,11 +257,13 @@ The image directory, relative to the root defined in `imageRoot`. No trailing or
 
 The absolute path to the images on the IIP Image Server if you don't have the `FILESYSTEM_PREFIX` variable set for IIP; otherwise it's the path to the images relative to `FILESYSTEM_PREFIX`. Format:
 
-    $('#diva-wrapper').diva({
-        // ...
-        imageRoot: "/mnt/images",
-        // ...
-    });
+```javascript
+$('#diva-wrapper').diva({
+    // ...
+    imageRoot: "/mnt/images",
+    // ...
+});
+```
 
 Compatibility note: Previous versions of Diva appended this to the end of the `iipImageServer` setting. As of 2.2.1 this is a separate setting.
 
@@ -304,14 +309,15 @@ Callback function, executed when the user enters or exits fullscreen mode. Recei
 
 Format:
 
-    $('#diva-wrapper').diva({
-        // ...
-        onModeToggle: function (inFullscreen) {
-            // Write your code here
-        },
-        // ...
-    });
-    
+```javascript
+$('#diva-wrapper').diva({
+    // ...
+    onModeToggle: function (inFullscreen) {
+        // Write your code here
+    },
+    // ...
+});
+``` 
 
 ### onViewToggle
 
@@ -323,14 +329,15 @@ Callback function, executed when the user enters or exits grid view. Receives on
 
 Format:
 
-    $('#diva-wrapper').diva({
-        // ...
-        onViewToggle: function (inGrid) {
-            // Write your code here
-        },
-        // ...
-    });
-    
+```javascript
+$('#diva-wrapper').diva({
+    // ...
+    onViewToggle: function (inGrid) {
+        // Write your code here
+    },
+    // ...
+});
+```    
 
 ### onJump
 
@@ -342,14 +349,15 @@ A callback function that will be executed each time the user attempts to go stra
 
 Format:
 
-    $('#diva-wrapper').diva({
-        // ...
-        onJump: function (pageIndex) {
-            // Write your code here
-        },
-        // ...
-    });
-    
+```javascript
+$('#diva-wrapper').diva({
+    // ...
+    onJump: function (pageIndex) {
+        // Write your code here
+    },
+    // ...
+});
+```    
 
 ### onPageLoad
 
@@ -361,13 +369,15 @@ A callback function that will be executed any time a page is loaded (i.e. the pa
 
 Format:
 
-    $('#diva-wrapper').diva({
-        // ...
-        onPageLoad: function (pageIndex, filename, pageSelector) {
-            // Write your code here
-        },
-        // 
-    });
+```javascript
+$('#diva-wrapper').diva({
+    // ...
+    onPageLoad: function (pageIndex, filename, pageSelector) {
+        // Write your code here
+    },
+    // 
+});
+```
     
 ### onReady
 
@@ -379,13 +389,15 @@ Callback function, executed when (and only when) the initial load is complete. T
 
 Format:
 
-    $('#diva-wrapper').diva({
-        // ...
-        onReady: function (settings) {
-            // Write your code here
-        },
-        // ...
-    });
+```javascript
+$('#diva-wrapper').diva({
+    // ...
+    onReady: function (settings) {
+        // Write your code here
+    },
+    // ...
+});
+```
 
 ### onScroll
 
@@ -401,13 +413,15 @@ There are currently no callbacks for exclusively handling horizontal scrolling.
 
 Format:
 
-    $('#diva-wrapper').diva({
-        // ...
-        onScroll: function (newPageIndex) {
-            // Write your code here
-        },
-        // ...
-    });
+```javascript
+$('#diva-wrapper').diva({
+    // ...
+    onScroll: function (newPageIndex) {
+        // Write your code here
+    },
+    // ...
+});
+```
     
 ### onScrollDown
 
@@ -419,13 +433,15 @@ A callback function that is only executed when a user scrolls down. Takes the ne
 
 Format:
 
-    $('#diva-wrapper').diva({
-        // ...
-        onScrollDown: function (newPageIndex) {
-            // Write your code here
-        },
-        // ...
-    });
+```javascript
+$('#diva-wrapper').diva({
+    // ...
+    onScrollDown: function (newPageIndex) {
+        // Write your code here
+    },
+    // ...
+});
+```
     
 ### onScrollUp
 
@@ -437,13 +453,15 @@ A callback function that is only executed when a user scrolls up. Takes the new 
 
 Format:
 
-    $('#diva-wrapper').diva({
-        // ...
-        onScrollUp: function (newPageIndex) {
-            // Write your code here
-        },
-        // ...
-    });
+```javascript
+$('#diva-wrapper').diva({
+    // ...
+    onScrollUp: function (newPageIndex) {
+        // Write your code here
+    },
+    // ...
+});
+```
     
 ### onZoom
 
@@ -457,13 +475,15 @@ If you need to distinguish between zooming in and zooming out, you can make use 
 
 Format:
 
-    $('#diva-wrapper').diva({
-        // ...
-        onZoom: function (newZoomLevel) {
-            // Write your code here
-        },
-        // ...
-    });
+```javascript
+$('#diva-wrapper').diva({
+    // ...
+    onZoom: function (newZoomLevel) {
+        // Write your code here
+    },
+    // ...
+});
+```
     
 ### onZoomIn
 
@@ -493,13 +513,15 @@ A callback function that is executed when a user zooms out. The new zoom level i
 
 Format:
 
-    $('#diva-wrapper').diva({
-        // ...
-        onZoomOut: function (newZoomLevel) {
-            // Write your code here
-        },
-        // ...
-    });
+```javascript
+$('#diva-wrapper').diva({
+    // ...
+    onZoomOut: function (newZoomLevel) {
+        // Write your code here
+    },
+    // ...
+});
+```
 
 ### pageLoadTimeout
 
@@ -570,11 +592,13 @@ The width of the tiles, in pixels. See [`settings.tileHeight`][26].
 
 The toolbar parent selector. If set to `null`, it defaults to the primary Diva element. This must be a jQuery selector, complete with a leading '#'. Format:
 
-    $('#diva-wrapper').diva({
-        // ...
-        toolbarParentSelector: '#myToolbarDiv',
-        // ...
-    });
+```javascript
+$('#diva-wrapper').diva({
+    // ...
+    toolbarParentSelector: '#myToolbarDiv',
+    // ...
+});
+```
 
 ### viewerHeightPadding
 
