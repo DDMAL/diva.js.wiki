@@ -73,7 +73,7 @@ This setting controls automatic height detection. If set to false, the document 
 *   **Default value:** true
 *   **Comment (in the code):** Shows the title within a div of id diva-title
 
-If set to true, a div element with id `?-diva-title` (where ? is the number of the document viewer, 1-indexed) will be created as the first child of the wrapper element (the element that the document viewer is created upon), and that div will contain the title of the document. This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the [`getItemTitle()`][4] MONKEY method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting the 'diva-title' class.
+If set to true, a div element with id `?-diva-title` (where ? is the number of the document viewer, 1-indexed) will be created as the first child of the wrapper element (the element that the document viewer is created upon), and that div will contain the title of the document. This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the [`getItemTitle()`][4] method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting the 'diva-title' class.
 
 ### enableAutoWidth
 
@@ -89,7 +89,7 @@ If set to false, the document viewer will not dynamically resize based on the wi
 *   **Default value:** true
 *   **Comment (in the code):** Used for the canvas plugin
 
-Set this to false to disable the canvas plugin. A user's guide to the canvas plugin can be found [here][5]. You can also configure certain settings used by the canvas plugin; more information on that can be found [here][6] MONKEY.
+Set this to false to disable the canvas plugin. A user's guide to the canvas plugin can be found [here][5]. You can also configure certain settings used by the canvas plugin; more information on that can be found [here][6].
 
 ### enableDownload
 
@@ -105,7 +105,7 @@ Set this to false to disable the download plugin. A user's guide to the download
 *   **Default value:** true
 *   **Comment (in the code):** Uses filenames and not page numbers for links (i=bm_001.tif, not p=1)
 
-If set to true, the `p` hash parameter will be disabled and the viewer will instead make use of the `i` [hash parameter][8] MONKEY, which uses the filename. For instance, to go to the second page, one would have to specify `i=bm_002.tif` instead of `p=2`.
+If set to true, the `p` hash parameter will be disabled and the viewer will instead make use of the `i` [hash parameter][8], which uses the filename. For instance, to go to the second page, one would have to specify `i=bm_002.tif` instead of `p=2`.
 
 ### enableFullscreen
 
