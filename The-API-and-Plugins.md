@@ -106,7 +106,7 @@ Optional attributes are:
 
 * `titleText`: The mouseover text for the plugin icon above each page, like this:
 
-  ![Mouseover text screenshot](http://i.imgur.com/V3JsS.png "Also this")
+  ![Mouseover text screenshot](img/download-plugin.png "Also this")
 * `init`: a function executed near the beginning of the initialisation process, usually before the first AJAX request has completed; takes in one parameter, the settings object
 * `setupHook`: a function executed after the first AJAX request has completed
 
