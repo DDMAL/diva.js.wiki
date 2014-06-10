@@ -3,7 +3,7 @@
 Here you will find information on how to integrate Diva into existing websites.
 # Layout
 ## A note about Diva's CSS
-Generally, CSS classes control the base styles of all Diva instances at once, while IDs control different styles for each instance. If you look at the HTML in your browser's inspector, you'll notice that classes look like `.diva-outer`, while IDs look like `#1-diva-outer`. The ID prefix allows you to control the styles of each Diva instance separately if you have multiple instances on the same page.
+Generally, CSS **classes** control the base styles of all Diva instances at once, while **IDs** control different styles for each instance. If you look at the HTML in your browser's inspector, you'll notice that classes look like `.diva-outer`, while IDs look like `#1-diva-outer`. The ID prefix allows you to control the styles of each Diva instance separately if you have multiple instances on the same page.
 
 ## Settings
 Here is a selection of settings that you may wish to change in order to successfully integrate Diva with your page layout.
