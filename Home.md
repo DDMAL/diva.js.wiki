@@ -1,5 +1,4 @@
-![diva.js](https://camo.githubusercontent.com/c2b235bfeb646049f503ebf0168f7a39d5da76a9/687474703a2f2f636f6c7472616e652e6d757369632e6d6367696c6c2e63612f416e647265772f64697661352e706e67)
-<a name="wiki-description"></a>
+[[img/diva-logo.png]]
 Description
 -------------
 Diva.js (Document Image Viewer with AJAX) is a Javascript frontend for viewing documents, designed to work with digital libraries to present multi-page documents as a single, continuous item. Using "lazy loading" methods for loading parts of a document on demand, it presents a quick and efficient way of displaying hundreds (or even thousands) of high-resolution page images from digitized books and other documents on a single web page.
