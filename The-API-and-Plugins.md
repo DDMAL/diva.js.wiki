@@ -20,8 +20,7 @@ This plugin allows users to adjust the settings for a page, namely its brightnes
 
 There are security features built into modern browsers (the "Same-origin policy") that prevent image data from a server other than that serving the HTML to be loaded into a `<canvas>` element (as used by the canvas plugin). These features prevent the possibility of an attacker hijacking a page and serving users malicious image data. They also prevent legitimate cross-site data (such as images requested from a separate IIPImage Server by Diva) from passing through.
 
-There are a few options for serving image data to a `<canvas>` from another server:
-* The best solution is to configure your webserver to send `Access-Control-Allow-Origin` along with HTTP headers. For further details, see http://en.wikipedia.org/wiki/Cross-origin_resource_sharing and http://enable-cors.org/
+The best solution is to configure your webserver to send `Access-Control-Allow-Origin` along with HTTP headers. For further details, see http://en.wikipedia.org/wiki/Cross-origin_resource_sharing and http://enable-cors.org/
 
 For the nginx webserver, a configuration block that would allow you to use the canvas plugin cross-origin with IIPImage looks like this (notice the `add_header` line) (source: https://gist.github.com/michiel/1064640):
 
@@ -49,6 +48,8 @@ Here is a Cross-Origin image configuration for Apache (see https://developer.moz
     </IfModule>
 </IfModule>
 ```
+
+Once you have changed your server configuration, the Canvas plugin should be able to manipulate images properly.
 
 ## Disabling a plugin
 
