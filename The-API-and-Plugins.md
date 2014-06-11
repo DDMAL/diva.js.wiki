@@ -49,7 +49,7 @@ Here is a Cross-Origin image configuration for Apache (see https://developer.moz
 </IfModule>
 ```
 
-Once you have changed your server configuration, the Canvas plugin should be able to manipulate images properly.
+Once you have changed your server configuration, the canvas plugin should be able to manipulate images properly.
 
 ## Disabling a plugin
 
