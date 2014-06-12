@@ -51,6 +51,33 @@ Here is a Cross-Origin image configuration for Apache (see https://developer.moz
 
 Once you have changed your server configuration, the canvas plugin should be able to manipulate images properly.
 
+## Using the highlight plugin
+
+The highlight plugin allows you to highlight regions on a page. This is useful for annotating certain parts of a document, or for displaying search results with specific regions in mind.
+
+First, you need to set `enableHighlight` when instantiating Diva:
+```html
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('#diva-wrapper').diva({
+            enableAutoHeight: true,
+            fixedHeightGrid: false,
+            iipServerURL: "http://coltrane.music.mcgill.ca/fcgi-bin/iipsrv.fcgi",
+            objectData: "/demo/beromunster.json",
+            imageDir: "/mnt/images/beromunster",
+            enableHighlight: true
+        });
+    });
+</script>
+```
+
+Now, you can use the highlight plugin's methods to highlight regions on a page:
+
+*  highlightOnPage
+*  highlightOnPages
+*  removeHighlightsOnPage
+*  resetHighlights
+
 ## Disabling a plugin
 
 To temporarily disable a plugin for testing or because you have no need of that functionality for a particular instance of Diva, set `enablePluginName` to false when instantiating the viewer. For instance, to disable the download plugin, the viewer instantiation might look something like this:
