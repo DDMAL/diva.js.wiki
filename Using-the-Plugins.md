@@ -76,7 +76,7 @@ If you are viewing the plugin on a touch device (e.g., an iPad), then there are
 some limitations to using this plugin due to hardware constraints. More
 on that is available [[here|Mobile]].
 
-##The download plugin
+## The download plugin
 
 [[img/download-icon.png]]
 
