@@ -4,6 +4,7 @@
         * [[Preparing Your Images]]
     * [[Integrating Diva]]
 * [[Usage Instructions]]
+  * [[Using the Plugins]]
 * Code Documentation
     * [[Settings]]
     * [[The API and Plugins]]
