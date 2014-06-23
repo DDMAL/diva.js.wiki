@@ -12,4 +12,5 @@
     * [[Development Notes]]
     * [[The Rendering Process]]
 * [[Document Security]]
+* [[Release Notes]]
 * [[FAQ]]
