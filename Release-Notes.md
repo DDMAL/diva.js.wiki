@@ -9,8 +9,9 @@ Version 2.0 (released Fall 2012) contains many new features and improvements:
  * Speed improvements thanks to fewer calls to the server.
  * A cleaner default interface.
  * Built using LESS for easier style development.
- * Lots and lots of bug-fixes (See our [commits](https://github.com/DDMAL/diva.js/commits/master) for more details).
-(https://github.com/DDMAL/diva.js/compare/RELEASE-1.1.1...RELEASE-2.0.0) (compared to [[1.1.0]])
+ * Lots and lots of bug-fixes.
+
+[See comparison for details](https://github.com/DDMAL/diva.js/compare/RELEASE-1.1.1...RELEASE-2.0.0)  (compared to v1.1.1)
 
 ## 1.1.1
 Released August 22, 2011. Minor release with some more bug fixes.
