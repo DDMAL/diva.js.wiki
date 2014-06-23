@@ -8,19 +8,19 @@ Version 3.0 (released July 2014) contains many new features and improvements:
 * Bug-fixes (See our [commits](https://github.com/DDMAL/diva.js/commits/master) for more details).
 
 ## 2.2.3
-[Compare to 2.2.2](https://github.com/DDMAL/diva.js/compare/RELEASE-2.2.3...RELEASE-2.2.2)
+[Compare to 2.2.2](https://github.com/DDMAL/diva.js/compare/RELEASE-2.2.2...RELEASE-2.2.3)
 
 ## 2.2.2
-[Compare to 2.2.1](https://github.com/DDMAL/diva.js/compare/RELEASE-2.2.2...RELEASE-2.2.1)
+[Compare to 2.2.1](https://github.com/DDMAL/diva.js/compare/RELEASE-2.2.1...RELEASE-2.2.2)
 
 ## 2.2.1
-[Compare to 2.2.0](https://github.com/DDMAL/diva.js/compare/RELEASE-2.2.1...RELEASE-2.2.0)
+[Compare to 2.2.0](https://github.com/DDMAL/diva.js/compare/RELEASE-2.2.0...RELEASE-2.2.1)
 
 ## 2.2.0
-[Compare to 2.1.0](https://github.com/DDMAL/diva.js/compare/RELEASE-2.2.0...RELEASE-2.1.0)
+[Compare to 2.1.0](https://github.com/DDMAL/diva.js/compare/RELEASE-2.1.0...RELEASE-2.2.0)
 
 ## 2.1.0
-[Compare to 2.0.1](https://github.com/DDMAL/diva.js/compare/RELEASE-2.1.0...RELEASE-2.0.1)
+[Compare to 2.0.1](https://github.com/DDMAL/diva.js/compare/RELEASE-2.0.1...RELEASE-2.1.0)
 
 ## 2.0.1
 Minor bugfixes
