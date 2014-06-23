@@ -42,7 +42,7 @@ Version 2.0 (released Fall 2012) contains many new features and improvements:
 ## 1.1.1
 Released August 22, 2011. Minor release with some more bug fixes.
 
-[Commit tag](https://github.com/DDMAL/diva.js/tree/RELEASE-1.1.1) :: [Download link (ZIP)](https://github.com/DDMAL/diva.js/zipball/RELEASE-1.1.1) :: [Compare view](https://github.com/DDMAL/diva.js/compare/RELEASE-1.1.0...RELEASE-1.1.1) (compared to [[1.1.0]])
+[Commit tag](https://github.com/DDMAL/diva.js/tree/RELEASE-1.1.1) :: [Download link (ZIP)](https://github.com/DDMAL/diva.js/zipball/RELEASE-1.1.1) :: [Compare view](https://github.com/DDMAL/diva.js/compare/RELEASE-1.1.0...RELEASE-1.1.1) (compared to 1.1.0)
 
 #### Upgrading
 All the changed files should be replaced.  Note that the div element `diva-zoom-slider` was renamed to `diva-slider` (as it is now being used to control both zoom level in document view  and the number of pages per row in grid view). The `pagesPerGridRow` setting was renamed to `pagesPerRow`.
