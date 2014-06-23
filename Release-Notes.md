@@ -2,7 +2,7 @@
 
 ## 2.x
 
-### 1.1.0
+## 1.1.0
 Released August 4, 2011. Minor release, new features + some bug fixes.
 
 [Commit tag](https://github.com/DDMAL/diva.js/tree/RELEASE-1.1.0) :: [Download link (ZIP)](https://github.com/DDMAL/diva.js/zipball/RELEASE-1.1.0) :: [Compare view](https://github.com/DDMAL/diva.js/compare/RELEASE-1.1.0...RELEASE-1.0) (compared to [[1.0.0]])
@@ -57,7 +57,7 @@ The changes to the HTML files are primarily for passing w3c validation and can b
 * Spread view ([issue #45](https://github.com/DDMAL/diva.js/issues/45))
 * Skipping pages that do not need to be loaded ([issue #38](https://github.com/DDMAL/diva.js/issues/38))
 
-### 1.0.0
+## 1.0.0
 Released June 6, 2011.
 
 [Commit tag](https://github.com/DDMAL/diva.js/tree/RELEASE-1.0) :: [Download link (ZIP)](https://github.com/DDMAL/diva.js/zipball/RELEASE-1.0) :: [Compare view](https://github.com/DDMAL/diva.js/compare/cbe170ceb8020723f2b31bf2c36f44371daa08c5...RELEASE-1.0) (compared to the initial commit)
