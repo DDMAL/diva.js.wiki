@@ -37,7 +37,7 @@ Version 2.0 (released Fall 2012) contains many new features and improvements:
  * Built using LESS for easier style development.
  * Lots and lots of bug-fixes.
 
-[See comparison for details](https://github.com/DDMAL/diva.js/compare/RELEASE-1.1.1...RELEASE-2.0.0)  (compared to v1.1.1)
+[Commit tag](https://github.com/DDMAL/diva.js/tree/RELEASE-2.0.0) :: [Download link (ZIP)](https://github.com/DDMAL/diva.js/zipball/RELEASE-2.0.0) :: [Compare view](https://github.com/DDMAL/diva.js/compare/RELEASE-1.1.1...RELEASE-2.0.0)  (compared to v1.1.1)
 
 ## 1.1.1
 Released August 22, 2011. Minor release with some more bug fixes.
