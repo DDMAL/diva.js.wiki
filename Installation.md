@@ -10,6 +10,7 @@
     <li><a href="#the-html-file">The HTML File</a></li>
     <li><a href="#the-css">The CSS</a></li>
 </ol>
+<li><a href="#building-from-source">Building From Source</a></li>
 <li><a href="#advanced-topics">Advanced Topics</a></li>
 <ol>
     <li><a href="#load-balancing">Load Balancing</a></li>
@@ -93,6 +94,23 @@ The body element should contain a block-level element, generally a `div`, with t
 ### The CSS
 
 If you wish to style your Diva front-end you can hand-edit the css/diva.css file and include it in your `<head>`. If, however, you wish to perform more extensive modifications, it may be easier to instead edit the LESS source and re-compile the CSS. More information on this is available in the section on [development for Diva](Development-notes).
+
+# Building From Source
+
+If you wish to install from source, you can check out the code from [our GitHub repository](http://github.com/DDMAL/diva.js). To fully build Diva you will need the following dependencies:
+
+ * the [LESS stylesheet compiler](http://lesscss.org)
+ * the [Closure Javascript compiler](https://developers.google.com/closure/)
+
+All other dependencies are listed above.
+
+The full installation gives you access to the un-minified JavaScript source, the plugins, the documentation, and our unit-tests. We use a build script (`build.sh`) for basic development tasks:
+
+ * `./build.sh less`: Compiles and minifies the LESS files into CSS.
+ * `./build.sh minify`: Minifies the JavaScript files using the Closure compiler.
+ * `./build.sh all`: Performs both less and minify. (Also copies relevant source files to the build directory.)
+ * `./build.sh test`: Runs Diva's unit tests with [PhantomJS](http://phantomjs.org/).
+ * `./build.sh release VERSION`: Builds the release package. `VERSION` is the release name, so `./build.sh release 3.0.0` will create `diva-3.0.0.tar.gz`. 
 
 ## Advanced Topics
 If you are expecting to serve up many images, we have found that using load balancing across multiple IIP FastCGI instances, along with multiple Memcached stores, dramatically improves the performance of Diva. 
