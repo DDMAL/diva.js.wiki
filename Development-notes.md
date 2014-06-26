@@ -35,17 +35,17 @@ In order to effectively debug Diva (i.e. using your browser's developer tools), 
 In order to do this, you may wish to create a new HTML file based off of [`demo/diva/single.html`](https://github.com/DDMAL/diva.js/blob/develop/demo/diva/single.html). To include the full sources, the head of your HTML file should look like this:
 
 ```html
-    <head>
-        <meta charset="utf-8" />
-        <title>Diva.js Demo Page</title>
-        <link rel="stylesheet" href="/css/diva.css" />
-        <!--[if IE]>
-        <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-        <![endif]-->
-        <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js" type="text/javascript"></script>
-        <script src="/js/utils.js" type="text/javascript"></script>
-        <script src="/js/diva.js" type="text/javascript"></script>
-        <script src="/js/plugins/highlight.js" type="text/javascript"></script>
+<head>
+    <meta charset="utf-8" />
+    <title>Diva.js Demo Page</title>
+    <link rel="stylesheet" href="/css/diva.css" />
+    <!--[if IE]>
+    <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js" type="text/javascript"></script>
+    <script src="/js/utils.js" type="text/javascript"></script>
+    <script src="/js/diva.js" type="text/javascript"></script>
+    <script src="/js/plugins/highlight.js" type="text/javascript"></script>
 </head>
 ```
 Critically, we've replaced `diva.min.js` with `utils.js`, `diva.js`, and `highlight.js`. For CSS debugging, we've replaced `diva.min.css` with `diva.css`.
