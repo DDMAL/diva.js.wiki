@@ -114,7 +114,7 @@ The full installation gives you access to the un-minified JavaScript source, the
  * `./build.sh test`: Runs Diva's unit tests with [PhantomJS](http://phantomjs.org/).
  * `./build.sh release VERSION`: Builds the release package. `VERSION` is the release name, so `./build.sh release 3.0.0` will create `diva-3.0.0.tar.gz`. 
 
-See the Code Documentation section of the wiki sidebar for more information about developing Diva.
+See the Code Documentation section of the [wiki sidebar](#) for more information about developing Diva.
 
 ## Advanced Topics
 If you are expecting to serve up many images, we have found that using load balancing across multiple IIP FastCGI instances, along with multiple Memcached stores, dramatically improves the performance of Diva. 
