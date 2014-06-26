@@ -55,7 +55,7 @@ Once you have the source files included as above, you can run `./build.sh` from 
 <a name="wiki-minified-version"></a>
 ## Compiling a minified version ##
 
-We use the [Closure Compiler](http://code.google.com/closure/compiler/) to create the minified file `diva-min.js`, which contains both `diva-utils.js` and `diva.js`. This is done via the command line, using the .jar file available from the Closure Compiler website, as follows:
+We use the [Closure Compiler](http://code.google.com/closure/compiler/) to create the minified file `diva-min.js`, which contains both `utils.js` and `diva.js`. This is done via the command line, using the .jar file available from the Closure Compiler website, as follows:
 
 ```console
 cat diva-utils.js diva.js > diva-full.js && java -jar /path/to/compiler/compiler.jar --js diva-full.js --js_output_file diva-min.js && rm diva-full.js
