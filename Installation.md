@@ -102,6 +102,8 @@ If you wish to install from source, you can check out the code from [our GitHub 
  * the [LESS stylesheet compiler](http://lesscss.org)
  * the [Closure Javascript compiler](https://developers.google.com/closure/)
 
+To test Diva you will need [PhantomJS](http://phantomjs.org/).
+
 All other dependencies are listed above.
 
 The full installation gives you access to the un-minified JavaScript source, the plugins, the documentation, and our unit-tests. We use a build script (`build.sh`) for basic development tasks:
