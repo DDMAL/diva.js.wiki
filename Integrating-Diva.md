@@ -6,9 +6,8 @@ Here you will find information about how to integrate Diva into existing website
 Generally, CSS **classes** control the base styles of all Diva instances at once, while **IDs** control different styles for each instance. If you look at the HTML in your browser's inspector, you'll notice that classes look like `.diva-outer`, while IDs look like `#1-diva-outer`. The ID prefix allows you to control the styles of each Diva instance separately if you have multiple instances on the same page.
 
 ## Settings
-Here is a selection of settings that you may wish to change in order to successfully integrate Diva with your page layout.
+Here is a selection of settings that you may wish to change in order to successfully integrate Diva with your a larger website.
 #### blockMobileMove
-#### contained
 #### enableAutoHeight
 *  Required: No
 *  Default value: `false`
@@ -39,6 +38,9 @@ You can also use percentage values.
 *  Default value: `true`
 
 If set to true, a div element containing the title of the document, with id `?-diva-title` (where ? is the number of the document viewer, 1-indexed), will be created as the first child of the wrapper element. This only needs to be set to false if you don't want the title to appear, if you want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the `getItemTitle()` method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting the `.diva-title` class.
+
+#### enableKeyScroll
+#### enableSpaceScroll
 
 #### viewerHeightPadding
 #### viewerWidthPadding
