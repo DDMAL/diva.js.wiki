@@ -10,7 +10,7 @@ Go to a particular page by its page number (with indexing starting at 1)
 returns True if the page number passed is valid; false if it is not.
 
 ### gotoPageByIndex
-parameters: pageIndex)
+parameters: pageIndex
 
 Go to a particular page (with indexing starting at 0)
 returns True if the page index is valid; false if it is not.
@@ -21,7 +21,7 @@ Returns the page index (with indexing starting at 0)
 ### getNumberOfPages
 
 ### getPageDimensionsAtZoomLevel
-parameters: pageIdx, zoomLevel)
+parameters: pageIdx, zoomLevel
 
 Returns the dimensions of a given page index at a given zoom level
 
@@ -64,7 +64,7 @@ Zoom in. Will return false if it's at the maximum zoom
 Zoom out. Will return false if it's at the minimum zoom
 
 ### inViewport
-parameters: pageNumber, topOffset, height)
+parameters: pageNumber, topOffset, height
 
 Uses the isVerticallyInViewport() function, but relative to a page
 Check if something (e.g. a highlight box on a particular page) is visible
