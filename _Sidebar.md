@@ -7,6 +7,7 @@
   * [[Using the Plugins]]
 * Code Documentation
     * [[Settings]]
+    * [[Public Methods]]
     * [[The API and Plugins]]
         * [[Events System]]
     * [[Development Notes]]
