@@ -33,7 +33,7 @@ or chmod it to executable (chmod +x process.py) and run it with
 Where options can be:
 
     -t, --type=TYPE
-     The type of images this script should produce. Options are 'jpeg' or 'tiff'.
+    The type of images this script should produce. Options are 'jpeg' or 'tiff'.
 
     -k KDU_COMPRESS_LOCATION, --kdu-compress-location=KDU_COMPRESS_LOCATION
     The location of the 'kdu_compress' executable provided by the Kakadu JPEG2000 library.
