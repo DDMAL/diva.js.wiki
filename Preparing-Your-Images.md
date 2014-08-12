@@ -4,19 +4,39 @@
 
 ## process.py
 
-`process.py` is a custom image processing script written to streamline the image conversion and scaling process. It is located in `build/processing/process.py`.
+`process.py` is a Python image processing script written to streamline the image conversion and scaling process. You can use it to convert images into JPEG2000 or Pyramid TIFF formats. The script is located at `build/processing/process.py`.
 
-Usage:
+### Dependencies
+To run process.py, you need:
+* Python (version < 3.0)
+* Kakadu command-line utilities (to create JPEG2000 images)
+You can download this library for free at:
+http://www.kakadusoftware.com/index.php?option=com_content&task=view&id=26&Itemid=22 
 
-    python process.py [OPTIONS] input_directory [output_directory]
+To convert files to JPEG2000, specify the "-t jpeg" option when running this script or set the image_type parameter to "jpeg" when creating a DivaConverter object. This requires the "kdu_compress" executable included with the Kakadu JPEG2000 library; we assume the location of this executable to be "/usr/local/bin/kdu_compress" unless otherwise specified with the "-k" option.
+
+* [VIPS](http://www.vips.ecs.soton.ac.uk/index.php?title=VIPS) with the ImageMagick convert utility (to create TIFF images)
+The `vipsCC` Python module is included with an installation of the VIPS image processing suite.
+
+This library can be installed as part of VIPS on Mac OS X with [Homebrew](http://brew.sh/): `brew install vips --with-imagemagick`
+### Usage:
+Either run it with
+    python process.py [input_directory] [output_directory] [data_output_directory]
+or chmod it to executable (chmod +x process.py) and run it with
+    ./process.py [input_directory] [output_directory] [data_output_directory]
 
 Where options can be:
+    -t, --type=TYPE
+     The type of images this script should produce. Options are 'jpeg' or 'tiff'.
 
-    -t --type         The type of images this script should produce. Options are 'jpeg' or 'tiff'.
-    -r --resize       Resizes all images so that they have the same number of zoom levels (Default: False)
-    -q --quality      JPEG Image Quality level for vips (0-100, Default: 75)
-    -s --tilesize     Pyramid TIFF tile size (Default: 256 pixels)
-    -m --compression  The type of compression to use. Choose jpeg, none, or deflate (Default: jpeg)
+    -k KDU_COMPRESS_LOCATION, --kdu-compress-location=KDU_COMPRESS_LOCATION
+    The location of the 'kdu_compress' executable provided by the Kakadu JPEG2000 library.
+
+    -i CONVERT_LOCATION, --imagemagick-convert-location=CONVERT_LOCATION
+    The location of the 'convert' executable provided by ImageMagick.
+
+    -h, --help
+    Display this list of options
 
 Uses the VIPS Python module exclusively for processing to Pyramid TIFF files.
 
