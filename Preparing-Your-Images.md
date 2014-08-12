@@ -52,8 +52,6 @@ c = DivaConverter(input_directory, output_directory, data_output_directory)
 c.convert()
 ```
 
-Uses the VIPS Python module exclusively for processing to Pyramid TIFF files.
-
 ### Details of the JPEG2000 Processing Procedure
 
 We have performed [[extensive testing|JPEG 2000 encoding with Kakadu]] on JPEG2000 images using the [Kakadu](http://www.kakadusoftware.com) tools, specifically `kdu_compress`. This software has hundreds of options for encoding JPEG2000 images, so you should check out `kdu_compress -usage`. 
