@@ -1,9 +1,7 @@
-## Preparing your images using process.py
-
-`process.py` is a Python image processing script written to streamline the image conversion and scaling process. You can use it to convert images into JPEG2000 or Pyramid TIFF formats. The script is located at `build/processing/process.py`.
+To prepare images for use with Diva, we have written `process.py`, a Python image processing script that streamlines the image conversion and scaling process. You can use it to convert images into JPEG2000 or Pyramid TIFF formats for use with IIP Image Server. The script is located at `build/processing/process.py`.
 
 ### Dependencies
-To run process.py, you need:
+To use process.py, you need:
 * **Python** (version < 3.0)
 * **Kakadu command-line utilities** (to create JPEG2000 images)
 
