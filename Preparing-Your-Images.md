@@ -52,4 +52,4 @@ We have performed [[extensive testing|JPEG 2000 encoding with Kakadu]] on JPEG20
 
 `process.py` uses a set of options which we have determined are a good tradeoff between quality and filesize (Note the quotation marks around some options are required). 
 
-     kdu_compress -i input_file -o output_file "Clevels=5" "Cblk={64,64}" "Cprecincts={256,256},{256,256},{128,128}" "Creversible=yes" "Cuse_sop=yes" "Corder=LRCP" "ORGgen_plt=yes" "ORGtparts=R" -rate -,1,0.5,0.25
+    kdu_compress -i input_file -o output_file "Clevels=5" "Cblk={64,64}" "Cprecincts={256,256},{256,256},{128,128}" "Creversible=yes" "Cuse_sop=yes" "Corder=LRCP" "ORGgen_plt=yes" "ORGtparts=R" -rate -,1,0.5,0.25
