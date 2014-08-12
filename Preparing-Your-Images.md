@@ -1,5 +1,3 @@
-> **This documentation is outdated and in need of review.**
-
 # Processing Utilities
 
 ## process.py
