@@ -19,13 +19,15 @@ This library can be installed as part of VIPS on Mac OS X with [Homebrew](http:/
 ### Usage:
 Either run it with
 
-    python process.py [input_directory] [output_directory] [data_output_directory]
+    python process.py [options] [input_directory] [output_directory] [data_output_directory]
 
 or chmod it to executable (chmod +x process.py) and run it with
 
-    ./process.py [input_directory] [output_directory] [data_output_directory]
+    ./process.py [options] [input_directory] [output_directory] [data_output_directory]
 
-Where options can be:
+Where `[input_directory]` is your directory of existing images, `[output_directory]` is an existing directory where the script will place the converted images, and `[data_output_directory]` is a directory where the script will place a generated JSON file (named `output_directory.json`) which Diva will use to display the processed images.
+
+Available options are:
 
     -t, --type=TYPE
     The type of images this script should produce. Options are 'jpeg' or 'tiff'.
