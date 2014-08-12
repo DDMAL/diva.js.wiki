@@ -1,6 +1,4 @@
-# Processing Utilities
-
-## process.py
+## Preparing your images using process.py
 
 `process.py` is a Python image processing script written to streamline the image conversion and scaling process. You can use it to convert images into JPEG2000 or Pyramid TIFF formats. The script is located at `build/processing/process.py`.
 
