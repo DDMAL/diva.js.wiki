@@ -8,14 +8,16 @@
 
 ### Dependencies
 To run process.py, you need:
-* *Python (version < 3.0)*
-* Kakadu command-line utilities (to create JPEG2000 images)
+* **Python** (version < 3.0)
+* **Kakadu command-line utilities** (to create JPEG2000 images)
+
 You can download this library for free at:
 http://www.kakadusoftware.com/index.php?option=com_content&task=view&id=26&Itemid=22 
 
 To convert files to JPEG2000, specify the "-t jpeg" option when running this script or set the image_type parameter to "jpeg" when creating a DivaConverter object. This requires the "kdu_compress" executable included with the Kakadu JPEG2000 library; we assume the location of this executable to be "/usr/local/bin/kdu_compress" unless otherwise specified with the "-k" option.
 
-* [VIPS](http://www.vips.ecs.soton.ac.uk/index.php?title=VIPS) with the ImageMagick convert utility (to create TIFF images)
+* **[VIPS](http://www.vips.ecs.soton.ac.uk/index.php?title=VIPS) with the ImageMagick convert utility** (to create TIFF images)
+
 The `vipsCC` Python module is included with an installation of the VIPS image processing suite.
 
 This library can be installed as part of VIPS on Mac OS X with [Homebrew](http://brew.sh/): `brew install vips --with-imagemagick`
