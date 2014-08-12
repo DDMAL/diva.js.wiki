@@ -8,7 +8,7 @@
 
 ### Dependencies
 To run process.py, you need:
-* Python (version < 3.0)
+* *Python (version < 3.0)*
 * Kakadu command-line utilities (to create JPEG2000 images)
 You can download this library for free at:
 http://www.kakadusoftware.com/index.php?option=com_content&task=view&id=26&Itemid=22 
