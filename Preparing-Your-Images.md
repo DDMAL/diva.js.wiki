@@ -58,7 +58,7 @@ To create Pyramid TIFF files we recommend the [VIPS image processing suite](http
 	
     vips im_vips2tiff test.jpg 0001.tif:jpeg:75,tile:256x256,pyramid
 		
-where `jpeg:75` is the level of compression (other options include `none` and `deflate`, but `jpeg` is recommended as `deflate` might not work with the Python Imaging Library and `none` results in uncompressed images. For more, see the VIPS manual (link?).
+where `jpeg:75` is the level of compression (other options include `none` and `deflate`, but `jpeg` is recommended as `deflate` might not work with the Python Imaging Library and `none` results in uncompressed images. For more, see the [VIPS manual](http://www.vips.ecs.soton.ac.uk/supported/7.24/doc/html/libvips/index.html).
 
 
 You can use the `convert` command provided by the [ImageMagick software suite](http://www.imagemagick.org). For example, to convert a `JPEG` image named test.jpg into the pyramid .tif format, you might use the following command:
