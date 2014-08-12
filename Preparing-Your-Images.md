@@ -21,6 +21,7 @@ To convert files to JPEG2000, specify the "-t jpeg" option when running this scr
 The `vipsCC` Python module is included with an installation of the VIPS image processing suite.
 
 This library can be installed as part of VIPS on Mac OS X with [Homebrew](http://brew.sh/): `brew install vips --with-imagemagick`
+
 ### Usage:
 Either run it with
 
@@ -43,6 +44,13 @@ Where options can be:
 
     -h, --help
     Display this list of options
+
+You can also use this as a Python module:
+```
+import process
+c = DivaConverter(input_directory, output_directory, data_output_directory)
+c.convert()
+```
 
 Uses the VIPS Python module exclusively for processing to Pyramid TIFF files.
 
