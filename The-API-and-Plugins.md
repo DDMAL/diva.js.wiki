@@ -198,7 +198,7 @@ window.divaPlugins.push((function () {
 
 An anonymous function was used in this case, with a function that returns the plugin object defined and called immediately afterwards. This allows the local variable `documentData` to be truly local, as Javascript uses function scope for local variables.
 
-## Settings
+### To enable your plugin
 When the Diva instance is initialized, Diva only loads plugins for which there is a corresponding `enable[PluginName]` setting. To load your new plugin, you should include this setting. For example, if we wish to use the download plugin, our [Diva initialization block](https://github.com/DDMAL/diva.js/wiki/Installation#the-html-file) should contain `enableDownload: true` in the options section.
 
 ## The CSS
