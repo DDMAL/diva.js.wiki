@@ -137,6 +137,7 @@ Optional attributes are:
   ![Mouseover text screenshot](img/download-plugin.png "Also this")
 * `init`: a function executed near the beginning of the initialisation process, usually before the first AJAX request has completed; takes in one parameter, the settings object
 * `setupHook`: a function executed after the first AJAX request has completed
+* `destroy`: a function executed when `destroy()` is called on a Diva instance (`destroy` completely eradicates a Diva instance from the page). This should clean up any data or DOM elements introduced by the plugin.
 
 Now, to register the plugin with diva, we must add it to the `window.divaPlugins` array. This can be done using `window.divaPlugins.push()`. If we have a very simple plugin that does not require local variables, we could add the object directly, using object literal syntax:
 
@@ -196,6 +197,9 @@ window.divaPlugins.push((function () {
 ```
 
 An anonymous function was used in this case, with a function that returns the plugin object defined and called immediately afterwards. This allows the local variable `documentData` to be truly local, as Javascript uses function scope for local variables.
+
+## Settings
+When the Diva instance is initialized, Diva only loads plugins for which there is a corresponding `enable[PluginName]` setting. To load your new plugin, you should include this setting. For example, if we wish to use the download plugin, our [Diva initialization block](https://github.com/DDMAL/diva.js/wiki/Installation#the-html-file) should contain `enableDownload: true` in the options section.
 
 ## The CSS
 
