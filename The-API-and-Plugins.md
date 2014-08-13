@@ -1,5 +1,3 @@
-> **This documentation is outdated and in need of review.**
-
 Despite being a jQuery plugin itself, Diva.js has a modular plugin system that allows developers to easily add page-level functionality. There are two included plugins, the download plugin and the canvas plugin, both of which are enabled by default in the single-viewer demo. This wiki page contains documentation on configuring or disabling the existing plugins as well as a tutorial on how to create a new plugin.
 
 This page is still under construction, and will be updated when changes are made to the plugin system.
