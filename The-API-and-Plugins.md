@@ -109,10 +109,10 @@ parameters:
 
 Highlights regions on multiple pages.
 
-*  **removeHighlightsOnPage** (pageIndex)
+**removeHighlightsOnPage** (pageIndex)
 Resets the highlights for a single page. Note that page index refers to the 0-indexed page number, so that page index is one less than the page number visible in Diva.
 
-*  **resetHighlights**()
+**resetHighlights**()
 Reset the highlights object and removes all highlights from the document.
 
 See `source/js/plugins/highlight.js` for technical details of how and when the highlights are drawn.
