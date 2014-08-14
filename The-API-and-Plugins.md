@@ -69,12 +69,45 @@ First, you need to set `enableHighlight` when instantiating Diva:
 </script>
 ```
 
-Now, you can use the highlight plugin's methods to highlight regions on a page:
+Now, you can use the highlight plugin's methods on a Diva instance to highlight regions on a page. For example,
 
-*  highlightOnPage
-*  highlightOnPages
-*  removeHighlightsOnPage
-*  resetHighlights
+```
+// Instantiate Diva
+var diva = $('#diva-wrapper').data('diva');
+// Draw a highlight on the first page, 
+```
+**highlightOnPage** (pageIndex, regions, colour, divClass, callback)
+
+parameters:
+* pageIndex - The page index of the page to be highlighted
+* regions - An array of regions to highlight on the page. Each region is specified as an object of the following format:
+```
+{
+    'width': 350,
+    'height': 100,
+    'ulx': 500,
+    'uly': 200,
+    'divID': 'highlight'
+}
+```
+Where 'ulx' is the x-coordinate of the upper-left corner of the box to be highlighted, and 'uly' is the y-coordinate. This example would highlight a box of width 350 pixels and height 100 pixels, starting at the coordinate (500, 200). The coordinates, width, and height of highlights are specified at the maximum zoom level (original size of the images).
+
+**highlightOnPages** (pageIndexes, regions, colour, divClass)
+
+parameters:
+* pageIndexes - An array of the page indexes to be highlighted
+* regions - An array of regions to be highlighted
+* colour - A colour for the highlighted boxes, specified in RGBA CSS format (i.e. `(255, 0, 0, 0.5)` for 50% 
+transparent red)
+* divClass - The CSS class name that will be applied to highlights
+
+Highlights regions on multiple pages.
+
+*  **removeHighlightsOnPage** (pageIndex)
+Resets the highlights for a single page. Note that page index refers to the 0-indexed page number, so that page index is one less than the page number visible in Diva.
+
+*  **resetHighlights**()
+Reset the highlights object and removes all highlights from the document.
 
 ## Disabling a plugin
 
