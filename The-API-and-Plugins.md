@@ -81,7 +81,7 @@ diva.highlightOnPage(0, [region]);
 
 The available methods you can use to highlight using the highlight plugin are as follows:
 
-**highlightOnPage** (pageIndex, regions, colour, divClass, callback)
+##### highlightOnPage (pageIndex, regions, colour, divClass, callback)
 
 parameters:
 * `pageIndex` - The page index of the page to be highlighted
@@ -99,8 +99,7 @@ Where 'ulx' is the x-coordinate of the upper-left corner of the box to be highli
 * `colour` (optional) - A colour for the highlighted boxes, specified in RGBA CSS format (i.e. `(255, 0, 0, 0.5)` for 50% transparent red)
 * `divClass` (optional)- The CSS class name that will be applied to new highlight boxes
 
-**highlightOnPages** (pageIndexes, regions, colour, divClass)
-
+##### highlightOnPages (pageIndexes, regions, colour, divClass)
 parameters:
 * `pageIndexes` - An array of the page indexes to be highlighted
 * `regions` - An array of regions to be highlighted
@@ -109,10 +108,12 @@ parameters:
 
 Highlights regions on multiple pages.
 
-**removeHighlightsOnPage** (pageIndex)
+##### removeHighlightsOnPage (pageIndex)
+
 Resets the highlights for a single page. Note that page index refers to the 0-indexed page number, so that page index is one less than the page number visible in Diva.
 
-**resetHighlights**()
+##### resetHighlights()
+
 Reset the highlights object and removes all highlights from the document.
 
 See `source/js/plugins/highlight.js` for technical details of how and when the highlights are drawn.
