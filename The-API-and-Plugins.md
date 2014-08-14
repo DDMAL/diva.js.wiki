@@ -70,7 +70,7 @@ First, you need to set `enableHighlight` when instantiating Diva:
 ```
 
 Now, you can use the highlight plugin's methods on a Diva instance to highlight regions on a page. For example:
-```
+```javascript
 // Instantiate Diva
 var diva = $('#diva-wrapper').data('diva');
 // Define a page region to be highlighted
@@ -86,7 +86,7 @@ The available methods you can use to highlight using the highlight plugin are as
 parameters:
 * `pageIndex` - The page index of the page to be highlighted
 * `regions` - An array of regions to highlight on the page. Each region is specified as an object of the following format:
-```
+```javascript
 {
     'width': 350,
     'height': 100,
