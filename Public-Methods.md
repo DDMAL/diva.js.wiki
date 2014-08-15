@@ -216,7 +216,7 @@ The object format is as follows:
     'f': settings.inFullscreen, // A boolean representing whether the viewer is in fullscreen
     'g': settings.inGrid,       // A boolean representing whether the viewer is in grid mode
     'z': settings.zoomLevel,    // An int representing the current zoom level
-    'n': settings.pagesPerRow,  // An int representing the curreent number of pages per row in grid view
+    'n': settings.pagesPerRow,  // An int representing the current number of pages per row in grid view
     'i': string                 // The filename of the current page, if settings.enableFilename is true. Else, false.
     'p': settings.currentPageIndex // An int representing the current page index if settings.enableFilename is false. Else, false.
     'y': int                    // If in document view, the Y offset from the center of the current page.
