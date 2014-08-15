@@ -66,95 +66,98 @@ See below for a complete list of public methods.
 
 Destroys this instance, and tells plugins to clear any data (via each plugin's `destroy` method). Also clears all events in the [[Events system]].
 
-**Parameters:** none
+**Parameters:** none  
+**Returns:** none
 
 ### disableScrollable
 Disables document dragging, scrolling (by keyboard if set with `enableKeyScroll`), and zooming by double-clicking.
 
-**Parameters:** none
+**Parameters:** none  
+**Returns:** none
 
 ### enableScrollable
 Re-enables document dragging, scrolling (by keyboard if set with `enableKeyScroll`), and zooming by double-clicking.
 
-**Parameters:** none
+**Parameters:** none  
+**Returns:** none
 
 ### enterFullscreenMode
 Enter fullscreen mode if currently not in fullscreen mode. 
 This function will work even if enableFullscreen is set to false.
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** False if in fullscreen mode initially, true otherwise.
 
 ### enterGridView
 Enter grid view if currently not in grid view. Returns false if in grid view initially, true otherwise.
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** none
 
 ### getCurrentPage
 Get the page index of the current page (with indexing starting at 0).
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** An integer representing the current page number, 0-indexed.
 
 ### getCurrentPageDimensionsAtCurrentZoomLevel
 Get the dimensions of the current page at the current zoom level
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** An object of format `{ width: w, height: h }`.
 
 ### getCurrentPageFilename
 Get the filename of the current page.
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** A string containing the current page's filename.
 
 ### getCurrentPageIndex
 Get the page index of the current (visible) page (with indexing starting at 0).
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** An integer representing the current page number, 0-indexed.
 
 ### getCurrentPageNumber
 Get the page number of the current page (indexed starting at 1).
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** An integer representing the current page number, 1-indexed.
 
 ### getCurrentURL
 Gets the URL to the current state of the document viewer. This url includes hash parameters at the end of the URL that represent the viewer state. See `getState` for an enumeration of these properties.
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** A string containing the current page's full URL with viewer parameters.
 
 ### getFilenames
 Get an array of all filenames in the document. Filenames are those used by IIP Image server (i.e. the filenames of the processed images).
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** An array of strings representing each page's filename.
 
 ### getInstanceId
 Gets the instance ID -- essentially the selector without the leading '#' (i.e. "1-diva-"). (See `getInstanceSelector`).
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** A string representing the instance ID.
 
 ### getInstanceSelector
 Gets a string representing the CSS ID prefix for a the elements belonging to a document viewer instance. For example, if the viewer's ID is 1, the instance selector is "#1-diva-".
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** A string representing the instance selector.
 
 ### getItemTitle
 Returns the title of the document, based on the name of the directory of input (unprocessed) images.
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** A string representing the title of the document.
 
 ### getMaxZoomLevel
 Gets the maximum zoom level for the entire document.
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** An integer representing the maximum zoom level.
 
 ### getMaxZoomLevelForPage
@@ -169,13 +172,13 @@ Gets the maximum zoom level for a given page.
 ### getMinZoomLevel
 Gets the minimum possible zoom level (checks for validity first).
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** False if the zoom level is invalid, true otherwise.
 
 ### getNumberOfPages
 Gets the total number of pages in the document.
 
-**Parameters:**
+**Parameters:** none  
 **Returns:** False if the document view has not completed loading, otherwise an integer representing the number of pages.
 
 ### getPageDimensionsAtZoomLevel
@@ -191,13 +194,16 @@ Gets the dimensions of a given page index at a given zoom level. If you want the
 ### getPageIndex
 Get the page index (0-indexed) corresponding to a given filename.
 
-**Parameters:** string filename
+**Parameters:**
+
+* string filename - The filename of the page whose index is to be retrieved.
+
 **Returns:** -1 if page index does not exist, otherwise an integer representing a page index.
 
 ### getSettings
 Gets on object representing the current values of each setting for this instance of the document viewer. For documentation on these settings, see [[Settings]].
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** An object representing all settings of the document viewer instance.
 
 ### getState
@@ -218,19 +224,19 @@ The object format is as follows:
 }
 ```
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** An object representing the viewer state.
 
 ### getURLHash
 Get the string of parameters representing the hash section of the current URL (without the leading #). The hash includes the same information as the state object used by `getState()`.
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** A string representing hash parameters.
 
 ### getZoomLevel
 Gets the current zoom level.
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** An int representing the current zoom level.
 
 ### gotoPageByIndex
@@ -286,13 +292,13 @@ Determines if any part of a given page is currently in the viewport. See `isVert
 ### isReady
 Checks whether the viewer is fully loaded and ready to use.
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** True if the viewer has completed loading, false otherwise.
 
 ### leaveFullscreenMode
 Leave fullscreen mode if currently in fullscreen mode.
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** True if viewer was in fullscreen mode at calltime, false otherwise.
 
 ### leaveGridView
@@ -323,13 +329,13 @@ Set the zoom level of the document viewer.
 
 Toggles the viewer into and out of Fullscreen mode.
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** none
 
 ### toggleGridView
 Toggles the viewer into and out of Grid view.
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** none
 
 ### translateFromMaxZoomLevel
@@ -362,11 +368,11 @@ on the current zoom level).
 ### zoomIn
 Zooms the document viewer in by one zoom level. If in Grid view, switches to Document view.
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** False if the viewer is already at the maximum zoom level, otherwise true.
 
 ### zoomOut
 Zooms the document viewer out by one zoom level. If in Grid view, switches to Document view.
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** False if the viewer is already at the minimum zoom level, otherwise true.
