@@ -14,52 +14,53 @@ diva.goToPage(150);
 
 See below for a complete list of public methods.
 
-<table><tr><td>
-<h5>Contents</h5>
-<ul>
-<li><a href="#destroy">destroy</a><li>
-<li><a href="#disablescrollable">disableScrollable</a><li>
-<li><a href="#enablescrollable">enableScrollable</a><li>
-<li><a href="#enterfullscreenmode">enterFullscreenMode</a><li>
-<li><a href="#entergridview">enterGridView</a><li>
-<li><a href="#getcurrentpage">getCurrentPage</a><li>
-<li><a href="#getcurrentpagedimensionsatcurrentzoomlevel">getCurrentPageDimensionsAtCurrentZoomLevel</a><li>
-<li><a href="#getcurrentpagefilename">getCurrentPageFilename</a><li>
-<li><a href="#getcurrentpageindex">getCurrentPageIndex</a><li>
-<li><a href="#getcurrentpagenumber">getCurrentPageNumber</a><li>
-<li><a href="#getcurrenturl">getCurrentURL</a><li>
-<li><a href="#getfilenames">getFilenames</a><li>
-<li><a href="#getinstanceid">getInstanceId</a><li>
-<li><a href="#getinstanceselector">getInstanceSelector</a><li>
-<li><a href="#getitemtitle">getItemTitle</a><li>
-<li><a href="#getmaxzoomlevel">getMaxZoomLevel</a><li>
-<li><a href="#getmaxzoomlevelforpage">getMaxZoomLevelForPage</a><li>
-<li><a href="#getminzoomlevel">getMinZoomLevel</a><li>
-<li><a href="#getnumberofpages">getNumberOfPages</a><li>
-<li><a href="#getpagedimensionsatzoomlevel">getPageDimensionsAtZoomLevel</a><li>
-<li><a href="#getpageindex">getPageIndex</a><li>
-<li><a href="#getsettings">getSettings</a><li>
-<li><a href="#getstate">getState</a><li>
-<li><a href="#geturlhash">getURLHash</a><li>
-<li><a href="#getzoomlevel">getZoomLevel</a><li>
-<li><a href="#gotopagebyindex">gotoPageByIndex</a><li>
-<li><a href="#gotopagebyname">gotoPageByName</a><li>
-<li><a href="#gotopagebynumber">gotoPageByNumber</a><li>
-<li><a href="#inviewport">inViewport</a><li>
-<li><a href="#ispageinviewport">isPageInViewport</a><li>
-<li><a href="#isready">isReady</a><li>
-<li><a href="#leavefullscreenmode">leaveFullscreenMode</a><li>
-<li><a href="#leavegridview">leaveGridView</a><li>
-<li><a href="#setstate">setState</a><li>
-<li><a href="#setzoomlevel">setZoomLevel</a><li>
-<li><a href="#togglefullscreenmode">toggleFullscreenMode</a><li>
-<li><a href="#togglegridview">toggleGridView</a><li>
-<li><a href="#translatefrommaxzoomlevel">translateFromMaxZoomLevel</a><li>
-<li><a href="#translatetomaxzoomlevel">translateToMaxZoomLevel</a><li>
-<li><a href="#zoomin">zoomIn</a><li>
-<li><a href="#zoomout">zoomOut</a><li>
-</ul>
-</td></tr></table>
+---------------------
+
+##### Contents
+
+* [destroy](#destroy)
+* [disableScrollable](#disablescrollable)
+* [enableScrollable](#enablescrollable)
+* [enterFullscreenMode](#enterfullscreenmode)
+* [enterGridView](#entergridview)
+* [getCurrentPage](#getcurrentpage)
+* [getCurrentPageDimensionsAtCurrentZoomLevel](#getcurrentpagedimensionsatcurrentzoomlevel)
+* [getCurrentPageFilename](#getcurrentpagefilename)
+* [getCurrentPageIndex](#getcurrentpageindex)
+* [getCurrentPageNumber](#getcurrentpagenumber)
+* [getCurrentURL](#getcurrenturl)
+* [getFilenames](#getfilenames)
+* [getInstanceId](#getinstanceid)
+* [getInstanceSelector](#getinstanceselector)
+* [getItemTitle](#getitemtitle)
+* [getMaxZoomLevel](#getmaxzoomlevel)
+* [getMaxZoomLevelForPage](#getmaxzoomlevelforpage)
+* [getMinZoomLevel](#getminzoomlevel)
+* [getNumberOfPages](#getnumberofpages)
+* [getPageDimensionsAtZoomLevel](#getpagedimensionsatzoomlevel)
+* [getPageIndex](#getpageindex)
+* [getSettings](#getsettings)
+* [getState](#getstate)
+* [getURLHash](#geturlhash)
+* [getZoomLevel](#getzoomlevel)
+* [gotoPageByIndex](#gotopagebyindex)
+* [gotoPageByName](#gotopagebyname)
+* [gotoPageByNumber](#gotopagebynumber)
+* [inViewport](#inviewport)
+* [isPageInViewport](#ispageinviewport)
+* [isReady](#isready)
+* [leaveFullscreenMode](#leavefullscreenmode)
+* [leaveGridView](#leavegridview)
+* [setState](#setstate)
+* [setZoomLevel](#setzoomlevel)
+* [toggleFullscreenMode](#togglefullscreenmode)
+* [toggleGridView](#togglegridview)
+* [translateFromMaxZoomLevel](#translatefrommaxzoomlevel)
+* [translateToMaxZoomLevel](#translatetomaxzoomlevel)
+* [zoomIn](#zoomin)
+* [zoomOut](#zoomout)
+
+---------------------
 
 ### destroy
 
