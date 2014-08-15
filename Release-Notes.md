@@ -1,5 +1,5 @@
 ## 3.0 (beta)
-Version 3.0 (released July 2014) contains many new features and improvements:
+Version 3.0 (released Summer 2014) contains many new features and improvements:
 
 * JavaScript Performance improvements
 * Simplified setup by removing dependency on divaserve script
