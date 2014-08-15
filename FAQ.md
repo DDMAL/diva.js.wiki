@@ -1,5 +1,3 @@
-> **This documentation is outdated and in need of review.**
-
 Frequently Asked Questions
 ==========================
 
@@ -24,7 +22,3 @@ We welcome contributions! If you want to hack away at Diva, the easiest way to d
 What browsers and platforms are supported?
 ------------------------------------------
 diva.js has been tested on Chrome, Safari, Opera, and Firefox, on Mac OS X, Ubuntu 10.10, Windows XP and the iPad. It does _not_ currently work on any version of Internet Explorer. This is something we are working on.
-
-Why jQuery?
------------
-It's lightweight, is very well-documented and is much more fun to work with than pure Javascript.
