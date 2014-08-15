@@ -1,5 +1,3 @@
-> **This documentation is outdated and in need of review.**
-
 <table><tr><td>
 <h5>Contents</h5>
 <ol>
@@ -155,4 +153,4 @@ You would configure this setup by pointing the `iipServerBaseUrl` to `http://exa
 
 ### Memcached
 
-The 0.9.9 release of the IIP Image Server supports the definition of multiple memcached instances for caching pre-processed images. This dramatically reduces the response time of the tile server, and is especially useful for often-consulted books. Notes on how to set this up are available on the IIP website.
+The 0.9.9 release of the IIP Image Server supports the definition of multiple memcached instances for caching pre-processed images. This dramatically reduces the response time of the tile server, and is especially useful for often-consulted books. Notes on how to set this up are available on the [IIP website](http://iipimage.sourceforge.net/documentation/server/) (see Server Configuration).
