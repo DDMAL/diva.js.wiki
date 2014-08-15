@@ -6,10 +6,10 @@
 * [[Usage Instructions]]
   * [[Using the Plugins]]
 * Code Documentation
-    * [[Settings]]
-    * [[Public Methods]]
     * [[The API and Plugins]]
         * [[Events System]]
+    * [[Public Methods]]
+    * [[Settings]]
     * [[Development Notes]]
     * [[The Rendering Process]]
 * [[Document Security]]
