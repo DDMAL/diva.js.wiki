@@ -228,7 +228,7 @@ The object format is as follows:
 **Returns:** An object representing the viewer state.
 
 ### getURLHash
-Get the string of parameters representing the hash section of the current URL (without the leading #). The hash includes the same information as the state object used by `getState()`.
+Get the string of parameters representing the hash section of the current URL (without the leading #). The hash includes the same information as the state object used by [`getState()`](#getstate).
 
 **Parameters:** none  
 **Returns:** A string representing hash parameters.
@@ -269,7 +269,7 @@ Go to a particular page by its page number (1-indexed).
 
 ### inViewport
 
-Uses the `isVerticallyInViewport()` function, but the offset parameter is relative to a given page. Checks if any part of something (e.g. a highlight box on a particular page) is visible (i.e. its top, middle, or bottom falls within the current viewport).
+Uses the [`isVerticallyInViewport()`](#isverticallyinviewport) function, but the offset parameter is relative to a given page. Checks if any part of something (e.g. a highlight box on a particular page) is visible (i.e. its top, middle, or bottom falls within the current viewport).
 
 **Parameters:**
 
@@ -281,7 +281,7 @@ Uses the `isVerticallyInViewport()` function, but the offset parameter is relati
 
 ### isPageInViewport
 
-Determines if any part of a given page is currently in the viewport. See `isVerticallyInViewport()`.
+Determines if any part of a given page is currently in the viewport. See [`isVerticallyInViewport()`](#isverticallyinviewport).
 
 **Parameters:**
 
@@ -308,11 +308,11 @@ Leave Grid view.
 **Returns:** Returns true if the viewer was in Grid view at calltime, false otherwise.
 
 ### setState
-Align this Diva instance with a state object (as returned by `getState()`).
+Align this Diva instance with a state object (as returned by [`getState()`](#getstate)).
 
 **Parameters:**
 
-* object State - See `getState()` for object format.
+* object State - See [`getState()`](#getstate) for object format.
 
 **Returns:** none
 
