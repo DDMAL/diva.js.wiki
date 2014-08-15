@@ -100,7 +100,9 @@ If you wish to style your Diva front-end you can hand-edit the css/diva.css file
 If you wish to install from source, you can check out the code from [our GitHub repository](http://github.com/DDMAL/diva.js). To fully build Diva you will need the following dependencies:
 
  * the [LESS stylesheet compiler](http://lesscss.org)
- * the [Closure Javascript compiler](https://developers.google.com/closure/)
+ * the [Closure Javascript compiler](https://github.com/google/closure-compiler#google-closure-compiler)
+
+To streamline the compilation process, you can copy Closure compiler to your `$PATH`, or install on Mac OS X using `brew install closure-compiler`.
 
 To test Diva you will need [PhantomJS](http://phantomjs.org/).
 
@@ -113,6 +115,8 @@ The full installation gives you access to the un-minified JavaScript source, the
  * `./build.sh all`: Performs both less and minify. (Also copies relevant source files to the build directory.)
  * `./build.sh test`: Runs Diva's unit tests with [PhantomJS](http://phantomjs.org/).
  * `./build.sh release VERSION`: Builds the release package. `VERSION` is the release name, so `./build.sh release 3.0.0` will create `diva-3.0.0.tar.gz`. 
+
+You may need to specify the path to Closure compiler by changing the `CLOSURE_COMPILER_PATH` variable within the script.
 
 See the Code Documentation section of the [wiki sidebar](#) for more information about developing Diva.
 
