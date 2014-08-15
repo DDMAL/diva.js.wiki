@@ -137,7 +137,7 @@ Get an array of all filenames in the document. Filenames are those used by IIP I
 **Returns:** An array of strings representing each page's filename.
 
 ### getInstanceId
-Gets the instance ID -- essentially the selector without the leading '#' (i.e. "1-diva-"). (See `getInstanceSelector`).
+Gets the instance ID -- essentially the selector without the leading '#' (i.e. "1-diva-"). (See [`getInstanceSelector`](#getinstanceselector)).
 
 **Parameters:** none  
 **Returns:** A string representing the instance ID.
@@ -182,7 +182,7 @@ Gets the total number of pages in the document.
 **Returns:** False if the document view has not completed loading, otherwise an integer representing the number of pages.
 
 ### getPageDimensionsAtZoomLevel
-Gets the dimensions of a given page index at a given zoom level. If you want the dimensions for the current page, see `getCurrentPageDimensionsAtCurrentZoomLevel`. If the zoom level given is higher than maximum, returns the page dimensions at the maximum zoom level.
+Gets the dimensions of a given page index at a given zoom level. If you want the dimensions for the current page, see [`getCurrentPageDimensionsAtCurrentZoomLevel`](#getcurrentpagedimensionsatcurrentzoomlevel). If the zoom level given is higher than maximum, returns the page dimensions at the maximum zoom level.
 
 **Parameters:**
 
