@@ -21,7 +21,7 @@ By default, users viewing the document from a touch device (e.g. an iPad) are un
 
 This setting controls automatic height detection.
 
-When enableAutoHeight is set to false, Diva will not dynamically resize based on the height of the window (only outside of fullscreen mode; the document viewer will always dynamically resize in fullscreen mode). You can set Diva's height by setting the `height` property of the `.diva-outer` class in your CSS. Currently, using percentage heights is unsupported because of the way the `#diva-inner` element works.
+When enableAutoHeight is set to false, Diva will not dynamically resize based on the height of the window (only outside of fullscreen mode; the document viewer will always dynamically resize in fullscreen mode). You can set Diva's height by setting the `height` property of the `.diva-outer` class in your CSS. You can use a pixel measurement or percentage measurement; if you use a percentage, make sure that the Diva element's parent element has a determinate height.
 
 When enableAutoHeight is set to true, Diva will dynamically resize to maintain its initial proportion to the window height. Enabling automatic height detection is only recommended if the viewer is the only element on the page, or if there is nothing beneath it. Consequently, this is disabled by default.
 
