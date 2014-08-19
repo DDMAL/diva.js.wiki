@@ -281,7 +281,7 @@ Uses the `isVerticallyInViewport()` and `isHorizontallyInViewport` private funct
 
 **Parameters:**
 
-* int pageNumber - The page number the element is on.
+* int pageNumber - The page number the element is on (1-indexed).
 * int leftOffset - The x-offset of an element.
 * int topOffset - The y-offset of an element.
 * int width - The width of an element.
