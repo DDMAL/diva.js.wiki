@@ -81,7 +81,9 @@ Disables document dragging, scrolling (by keyboard if set with `enableKeyScroll`
 Returns distance between the top-left corner of diva-inner and the top-left corner of the current page along the longer axis. Works for both horizontal and vertical orientation.
 
 **Parameters:** 
-* int pageIndex - the index of the page to get distance for.  
+
+* int pageIndex - the index of the page to get distance for.
+
 **Returns:** the distance.
 
 ### enableScrollable
