@@ -291,7 +291,7 @@ Uses the `isVerticallyInViewport()` and `isHorizontallyInViewport` private funct
 
 ### isPageInViewport
 
-Determines if any part of a given page is currently in the viewport. See the `isVerticallyInViewport()` private function.
+Determines if any part of a given page is currently in the viewport. See the `isVerticallyInViewport()` and `isHorizontallyInViewport()` private functions.
 
 **Parameters:**
 
