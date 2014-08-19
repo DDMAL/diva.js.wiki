@@ -20,7 +20,7 @@ See below for a complete list of public methods.
 
 * [destroy](#destroy)
 * [disableScrollable](#disablescrollable)
-* [distanceBeforePage](#distanceBeforePage)
+* [distanceBeforePage](#distancebeforepage)
 * [enableScrollable](#enablescrollable)
 * [enterFullscreenMode](#enterfullscreenmode)
 * [enterGridView](#entergridview)
@@ -56,7 +56,7 @@ See below for a complete list of public methods.
 * [setZoomLevel](#setzoomlevel)
 * [toggleFullscreenMode](#togglefullscreenmode)
 * [toggleGridView](#togglegridview)
-* [toggleOrientation](#toggleOrientation)
+* [toggleOrientation](#toggleorientation)
 * [translateFromMaxZoomLevel](#translatefrommaxzoomlevel)
 * [translateToMaxZoomLevel](#translatetomaxzoomlevel)
 * [zoomIn](#zoomin)
