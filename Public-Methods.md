@@ -94,11 +94,8 @@ Enter grid view if currently not in grid view. Returns false if in grid view ini
 **Parameters:** none  
 **Returns:** none
 
-### getCurrentPage
-Get the page index of the current page (with indexing starting at 0).
-
-**Parameters:** none  
-**Returns:** An integer representing the current page number, 0-indexed.
+>### getCurrentPage
+Deprecated. Use [`getCurrentPageIndex`](#getcurrentpageindex) instead.
 
 ### getCurrentPageDimensionsAtCurrentZoomLevel
 Get the dimensions of the current page at the current zoom level
