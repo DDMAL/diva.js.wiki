@@ -287,7 +287,7 @@ Uses the `isVerticallyInViewport()` and `isHorizontallyInViewport` private funct
 * int width - The width of an element.
 * int height - The height of an element.
 
-**Returns:** True if the entirety of the element is visible (vertically), false otherwise.
+**Returns:** True if the entirety of the element is visible, false otherwise.
 
 ### isPageInViewport
 
