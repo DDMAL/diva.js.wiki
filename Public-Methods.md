@@ -20,6 +20,7 @@ See below for a complete list of public methods.
 
 * [destroy](#destroy)
 * [disableScrollable](#disablescrollable)
+* [distanceBeforePage](#distanceBeforePage)
 * [enableScrollable](#enablescrollable)
 * [enterFullscreenMode](#enterfullscreenmode)
 * [enterGridView](#entergridview)
@@ -55,6 +56,7 @@ See below for a complete list of public methods.
 * [setZoomLevel](#setzoomlevel)
 * [toggleFullscreenMode](#togglefullscreenmode)
 * [toggleGridView](#togglegridview)
+* [toggleOrientation](#toggleOrientation)
 * [translateFromMaxZoomLevel](#translatefrommaxzoomlevel)
 * [translateToMaxZoomLevel](#translatetomaxzoomlevel)
 * [zoomIn](#zoomin)
@@ -74,6 +76,12 @@ Disables document dragging, scrolling (by keyboard if set with `enableKeyScroll`
 
 **Parameters:** none  
 **Returns:** none
+
+### distanceBeforePage
+Returns distance between the top-left corner of diva-inner and the top-left corner of the current page along the longer axis. Works for both horizontal and vertical orientation.
+
+**Parameters:** the index of the page to get distance for.
+**Returns:** the distance.
 
 ### enableScrollable
 Re-enables document dragging, scrolling (by keyboard if set with `enableKeyScroll`), and zooming by double-clicking.
@@ -334,6 +342,12 @@ Toggles the viewer into and out of Grid view.
 
 **Parameters:** none  
 **Returns:** none
+
+### toggleOrientation
+Switches between vertical orientation and horizontal orientation (where y or x, respectively, is the primary axis).
+
+**Parameters:** none
+**Returns:** true if document is vertically oriented, false if horizontal.
 
 ### translateFromMaxZoomLevel
 Translates a measurement from the zoom level on the largest size to one on the current zoom level.
