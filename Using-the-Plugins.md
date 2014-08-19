@@ -35,13 +35,6 @@ The sliders you can adjust are as follows:
 * Zoom level. Default range: the minimum zoom level to the maximum zoom level
   (less on touch devices; see the last paragraph). Initial value: the current
   zoom level.
-* Red channel (the amount of red in the image). Default range: -50 to 50.
-  Initial value: 0. A negative value results in an image that contains more
-  teal.
-* Green channel. Default range: -50 to 50. Initial value: 0. A negative value
-  results in an image that is more magenta.
-* Blue channel. Default range: -50 to 50. Initial value: 0. A negative value
-  results in an image that is more yellow.
 
 To adjust a particular slider, click on the relevant icon. When you move the
 slider, the preview image will be updated immediately, but the larger image is
@@ -51,14 +44,14 @@ the browser in the process), so it's a good idea to be cautious about viewing
 images at high zoom levels, especially if you're on a low-powered computer.
 
 To navigate the image, you can click-and-drag (one-finger scroll on a touch
-device), use the scroll wheel or scrollbars, or click on the preview (the blue
+device), use the scroll wheel, arrow keys, or scrollbars, or click on the preview (the blue
 box shows you where you currently are). You can see a screenshot of this
 feature in action below.
 
 [[img/canvas-demo.png]]
 
-diva.js will remember any changes you've applied, so that the next time you
-activate this plugin for the same image, the changes that you last applied will
+Diva.js will remember any changes you've applied, so that the next time you
+activate the canvas plugin for the same image, the changes that you last applied will
 be reapplied. You can tell if a page has had changes applied to it by looking
 at the colour of the plugin icon in document view &mdash; if it is blue, then
 changes have been applied:
@@ -75,8 +68,7 @@ This plugin will work in all browsers that support the HTML5 `canvas` element,
 including IE9+, Firefox 2+, Safari 3.1+, Chrome 4+, and Opera 9+.
 
 If you are viewing the plugin on a touch device (e.g., an iPad), then there are
-some limitations to using this plugin due to hardware constraints. More
-on that is available [[here|Mobile]].
+some limitations to using this plugin due to hardware constraints.
 
 ## The download plugin
 
