@@ -80,7 +80,8 @@ Disables document dragging, scrolling (by keyboard if set with `enableKeyScroll`
 ### distanceBeforePage
 Returns distance between the top-left corner of diva-inner and the top-left corner of the current page along the longer axis. Works for both horizontal and vertical orientation.
 
-**Parameters:** the index of the page to get distance for.
+**Parameters:** 
+* int pageIndex - the index of the page to get distance for.  
 **Returns:** the distance.
 
 ### enableScrollable
@@ -346,7 +347,7 @@ Toggles the viewer into and out of Grid view.
 ### toggleOrientation
 Switches between vertical orientation and horizontal orientation (where y or x, respectively, is the primary axis).
 
-**Parameters:** none
+**Parameters:** none  
 **Returns:** true if document is vertically oriented, false if horizontal.
 
 ### translateFromMaxZoomLevel
