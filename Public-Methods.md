@@ -277,19 +277,21 @@ Go to a particular page by its page number (1-indexed).
 
 ### inViewport
 
-Uses the [`isVerticallyInViewport()`](#isverticallyinviewport) function, but the offset parameter is relative to a given page. Checks if any part of something (e.g. a highlight box on a particular page) is visible (i.e. its top, middle, or bottom falls within the current viewport).
+Uses the `isVerticallyInViewport()` and `isHorizontallyInViewport` private functions, but the offset parameters are relative to a given page. Checks if any part of something (e.g. a highlight box on a particular page) is visible (i.e. its top, left, middle, right, or bottom falls within the current viewport).
 
 **Parameters:**
 
 * int pageNumber - The page number the element is on.
+* int leftOffset - The x-offset of an element.
 * int topOffset - The y-offset of an element.
+* int width - The width of an element.
 * int height - The height of an element.
 
 **Returns:** True if the entirety of the element is visible (vertically), false otherwise.
 
 ### isPageInViewport
 
-Determines if any part of a given page is currently in the viewport. See [`isVerticallyInViewport()`](#isverticallyinviewport).
+Determines if any part of a given page is currently in the viewport. See the `isVerticallyInViewport()` private function.
 
 **Parameters:**
 
