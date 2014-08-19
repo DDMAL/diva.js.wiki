@@ -15,6 +15,8 @@ available [here](https://github.com/DDMAL/diva.js/wiki/The-API-and-Plugins#exist
 Additionally, site administrators can create custom plugins. More information
 on that is available [here](https://github.com/DDMAL/diva.js/wiki/The-API-and-Plugins#tutorial-writing-your-own-plugin).
 
+If you are interested in using the highlight plugin's API to highlight regions of pages in Diva, see the API documentation [here](https://github.com/DDMAL/diva.js/wiki/The-API-and-Plugins#using-the-highlight-plugin).
+
 ## The canvas plugin
 
 [[img/canvas-icon.png]]
