@@ -1,6 +1,4 @@
-> **This documentation is outdated and in need of review.**
-
-Diva.js uses a number of variables that behave like instance variables but are instead stored in a private `settings` object. Some can be set by the user, as explained in the User-configurable settings section below. Others cannot be modified by the user when creating the document viewer, as their default values may be necessary for the document viewer for work; these settings are listed in the [Other settings][1] section.
+Diva.js uses a number of variables that behave like instance variables but are instead stored in a private `settings` object. Some can be set by the user, as explained in the User-configurable settings section below. Others cannot be modified by the user when creating the document viewer, as their default values may be necessary for the document viewer for work; these settings are listed in the [Other settings](#other-settings) section.
 
 These settings are all referenced in the form `settings.variableName` within the actual code. For instance, to access or change the fixedPadding while in diva.js (or from a plugin), use `settings.fixedPadding`.
 
@@ -17,11 +15,75 @@ $('#diva-wrapper').diva({
 });
 ```
 
-The full list of such settings is below.
+Required settings:
+* [`objectData`](#objectdata)
+* [`iipServerURL`](#iipserverurl)
+* [`imageDir`](#imagedir)
+
+Find the full list of such settings below.
+
+---
+
+# User-configurable Settings
+
+* [adaptivePadding](#adaptivepadding)
+* [arrowScrollAmount](#arrowscrollamount)
+* [blockMobileMove](#blockmobilemove)
+* [objectData](#objectdata)
+* [enableAutoHeight](#enableautoheight)
+* [enableAutoTitle](#enableautotitle)
+* [enableAutoWidth](#enableautowidth)
+* [enableCanvas](#enablecanvas)
+* [enableDownload](#enabledownload)
+* [enableFilename](#enablefilename)
+* [enableFullscreen](#enablefullscreen)
+* [enableGotoPage](#enablegotopage)
+* [enableGridIcon](#enablegridicon)
+* [enableGridControls](#enablegridcontrols)
+* [enableKeyScroll](#enablekeyscroll)
+* [enableSpaceScroll](#enablespacescroll)
+* [enableLinkIcon](#enablelinkicon)
+* [enableSpaceScroll](#enablespacescroll)
+* [enableToolbar](#enabletoolbar)
+* [enableZoomControls](#enablezoomcontrols)
+* [fixedPadding](#fixedpadding)
+* [fixedHeightGrid](#fixedheightgrid)
+* [goDirectlyTo](#godirectlyto)
+* [iipServerURL](#iipserverurl)
+* [inFullscreen](#infullscreen)
+* [inGrid](#ingrid)
+* [imageDir](#imagedir)
+* [maxPagesPerRow](#maxpagesperrow)
+* [maxZoomLevel](#maxzoomlevel)
+* [minPagesPerRow](#minpagesperrow)
+* [minZoomLevel](#minzoomlevel)
+* [onModeToggle](#onmodetoggle)
+* [onViewToggle](#onviewtoggle)
+* [onJump](#onjump)
+* [onPageLoad](#onpageload)
+* [onReady](#onready)
+* [onScroll](#onscroll)
+* [onScrollDown](#onscrolldown)
+* [onScrollUp](#onscrollup)
+* [onZoom](#onzoom)
+* [onZoomIn](#onzoomin)
+* [onZoomOut](#onzoomout)
+* [pageLoadTimeout](#pageloadtimeout)
+* [pagesPerRow](#pagesperrow)
+* [rowLoadTimeout](#rowloadtimeout)
+* [throbberTimeout](#throbbertimeout)
+* [tileHeight](#tileheight)
+* [tileWidth](#tilewidth)
+* [toolbarParentSelector](#toolbarparentselector)
+* [verticallyOriented](#verticallyoriented)
+* [viewerHeightPadding](#viewerheightpadding)
+* [viewerWidthPadding](#viewerwidthpadding)
+* [viewportMargin](#viewportmargin)
+* [zoomLevel](#zoomlevel)
 
 ### adaptivePadding
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** 0.05
 *   **Comment (in the code):** The ratio of padding to the page dimension
 
@@ -29,163 +91,187 @@ A float, between 0 and 1, that determines the padding between pages (vertically)
 
 To disable adaptive padding and instead used a fixed padding per page, set this to 0; the fixed padding per page can then be set in [`settings.fixedPadding`][2].
 
+### arrowScrollAmount
+
+*   **Required:** No
+*   **Default value:** 40
+*   **Comment (in the code):** The amount (in pixels) to scroll by when using the arrow keys
+
+An integer that specifies the scroll amount when [`settings.enableKeyScroll`](#enablekeyscroll) is set to true. If `enableKeyScroll` is false, the arrow keys defer to default browser behavior and this setting has no effect.
+
 ### blockMobileMove
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** true
 *   **Comment (in the code):** Prevent moving or scrolling the page on mobile devices
 
 By default, users viewing the document from a touch device (e.g. an iPad) are unable to move the webpage, to give it more of an app-like feel. This also results in users being unable to scroll the page, which is fine if the document viewer is the only element on the page; if this is not the case, then this behaviour is undesired, in which case it can be disabled by setting `blockMobileMove` to false.
 
-### contained
+### objectData
 
-*   **Mandatory:** No
-*   **Default value:** false
-*   **Comment (in the code):** Determines the location of the fullscreen icon
+*   **Required:** Yes
+*   **Default value:** none
+*   **Comment (in the code):** URL to the JSON file that provides the object dimension data
 
-This setting controls the position of the fullscreen icon. If set to true, as in `demo/integrated-demo.html`, then the `relative-position` class will be added to the container element (setting the container element's position to `relative`, and the slider section of the toolbar will be moved over slightly to make room for the fullscreen icon. Otherwise, the fullscreen icon will simply appear at the top left corner of the page. 
+The address to the script serving up the JSON data. Note that this URL must be on the same domain (including subdomain and port) as the frontend. If the document viewer is located on a different server than the JSON file, the webserver serving the JSON should be configured for CORS. See more about this issue in our [setup documentation](https://github.com/DDMAL/diva.js/wiki/Installation#a-note-about-cross-site-requests).
 
-### divaserveURL
-
-The address to the script serving up the JSON data. Note that this URL must be on the same domain (including subdomain and port) as the frontend. If the divaserve script is located on a different server, it's possible to use a proxy - for instance, in the demos, `divaserveURL` is set to use the `demo.php` file in the `demo/` directory, which acts as a proxy to the divaserve script on ddmal.music.mcgill.ca (for demonstration purposes only). Proxying can also be done by the web server itself; with nginx, for example, one could use `proxy_pass`.
-
-Relative and absolute URLs should all work. There is no need to include the domain name and port as they should be the same as the domain name and port of the document viewer page.
+`objectData` can be specified as either a relative or absolute path. There is ordinarily no need to include the domain name and port as they will be the same as the domain name and port of the document viewer page.
 
 Format:
 
 ```javascript
 $('#diva-wrapper').diva({
     // ...
-    backendServer: "divaserve.php",
+    objectData: '/diva.js/try/demo/beromunster.json',
     // ...
 });
-```    
+```
 
 ### enableAutoHeight
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** false
 *   **Comment (in the code):** Automatically adjust height based on the window size
 
-This setting controls automatic height detection. If set to false, the document viewer will not dynamically resize based on the height of the window (only outside of fullscreen mode; the document viewer will always dynamically resize in fullscreen mode). Enabling automatic height detection is only recommended if the viewer is the only element on the page, or if there is nothing beneath it. Consequently, this is disabled by default.
+This setting controls automatic height detection. If set to false, the document viewer will not dynamically resize based on the height of the window if you use a pixel dimension in your CSS. You can use a pixel measurement or percentage measurement in your CSS; if you use a percentage, make sure that the Diva element's parent element has a determinate height. Enabling automatic height detection is only recommended if the viewer is the only element on the page, or if there is nothing beneath it. Consequently, this is disabled by default.
+
+Regardless of this setting, the document viewer will always fill the window in fullscreen mode.
 
 ### enableAutoTitle
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** true
 *   **Comment (in the code):** Shows the title within a div of id diva-title
 
-If set to true, a div element with id `?-diva-title` (where ? is the number of the document viewer, 1-indexed) will be created as the first child of the wrapper element (the element that the document viewer is created upon), and that div will contain the title of the document. This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the [`getItemTitle()`][4] method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting the 'diva-title' class.
+If set to true, Diva displays the title (the name of the unprocessed input image directory) above the document viewer. The title is a div element with id `?-diva-title` (where ? is the number of the document viewer, 1-indexed). This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the [`getItemTitle()`][4] method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting the 'diva-title' class.
 
 ### enableAutoWidth
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** true
 *   **Comment (in the code):** Automatically adjust width based on the window size
 
-If set to false, the document viewer will not dynamically resize based on the width of the window (only outside of fullscreen mode; the document viewer will always dynamically resize in fullscreen mode). To ensure that the viewer is always horizontally centred, set the horizontal margins to `auto` in the CSS (e.g. `margin: 0 auto`).
+This setting controls automatic width detection. When **enableAutoWidth** is set to true, Diva dynamically resizes to maintain its initial proportion relative to the browser window size. If the outer container has no `width` CSS property, this means the Diva element will fill the browser window width, with a margin determined by [viewerWidthPadding](#viewerwidthpadding).
+
+When **enableAutoWidth** is set to false, Diva simply fills its parent element. You can then control Diva's width easily by setting the `width` CSS property on the Diva element. See an example [here](https://github.com/DDMAL/diva.js/wiki/Integrating-Diva#enableautowidth).
 
 ### enableCanvas
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** true
 *   **Comment (in the code):** Used for the canvas plugin
 
-Set this to false to disable the canvas plugin. A user's guide to the canvas plugin can be found [here][5]. You can also configure certain settings used by the canvas plugin; more information on that can be found [here][6].
+Set this to false to disable the canvas plugin. A user's guide to the canvas plugin can be found [here](https://github.com/DDMAL/diva.js/wiki/Using-the-Plugins#the-canvas-plugin). You can also configure certain settings used by the canvas plugin; more information on that can be found [here](https://github.com/DDMAL/diva.js/wiki/The-API-and-Plugins#configuring-the-canvas-plugin).
 
 ### enableDownload
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** true
 *   **Comment (in the code):** Used for the download plugin
 
-Set this to false to disable the download plugin. A user's guide to the download plugin can be found [here][7].
+Set this to false to disable the download plugin. A user's guide to the download plugin can be found [here](https://github.com/DDMAL/diva.js/wiki/Using-the-Plugins#the-download-plugin)).
 
 ### enableFilename
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** true
 *   **Comment (in the code):** Uses filenames and not page numbers for links (i=bm_001.tif, not p=1)
 
-If set to true, the `p` hash parameter will be disabled and the viewer will instead make use of the `i` [hash parameter][8], which uses the filename. For instance, to go to the second page, one would have to specify `i=bm_002.tif` instead of `p=2`.
+If set to true, the `p` hash parameter will be disabled and the viewer will instead make use of the `i` [hash parameter](#enablelinkicon), which uses the filename. For instance, to go to the second page, one would have to specify `i=bm_002.tif` instead of `p=2`.
 
 ### enableFullscreen
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** true
 *   **Comment (in the code):** Enable or disable fullscreen icon (mode still available)
 
-Enable or disable the appearance of the fullscreen icon, which toggles fullscreen mode. If set to false, the icon will not appear, but it will still be possible to toggle fullscreen mode through the [public functions][9] and the `f` [hash parameter][9].
+Enable or disable the appearance of the fullscreen icon, which toggles fullscreen mode. If set to false, the icon will not appear, but it will still be possible to toggle fullscreen mode through the [public functions](https://github.com/DDMAL/diva.js/wiki/Public-Methods#togglefullscreenmode) and the `f` [hash parameter](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash).
 
 ### enableGotoPage
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** true
 *   **Comment (in the code):** A "go to page" jump box
 
-Set to true if you want a "Go to page" input field, where the user can enter the page number they want to jump directly to (shown in the screenshot below):
+When true, a "Go to page" input field is displayed in the upper right corner. It can be used can enter a page number to jump to (shown in the screenshot below):
 
-![Screenshot][10]
+![img/jumping-to-a-page.png]
 
 ### enableGridIcon
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** true
 *   **Comment (in the code):** A grid view of all the pages
 
-Set to true if you want to enable the icon for toggling grid view. If this is set to false, the icon will not appear but it will still be possible to toggle grid view using the [public functions][9] and the `g` [hash parameter][9].
+Set to true if you want to enable the icon for toggling grid view. If this is set to false, the icon will not appear but it will still be possible to toggle grid view using the [public functions](https://github.com/DDMAL/diva.js/wiki/Public-Methods#togglegridview) and the `g` [hash parameter](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash).
 
-### enableGridSlider
+### enableGridControls
 
-*   **Mandatory:** No
-*   **Default value:** true
-*   **Comment (in the code):** Slider to control the pages per grid row
+*   **Required:** No
+*   **Default value:** 'buttons'
+*   **Comment (in the code):** Specify control of pages per grid row in Grid view. Possible values: 'buttons' (+/-), 'slider'. Any other value disables the controls.
 
-Controls the "pages per row" slider in grid view. If this is disabled, then it's not possible to change the number of pages per row except through the `n` [hash parameter][9] or the [`setPagesPerRow()`][9] public function.
+Sets the type of (or deactivates) the "pages per row" control in grid view. Can be set to 'buttons' to display plus and minus buttons, 'slider' to display a pages-per-row slider, or 'none' to not display any control. If set to 'none', then it's not possible to change the number of pages per row except through the `n` [hash parameter](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash).
 
 ### enableKeyScroll
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** true
-*   **Comment (in the code):** Scrolling using the page up/down keys
+*   **Comment (in the code):** Captures scrolling using the arrow and page up/down keys regardless of page focus. When off, defers to default browser scrolling behavior.
 
-If set to true, the user can scroll down through the document by pressing the page up and page down keys anywhere on the page. This overrides the default page up/down key behaviour of scrolling the page (as opposed to the document viewer), and can be disabled if desired.
-
-### enableLinkIcon
-
-*   **Mandatory:** No
-*   **Default value:** true
-*   **Comment (in the code):** Controls the visibility of the link icon
-
-Controls the presence of the link icon, in the top right corner. If set to false, the icon will no longer appear but the [hash parameters][9] will still work. 
+When set to true, the user can scroll through the document by using the arrow, page up, and page down keys anywhere on the page. This overrides the default arrow and page up/down keys behaviour of scrolling the page (as opposed to the document viewer), and can be disabled if desired (i.e. if there is other content on the webpage that the user may wish to scroll).
 
 ### enableSpaceScroll
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** false
 *   **Comment (in the code):** Scrolling down by pressing the space key
 
-If set to true, the user can scroll down through the document by pressing the space key anywhere on the page. Set to false initially to prevent interference with possible search bars or input boxes.
+When set to true, pressing the spacebar scrolls the document viewer rather than the entire webpage.
 
-### enableZoomSlider
+### enableLinkIcon
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** true
-*   **Comment (in the code):** Enable or disable the zoom slider (for zooming in and out)
+*   **Comment (in the code):** Controls the visibility of the link icon
 
-Controls the zoom slider in document viewer. If there is no zoom slider, then the user can still zoom in and out, but can only do it through double-clicking (or pinch-zooming on a touch device).
+Controls the presence of the link icon, in the top right corner. If set to false, the icon will no longer appear but the [hash parameters](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash) will still work. 
+
+### enableSpaceScroll
+
+*   **Required:** No
+*   **Default value:** false
+*   **Comment (in the code):** Scrolling down by pressing the space key
+
+If set to true, the user can scroll down through the document by pressing the space key anywhere on the page. Set to false initially to prevent interference with search bars or input boxes.
+
+### enableToolbar
+
+*   **Required:** No
+*   **Default value:** true
+*   **Comment (in the code):** Enables the toolbar. Note that disabling this means you have to handle all controls yourself by using Diva's [Public Methods].
+
+When set to true, shows the toolbar.
+
+### enableZoomControls
+
+*   **Required:** No
+*   **Default value:** 'buttons'
+*   **Comment (in the code):** Specify controls for zooming in and out. Possible values: 'buttons' (+/-), 'slider'. Any other value disables the controls.
+
+Sets the type of (or deactivates) the zoom control in document view. Can be set to 'buttons' to display plus and minus buttons, 'slider' to display a zoom slider, or 'none' to not display any zoom control. If set to 'none', then the user can still zoom in and out, but can only do it through double-clicking (or pinch-zooming on a touch device).
 
 ### fixedPadding
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** 10
 *   **Comment (in the code):** Fallback if adaptive padding is set to 0
 
-The number of pixels of padding between pages and on the left and right sides of pages. Only used if [`settings.adaptivePadding`][11] is set to 0. If the width of the pages is sufficiently smaller than the width of the document viewer, then the width will vary; however, this setting will always dictate the minimum width when adaptive padding is set to 0.
+The number of pixels of padding between pages and on the left and right sides of pages. Only used if [`settings.adaptivePadding`](#adaptivepadding) is set to 0. If the width of the pages is sufficiently smaller than the width of the document viewer, then the width will vary; however, this setting will always dictate the minimum width when adaptive padding is set to 0.
 
 ### fixedHeightGrid
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** true
 *   **Comment (in the code):** So each page in grid view has the same height (only widths differ)
 
@@ -193,115 +279,108 @@ If set to true, all images will have the same height in grid view. If set to fal
 
 Here is an example of a document with one page significantly wider than the rest, with `fixedHeightGrid` set to false:
 
-![Screenshot][12]
+![Screenshot](img/fixed-width-grid.png)
 
 The alternative for this document would be to set it to true, resulting in the following sparse-looking grid:
 
-![Screenshot][13]
+![Screenshot](img/fixed-height-grid.png)
 
 ### goDirectlyTo
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** 0
 *   **Comment (in the code):** Default initial page to show (0-indexed)
 
-This determines the first page that is shown when loading the document viewer. Zero-indexed, so to load page 10, set this to 9. Overridden by the `p` or `i` [hash parameters][9] (see [`settings.enableFilename`][14]).
+This determines the first page that is shown when loading the document viewer. It is zero-indexed, so to load page number 10 (as seen in the page number label on Diva), set this to 9. Overridden by the `p` or `i` [hash parameters](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash) (see [`settings.enableFilename`](#enablefilename)).
 
 ### iipServerURL
 
-The address to the IIPImage server script. Format:
+*   **Required:** Yes
+*   **Default value:** 0
+*   **Comment (in the code):** The URL to the IIPImage installation, including the `?FIF=`
+
+The address to the IIPImage server script serving the image. Example:
 
 ```javascript
 $('#diva-wrapper').diva({
     // ...
-    iipServerURL: "http://www.example.com/path-to-cgi-directory/iipsrv-script-name",
+    iipServerURL: "http://www.example.com/fcgi-bin/iipsrv.fcgi",
     // ...
 });
 ```
+
+See [our documentation on setting up IIP Image Server](https://github.com/DDMAL/diva.js/wiki/Installation#setting-up-the-backend-iipimage).
 
 ### inFullscreen
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** false
 *   **Comment (in the code):** Set to true to load fullscreen mode initially
 
-Set to true to enter fullscreen mode initially (upon page load). Can be overridden if the `f` [hash parameter][9] is set to false.
+Set to true to enter fullscreen mode initially (upon page load). Can be overridden if the `f` [hash parameter](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash) is set to false.
 
 ### inGrid
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** false
 *   **Comment (in the code):** Set to true to load grid view initially
 
-Set to true to enter grid view initially (upon page load). Can be overridden if the `g` [hash parameter][9] is set to false. 
+Set to true to enter grid view initially (upon page load). Can be overridden if the `g` [hash parameter](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash) is set to false. 
 
 ### imageDir
 
-*   **Mandatory:** Yes
+*   **Required:** Yes
 *   **Default value:** null
 
-The image directory, relative to the root defined in `imageRoot`. No trailing or leading slashes necessary. Format:
+The absolute path of the directory that contains the images on the IIP Image Server if you don't have the `FILESYSTEM_PREFIX` variable set for IIP; otherwise, the path of the images relative to `FILESYSTEM_PREFIX`. 
+
+Example:
 
 ```javascript
 $('#diva-wrapper').diva({
     // ...
-    imageDir: "beromunster",
+    imageDir: "/mnt/images/beromunster",
     // ...
 });
 ```
 
-### imageRoot
-
-*   **Mandatory:** Yes
-*   **Default value:** null
-
-The absolute path to the images on the IIP Image Server if you don't have the `FILESYSTEM_PREFIX` variable set for IIP; otherwise it's the path to the images relative to `FILESYSTEM_PREFIX`. Format:
-
-```javascript
-$('#diva-wrapper').diva({
-    // ...
-    imageRoot: "/mnt/images",
-    // ...
-});
-```
-
-Compatibility note: Previous versions of Diva appended this to the end of the `iipImageServer` setting. As of 2.2.1 this is a separate setting.
+> Compatibility note: Previous versions of Diva appended this to the end of the `iipImageServer` setting. As of 2.2.1 this is a separate setting.
 
 ### maxPagesPerRow
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** 8
 *   **Comment (in the code):** Maximum number of pages per row, grid view
 
-Controls the maximum number of pages per row to display in grid view. Should be equal to or greater than [`settings.minPagesPerRow`][15] (if not, will be set to `settings.minPagesPerRow`). This value is used by the grid slider and when validating the `n` [hash parameter][9].
+Controls the maximum number of pages per row to display in grid view. Should be equal to or greater than [`settings.minPagesPerRow`](#minpagesperrow). If it is not, it will be set to `settings.minPagesPerRow`(#minpagesperrow). This value is used by the grid slider and when validating the `n` [hash parameter](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash).
 
 ### maxZoomLevel
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** -1
 *   **Comment (in the code):** Optional; defaults to the max zoom returned in the JSON response
 
-Controls the maximum zoom level in document view. Should be equal to or less than the actual lowest max zoom level of the document, as determined by the divaserve script (if not, will be set to it). This value is used by the zoom slider and when validating the `z` [hash parameter][9].
+Controls the maximum zoom level in document view. Should be equal to or less than the actual largest zoom level of the document as determined by IIP Image Server. If it is not, it will be set to this level. This value is used by the zoom controls and when validating the `z` [hash parameter](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash).
 
 ### minPagesPerRow
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** 2
 *   **Comment (in the code):** 2 for the spread view. Recommended to leave it
 
-Controls the minimum number of pages per row to display in grid view. Should be at least 2 (if not, will be set to 2). This value is used by the slider and when validating the `n` [hash parameter][9].
+Controls the minimum number of pages per row to display in grid view. Should be at least 2 (if not, will be set to 2). This value is used by the pages-per-row control in grid view and when validating the `n` [hash parameter](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash).
 
 ### minZoomLevel
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** 0
 *   **Comment (in the code):** Defaults to 0 (the minimum zoom)
 
-Controls the minimum zoom level in document view. This must be greater than or equal to 0 and less than [`settings.maxZoomLevel`][16] (or equal to it, if you wish to disable zooming entirely).
+Controls the minimum zoom level in document view. This must be greater than or equal to 0 and less than [`settings.maxZoomLevel`](#maxzoomlevel) (or equal to it, if you wish to disable zooming entirely).
 
-### onModeToggle
+> ### onModeToggle (deprecated)
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** null
 *   **Comment (in the code):** Callback for toggling fullscreen mode
 
@@ -319,9 +398,11 @@ $('#diva-wrapper').diva({
 });
 ``` 
 
-### onViewToggle
+> ### onViewToggle
 
-*   **Mandatory:** No
+> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+
+*   **Required:** No
 *   **Default value:** null
 *   **Comment (in the code):** Callback for switching between grid and document view
 
@@ -337,15 +418,17 @@ $('#diva-wrapper').diva({
     },
     // ...
 });
-```    
+```
 
-### onJump
+> ### onJump
 
-*   **Mandatory:** No
+> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+
+*   **Required:** No
 *   **Default value:** null
 *   **Comment (in the code):** Callback function for jumping to a specific page (using the gotoPage feature)
 
-A callback function that will be executed each time the user attempts to go straight to a page using the "Go to page" box. Can be wrapped in an anonymous function that takes the desired page number (0-indexed) as the parameter (optional). Will only be used if [`settings.enableGotoPage`][17] is set to true.
+A callback function that will be executed each time the user attempts to go straight to a page using the "Go to page" box. Can be wrapped in an anonymous function that takes the desired page number (0-indexed) as the parameter (optional). Will only be used if [`settings.enableGotoPage`](#enablegotopage) is set to true.
 
 Format:
 
@@ -357,11 +440,13 @@ $('#diva-wrapper').diva({
     },
     // ...
 });
-```    
+```
 
-### onPageLoad
+> ### onPageLoad
 
-*   **Mandatory:** No
+> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+
+*   **Required:** No
 *   **Default value:** null
 *   **Comment (in the code):** Callback function for loading pages
 
@@ -379,9 +464,11 @@ $('#diva-wrapper').diva({
 });
 ```
 
-### onReady
+> ### onReady
 
-*   **Mandatory:** No
+> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+
+*   **Required:** No
 *   **Default value:** null
 *   **Comment (in the code):** Callback function for initial load
 
@@ -399,9 +486,11 @@ $('#diva-wrapper').diva({
 });
 ```
 
-### onScroll
+> ### onScroll
 
-*   **Mandatory:** No
+> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+
+*   **Required:** No
 *   **Default value:** null
 *   **Comment (in the code):** Callback function for scrolling
 
@@ -423,9 +512,11 @@ $('#diva-wrapper').diva({
 });
 ```
     
-### onScrollDown
+> ### onScrollDown
 
-*   **Mandatory:** No
+> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+
+*   **Required:** No
 *   **Default value:** null
 *   **Comment (in the code):** Callback function for scrolling down, only
 
@@ -443,9 +534,11 @@ $('#diva-wrapper').diva({
 });
 ```
     
-### onScrollUp
+> ### onScrollUp
 
-*   **Mandatory:** No
+> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+
+*   **Required:** No
 *   **Default value:** null
 *   **Comment (in the code):** Callback function for scrolling up only
 
@@ -463,15 +556,17 @@ $('#diva-wrapper').diva({
 });
 ```
     
-### onZoom
+> ### onZoom
 
-*   **Mandatory:** No
+> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+
+*   **Required:** No
 *   **Default value:** null
 *   **Comment (in the code):** Callback function for zooming in general
 
 A callback function that is executed whenever a zoom event is fired on the document viewer. Such an event will be fired whenever the user moves the zoom slider, double-clicks to zoom in or out, or pinch-zooms on a touch device. The new zoom level is passed as a parameter.
 
-If you need to distinguish between zooming in and zooming out, you can make use of [`settings.onZoomIn`][21] and [`settings.onZoomOut`][22] instead.
+If you need to distinguish between zooming in and zooming out, you can make use of [`settings.onZoomIn`](#onzoomin) and [`settings.onZoomOut`](#onzoomout) instead.
 
 Format:
 
@@ -485,9 +580,11 @@ $('#diva-wrapper').diva({
 });
 ```
     
-### onZoomIn
+> ### onZoomIn
 
-*   **Mandatory:** No
+> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+
+*   **Required:** No
 *   **Default value:** null
 *   **Comment (in the code):** Callback function for zooming in only
 
@@ -503,9 +600,11 @@ Format:
         // ...
     });
 
-### onZoomOut
+> ### onZoomOut
 
-*   **Mandatory:** No
+> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+
+*   **Required:** No
 *   **Default value:** null
 *   **Comment (in the code):** Callback function for zooming out only
 
@@ -525,72 +624,66 @@ $('#diva-wrapper').diva({
 
 ### pageLoadTimeout
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** 200
 *   **Comment (in the code):** Number of milliseconds to wait before loading pages
 
 The number of milliseconds to wait before loading a page after first determining that the page should be loaded. This timeout is useful in preventing unnecessary page loads, such as when a user is scrolling quickly through a document and doesn't wish to load all the intermediate pages that are being scrolled past.
 
-A longer timeout results in fewer pages unnecessarily loaded, but can result in scrolling that feels less smooth and pages taking longer to load (from a user's point of view). A shorter timeout results in pages loading more immediately, but scrolling through the document can lead to many more images being downloaded than is necessary, and since the downloads are queued up, subsequent page loads can be significantly slower. The default value has been tested on faster connections and seems to be a good middle ground, but it may not be optimal for slower connections, or for particular documents; in that case, you may wish to play around with the value until you can find one that seems optimal.
+A longer timeout results in fewer pages unnecessarily loaded, but can result in scrolling that feels less smooth and pages taking longer to load (from the user's point of view). A shorter timeout results in pages loading more immediately, but scrolling through the document can lead to many more images being downloaded than is necessary. Since the downloads are enqueued, subsequent page loads can be significantly slower. The default value has been tested on faster connections and seems to be a good middle ground, but it may not be optimal for slower connections, or for particular documents; in that case, you may wish to play around with the value until you can find one that is optimal.
 
 ### pagesPerRow
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** 5
 *   **Comment (in the code):** The default number of pages per row in grid view
 
-The default number of pages to display per row in grid view. The width of each page is calculated based on this figure in conjunction with the width of the document viewer's outer panel.
+The default number of pages to display per row in grid view. The width of each page in grid view is equal to the width of the document viewer's outer panel divided by `pagesPerRow`.
 
 ### rowLoadTimeout
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** 50
 *   **Comment (in the code):** Number of milliseconds to wait before loading a row
 
-Similar to [`settings.pageLoadTimeout`][23], but for each row in grid view.
+Similar to [`settings.pageLoadTimeout`](#pageloadtimeout), but for each row in grid view.
 
 ### throbberTimeout
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** 100
 *   **Comment (in the code):** Number of milliseconds to wait before showing throbber
 
-The number of milliseconds to wait for the AJAX request to be returned before showing a throbber (loading indicator icon) in the middle of the document viewer pane, as in the following screenshot:
+The number of milliseconds to wait for the AJAX request (for the information about the document, specifically the [`objectData`](#objectdata) JSON) to be returned before showing a throbber (loading indicator icon) in the middle of the document viewer pane, as in the following screenshot:
 
-![Screenshot][24]
+![Screenshot](img/throbber.png)
 
-This is useful if a user is on a slow network connection or if the divaserve script is slow to respond.
-
-### tileFadeSpeed
-
-*   **Mandatory:** No
-*   **Default value:** 0
-*   **Comment (in the code):** The tile fade-in speed in ms (or "fast" or "slow"; 0 to disable)
-
-Used in conjunction with the jQuery [`fadeIn()`][25] method. Sets the duration of the animation, in milliseconds. The strings 'fast' and 'slow' can also be used to indicate durations of 200 and 600 milliseconds, respectively. Setting this to 0 disables the feature. This feature is initially disabled to make tile loads appear faster.
+This is useful if a user is on a slow network connection or if the image server is slow to respond.
 
 ### tileHeight
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** 256
 *   **Comment (in the code):** The height of each tile, in pixels; usually 256
 
-The height of the tiles, in pixels (configured when processing the images into tiled images using either process.py or a custom script). Usually tiles are 256x256, but if you have nonstandard tile sizes then you can change this. 
+The height of the individual tiles that make up page images, in pixels. This is configured when processing the images into tiled images using either [`process.py`](https://github.com/DDMAL/diva.js/wiki/Preparing-Your-Images) or other image processing tools. Usually tiles are 256x256, but if you have nonstandard tile sizes then you can change this. 
 
 ### tileWidth
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** 256
 *   **Comment (in the code):** The width of each tile, in pixels; usually 256
 
-The width of the tiles, in pixels. See [`settings.tileHeight`][26].
+The width of the tiles, in pixels. See [`settings.tileHeight`](#tileheight).
 
-### toolbarParentSelector: null, 
+### toolbarParentSelector
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** null
 
-The toolbar parent selector. If set to `null`, it defaults to the primary Diva element. This must be a jQuery selector, complete with a leading '#'. Format:
+The toolbar parent selector. If you wish the toolbar to be located in a separate element from the document viewer, set this value to the desired element. If set to `null`, it defaults to the primary Diva element.
+
+This must be a jQuery selector, complete with a leading '#'. Format:
 
 ```javascript
 $('#diva-wrapper').diva({
@@ -600,35 +693,50 @@ $('#diva-wrapper').diva({
 });
 ```
 
+### verticallyOriented
+
+*   **Required:** No
+*   **Default value:** true
+*   **Comment (in the code):** Determines vertical vs. horizontal orientation
+
+This setting indicates whether pages in document view are layed out vertically or horizontally. When set to true, the user scrolls downwards to view the next page in document view. When set to false, the user scrolls to the right to view the next page.
+
 ### viewerHeightPadding
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** 15
 *   **Comment (in the code):** Vertical padding when resizing the viewer, if enableAutoHeight is set
 
+When [`enableAutoHeight`](#enableautoheight) is true, this setting determines the amount of vertical padding on the bottom of the viewer pane.
+
 ### viewerWidthPadding
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** 30
 *   **Comment (in the code):** Horizontal padding when resizing the viewer, if enableAutoHeight is set
 
+When [`enableAutoWidth`](#enableautowidth) is true, this setting determines the amount of horizontal padding on either side of the viewer pane.
+
 ### viewportMargin
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** 200
 *   **Comment (in the code):** Pretend tiles +/- 200px away from viewport are in
 
-The distance beyond the edge of the viewport to be counted as "within for the viewport" when loading images. Increasing this value results in slightly smoother scrolling, but can increase the amount of data transferred unnecessarily (and thus result in image loading delays when scrolling through the document). The default value of 200 was chosen because it provided a good balance between smooth scrolling and preventing unnecessary data transfer.
+The distance beyond the edge of the viewport to be counted as "within for the viewport" when loading images. Increasing this value results in slightly smoother scrolling, but can increase the amount of data transferred unnecessarily (and thus result in image loading delays when scrolling through the document). The default value of 200 was chosen because it provides a good balance between smooth scrolling and preventing unnecessary data transfer.
 
 ### zoomLevel
 
-*   **Mandatory:** No
+*   **Required:** No
 *   **Default value:** 2
 *   **Comment (in the code):** The initial zoom level (used to store the current zoom level)
 
-The initial zoom level. If the zoom slider has been enabled, then this is the value the zoom slider will show. If this value does not lie between [`settings.minZoomLevel`][27] and [`settings.maxZoomLevel`][16], then `settings.minZoomLevel` will be used for the initial zoom level.
+The initial zoom level. If the zoom controls have been enabled, then this is the value the controls label will show. If this value does not lie between [`settings.minZoomLevel`](#minzoomlevel) and [`settings.maxZoomLevel`](#maxzoomlevel), then `settings.minZoomLevel` will be used for the initial zoom level.
+
+> ** Note: The documentation below this point is currently a work in progress. **
+
 # Other Settings
-These are members of the `settings` object that can't be changed when initialising a viewer. They can, however, be changed in a callback function (i.e. [`settings.onReady`][28]) or from within a plugin.
+These are members of the `settings` object that can't be changed when initialising a viewer. They can, however, be changed from within a plugin.
 
 ### allTilesLoaded
 
@@ -999,6 +1107,13 @@ This is set to the value returned as `t_hei` in the JSON response from the divas
 
 *   **Initial value:** 0
 *   **Comment (in the code):** The total height for the current zoom level (including padding)
+
+### verticallyOriented
+
+When set to true, the viewer will be initialized with pages layed out vertically, i.e. the user scrolls down to view the next page. When false, pages are layed out horizontally from left to right, such that the user scrolls to the right to view the next page.
+
+*   **Initial value:** 0
+*   **Comment (in the code):** Determines vertical vs. horizontal orientation
 
 ### verticalOffset
 
