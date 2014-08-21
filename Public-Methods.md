@@ -236,7 +236,7 @@ The object format is as follows:
 **Returns:** An object representing the viewer state.
 
 ### getURLHash
-Get the string of parameters representing the hash section of the current URL (without the leading #). The hash includes the same information as the state object used by [`getState()`](#getstate).
+Get the string of parameters representing the hash section of the current URL (without the leading #). The hash includes the same information as the state object used by [`getState()`](#getstate). It is used when generating a link to a section in a document by clicking the [link icon](https://github.com/DDMAL/diva.js/wiki/Settings#enablelinkicon).
 
 **Parameters:** none  
 **Returns:** A string representing hash parameters.
