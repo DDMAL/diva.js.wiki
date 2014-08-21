@@ -241,6 +241,9 @@ Get the string of parameters representing the hash section of the current URL (w
 An example Diva URL containing hash parameters:
 `http://example.com/demo/document.html#f=true&z=3&n=5&i=bm_006.tif&y=885&x=567`
 
+In this instance, `getURLHash()` returns the following:
+`f=true&z=3&n=5&i=bm_006.tif&y=885&x=567`
+
 **Parameters:** none  
 **Returns:** A string representing hash parameters.
 
