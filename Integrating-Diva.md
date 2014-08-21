@@ -1,5 +1,3 @@
-> **This page is a work in progress.**
-
 Here you will find information about how to integrate Diva into existing websites.
 # Layout
 ## A note about Diva's CSS
