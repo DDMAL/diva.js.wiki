@@ -66,7 +66,23 @@ When set to true, the user can scroll down through the document by using the arr
 When set to true, pressing the spacebar scrolls the document viewer rather than the entire webpage.
 
 #### viewerHeightPadding
+
+*   **Required:** No
+*   **Default value:** 15
+*   **Comment (in the code):** Vertical padding when resizing the viewer, if enableAutoHeight is set
+
+When [`enableAutoHeight`](#enableautoheight) is true, this setting determines the amount of vertical padding on the bottom of the viewer pane.
+
 #### viewerWidthPadding
 
+*   **Required:** No
+*   **Default value:** 30
+*   **Comment (in the code):** Horizontal padding when resizing the viewer, if enableAutoHeight is set
+
+When [`enableAutoWidth`](#enableautowidth) is true, this setting determines the amount of horizontal padding on either side of the viewer pane.
+
 ## CSS
-#### Styles on the containing element
+The easiest way to integrate Diva into your website is to add CSS styles after importing the existing Diva.js stylesheet. If you would like to control the default styles, you may either edit the `build/css/diva.css` file, or [edit and build from the LESS source](#build-process) if you need more power and control.
+
+#### Build process
+The CSS for the document viewer is compiled from a [LESS](http://lesscss.org/) stylesheet, enabling nesting of styles and other features. If you wish to edit the LESS source, edit the stylesheets in `source/css`, then compile `imports.less` to `build/css/diva.css`. You can easily build the LESS styles and copy them to the `build` directory by running `./build.sh less` from the project root.
