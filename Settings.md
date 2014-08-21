@@ -22,8 +22,6 @@ Required settings:
 
 Find the full list of such settings below.
 
----
-
 # User-configurable Settings
 
 * [adaptivePadding](#adaptivepadding)
@@ -89,7 +87,7 @@ Find the full list of such settings below.
 
 A float, between 0 and 1, that determines the padding between pages (vertically) and around the edges of pages (horizontally) based on the average height and width of the pages in the document. For instance, if set to 0.05, horizontal padding will be 5% of the average width and vertical padding will be 5% of the average height. Note that if there are any plugins with icons enabled, the vertical padding will be at least 40 pixels to make room for the icons above each page. 
 
-To disable adaptive padding and instead used a fixed padding per page, set this to 0; the fixed padding per page can then be set in [`settings.fixedPadding`][2].
+To disable adaptive padding and instead used a fixed padding per page, set this to 0; the fixed padding per page can then be set in [`settings.fixedPadding`](#fixedpadding).
 
 ### arrowScrollAmount
 
@@ -143,7 +141,7 @@ Regardless of this setting, the document viewer will always fill the window in f
 *   **Default value:** true
 *   **Comment (in the code):** Shows the title within a div of id diva-title
 
-If set to true, Diva displays the title (the name of the unprocessed input image directory) above the document viewer. The title is a div element with id `?-diva-title` (where ? is the number of the document viewer, 1-indexed). This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the [`getItemTitle()`][4] method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting the 'diva-title' class.
+If set to true, Diva displays the title (the name of the unprocessed input image directory) above the document viewer. The title is a div element with id `?-diva-title` (where ? is the number of the document viewer, 1-indexed). This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the `getItemTitle()` method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting the 'diva-title' class.
 
 ### enableAutoWidth
 
@@ -494,7 +492,7 @@ $('#diva-wrapper').diva({
 *   **Default value:** null
 *   **Comment (in the code):** Callback function for scrolling
 
-A callback function that will be executed whenever any vertical or horizontal scroll event is fired within the document viewer. Scroll events occur when the user scrolls through the documents by any method, including the page up/down keys (if [`settings.enableKeyScroll`][18] is enabled), the scrollbar, dragging the viewer pane, and the mousewheel; a scroll event is also fired after each zoom and when the user attempts to jump to a specific page. Note that this function will be executed for *every* scroll event, regardless of whether the user is scrolling up or down; if it is necessary to distinguish between the two, you can assign callback functions to [`settings.onScrollUp`][19] and [`settings.onScrollDown`][20] instead.
+A callback function that will be executed whenever any vertical or horizontal scroll event is fired within the document viewer. Scroll events occur when the user scrolls through the documents by any method, including the page up/down keys (if [`settings.enableKeyScroll`](#enablekeyscroll) is enabled), the scrollbar, dragging the viewer pane, and the mousewheel; a scroll event is also fired after each zoom and when the user attempts to jump to a specific page. Note that this function will be executed for *every* scroll event, regardless of whether the user is scrolling up or down; if it is necessary to distinguish between the two, you can assign callback functions to [`settings.onScrollUp`](#onscrollup) and [`settings.onScrollDown`](#onscrolldown) instead.
 
 This callback takes one parameter: the current page number (0-indexed), after having scrolled. 
 
@@ -743,14 +741,14 @@ These are members of the `settings` object that can't be changed when initialisi
 *   **Initial value:** []
 *   **Comment (in the code):** A boolean for each page, indicating if all tiles have been loaded
 
-Used in [`loadPage`][9] for determining whether or not a page needs more tiles loaded.
+Used in [`loadPage`](#loadpage) for determining whether or not a page needs more tiles loaded.
 
 ### averageHeights
 
 *   **Initial value:** []
 *   **Comment (in the code):** The average page height for each zoom level
 
-Used for calculating the vertical padding (stored in [`settings.verticalPadding`][30] if adaptive padding is enabled (i.e., if [`settings.adaptivePadding`][11] is greater than 0). The vertical padding at a particular zoom level is then the product of the average height of each page at that zoom level and the adaptive padding.
+Used for calculating the vertical padding (stored in [`settings.verticalPadding`](#verticalpadding) if adaptive padding is enabled (i.e., if [`settings.adaptivePadding`](#adaptivepadding) is greater than 0). The vertical padding at a particular zoom level is then the product of the average height of each page at that zoom level and the adaptive padding.
 
 If adaptive padding is disabled, this setting is not used.
 
@@ -759,62 +757,79 @@ If adaptive padding is disabled, this setting is not used.
 *   **Initial value:** []
 *   **Comment (in the code):** The average page width for each zoom level
 
-Used for calculating the horizontal padding (stored in [`settings.horizontalPadding`][31] if adaptive padding is enabled. See [`settings.averageHeights`][32].
+Used for calculating the horizontal padding (stored in [`settings.horizontalPadding`](#horizontalpadding) if adaptive padding is enabled. See [`settings.averageHeights`](#averageheights).
 
 ### currentPageIndex
 
 *   **Initial value:** 0
 *   **Comment (in the code):** The current page in the viewport (center-most page)
 
-This is used to store the number (with 0-based indexing) of the page considered the "current" page, so that it can be displayed to the user. If more than one page is visible at a given time, then the current page is determined according to the scroll direction; see [`setCurrentPage()`][9] for more information.
+This is used to store the number (with 0-based indexing) of the page considered the "current" page, so that it can be displayed to the user. If more than one page is visible at a given time, then the current page is determined according to the scroll direction; see [`setCurrentPage()`] for more information.
 
-### dimAfterZoom
+### divaIsFullWindow
 
-*   **Initial value:** 0
-*   **Comment (in the code):** Used for storing the item dimensions after zooming
+*   **Initial value:** false
+*   **Comment (in the code):** Set to true when the parent of diva-wrapper is the body tag. Used for resizing.
+
+When [`enableAutoWidth`](#enableautowidth) or [`enableAutoHeight`](#enableautoheight) is enabled, this setting determines whether the automatic sizing is based off of the window or of the parent element. It is automatically set to true if there are no elements other than Diva's parent element in the DOM at load time.
+
+### doubleClickZoom
+
+*   **Initial value:** false
+*   **Comment (in the code):** Flag to determine whether handleZoom was called from a double-click
+
+Set in [`handleDocumentDoubleClick`](#handledocumentdoubleclick). Used by `handleZoom()` to determine whether it should zoom in centered to certain coordinates on the page (if set to true), or whether the zoom should use the center of the viewport (when false).
 
 ### firstPageLoaded
 
 *   **Initial value:** -1
 *   **Comment (in the code):** The ID of the first page loaded (value set later)
 
+Used by `attemptPageShow()` and `attemptPageHide()` to determine the next page to load.
+
 ### firstRowLoaded
 
 *   **Initial value:** -1
 *   **Comment (in the code):** The index of the first row loaded
 
+See [`firstPageLoaded`](#firstpageloaded), but applicable to grid view (called by `attemptRowShow()` and `attemptRowHide()`).
+
 ### gridPageWidth
 
 *   **Initial value:** 0
-*   **Comment (in the code):** Holds the max width of each row in grid view. Calculated in loadGrid()
+*   **Comment (in the code):** Holds the max width of each row in grid view. Calculated in `loadGrid()`
+
+Stores the page width of pages to be loaded in grid view.
 
 ### hashParamSuffix
 
 *   **Initial value:** ''
 *   **Comment (in the code):** Used when there are multiple document viewers on a page
 
-If there is only one document viewer on the page, this will be empty, and you can set the hash parameters for the document viewer in the standard way (e.g. with `#z=2&f=true`). However, if there is more than one document viewer, then it becomes necessary to use a suffix for each parameter for all but the first document viewer. In this case, the first diva.js instance created will have no suffix; the second will have a suffix of '2', and the third will have a suffix of '3', etc. To target only the second document viewer, you can set the hash parameters using, e.g., `#z2=2&f2=true`.
+If there is only one document viewer on the page, this will be empty, and you can set the [hash parameters](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash) for the document viewer in the standard way (e.g. with `#z=2&f=true`). However, if there is more than one document viewer, then it becomes necessary to use a suffix for each parameter for all but the first document viewer. In this case, the first diva.js instance created will have no suffix; the second will have a suffix of '2', and the third will have a suffix of '3', etc. To target only the second document viewer, you can set the hash parameters using, e.g., `#z2=2&f2=true`.
 
-The generated link for each document viewer takes this into account, so there is no need to worry about this when using the [`getCurrentURL`][9] or [`getURLHash`][9] public methods (or the link icon).
+The generated link for each document viewer takes this into account, so there is no need to worry about this when using the [`getCurrentURL`](https://github.com/DDMAL/diva.js/wiki/Public-Methods#getcurrenturl) or [`getURLHash`](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash) public methods (or the link icon).
 
-### heightAbovePages
+### heightProportion
 
-*   **Initial value:** []
-*   **Comment (in the code):** The height above each page at the current zoom level
+*   **Initial value:** 0
+*   **Comment (in the code):** Stores the original proportion between parentSelector.height and window.height
 
-Used when determining the amount to scroll when jumping to a page or changing the zoom level. Also used to determine the top offset when creating a page div (as they are absolutely-positioned). Consists of an array of `n` elements, where `n` is the number of pages in the document; each element is the height above the corresponding page.
+When `enableAutoHeight`(#enableautoheight) is enabled, `heightProportion` is used in [`adjustBrowserDims()`](https://github.com/DDMAL/diva.js/wiki/Public-Methods#adjustbrowserdims) to determine the proportion of the element containing the document viewer to the page.
 
 ### horizontalOffset
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Used in documentScroll for scrolling more precisely
 
+Used by `gotoPage`: if, upon reload, the document viewer needs to display a certain page at a certain horizontal position (i.e. the user has double-clicked to zoom into a certain area or has been sent a link to that section of the page), horizontalOffset determines that offset. It is relative to the page (i.e. not including content to the left or right of the current page). If you need to translate a horizontal offset into an offset that includes content other than the current page, use [`pageLeftOffsets`](#pageleftoffsets) or [`horizontalPadding`](#horizontalpadding) depending on whether you are in [vertical or horizontal orientation].
+
 ### horizontalPadding
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Either the fixed padding or adaptive padding
 
-See [`settings.fixedPadding`][2] and [`settings.adaptivePadding`][11] for details on how this is calculated.
+See [`settings.fixedPadding`](#fixedpadding) and [`settings.adaptivePadding`](#adaptivepadding) for details on how this is calculated.
 
 ### ID
 
@@ -823,9 +838,13 @@ See [`settings.fixedPadding`][2] and [`settings.adaptivePadding`][11] for detail
 
 This is used to accommodate multiple document viewers on a page. The first (or only) document viewer on the page will have a prefix of `1-diva`; subsequent document viewers will have prefixes of `2-diva`, `3-diva`, etc. This means that any element created in the DOM will look something like this (replacing 1 with the actual document viewer number):
 
+```html
+<div id="1-diva-something"></div>
+```
+
 This is to ensure that all the elements have unique IDs (as is required for the HTML to be valid), even if there are multiple instances of diva.js on the page.
 
-See also [`settings.selector`][33].
+See also [`settings.selector`](#selector).
 
 ### innerSelector
 
@@ -841,36 +860,49 @@ Used with jQuery: `$(settings.innerSelector)`.
 
 The title is determined from the name of the directory containing the images, with all dashes and underscores converted to spaces and title-case applied. For example, `some-folder` and `some_folder` would both become "Some Folder".
 
-If [`settings.enableAutoTitle`][34] is enabled, then this title is shown on the page within a div with class `.diva-title`. To prevent it from showing up, simply set `settings.enableAutoTitle` to false.
+If [`settings.enableAutoTitle`](#enableautotitle) is enabled, then this title is shown on the page within a div with class `.diva-title`. To prevent it from showing up, simply set `settings.enableAutoTitle` to false.
 
 ### lastPageLoaded
 
 *   **Initial value:** -1
 *   **Comment (in the code):** The ID of the last page loaded (value set later)
 
+See [`firstPageLoaded`](#firstpageloaded).
+
 ### lastRowLoaded
 
 *   **Initial value:** -1
 *   **Comment (in the code):** The index of the last row loaded
 
-### leftScrollSoFar
+See [`firstPageLoaded`](#firstpageloaded), but applicable to grid view (called by `attemptRowShow()` and `attemptRowHide()`).
 
-*   **Initial value:** 0
-*   **Comment (in the code):** Current scroll from the left edge of the pane
+### loaded
+
+*   **Initial value:** -1
+*   **Comment (in the code):** A flag for when everything is loaded and ready to go.
+
+True once all initial viewer loading and setup is complete. Used by the `checkLoaded()` function to prevent public functions from being called when there is not yet any corresponding data to return.
 
 ### maxWidths
 
 *   **Initial value:** []
 *   **Comment (in the code):** The width of the widest page for each zoom level
 
-Used for determining the width of the `.diva-inner` element. At lower zoom levels, the widest page is usually less wide than the document viewer itself, in which case the width of the `.diva-inner` element will just be set to the width of the document viewer. Otherwise, the width of the widest page (plus the horizontal padding on either side, if any) will be the width of the inner element.
+Used for determining the width of the `.diva-inner` element when the viewer is in [horizontal orientation](#verticallyoriented). At lower zoom levels, the widest page is usually less wide than the document viewer itself, in which case the width of the `.diva-inner` element will just be set to the width of the document viewer. Otherwise, the width of the widest page (plus the horizontal padding on either side, if any) will be the width of the inner element.
+
+### maxHeights
+
+*   **Initial value:** []
+*   **Comment (in the code):** The height of the tallest page for each zoom level
+
+Used for determining the height of the `.diva-inner` element when the viewer is in [vertical orientation](#verticallyoriented). At lower zoom levels, the tallest page is usually less tall than the document viewer itself, in which case the height of the `.diva-inner` element will just be set to the height of the document viewer. Otherwise, the height of the tallest page (plus the vertical padding above and below, if any) will be the height of the inner element.
 
 ### maxRatio
 
 *   **Initial value:** 0
 *   **Comment (in the code):** The max height/width ratio (for grid view)
 
-This ratio is used only when [`settings.fixedHeightGrid`][35] is set to false; i.e., when all the pages are supposed to have the same width. In this case, the row height is calculated using this ratio (to accommodate the tallest page for a fixed page width).
+This ratio is used only when [`settings.fixedHeightGrid`](#fixedheightgrid) is set to false; i.e., when all the pages are supposed to have the same width. In this case, the row height is calculated using this ratio (to accommodate the tallest page for a fixed page width).
 
 ### minHeight
 
@@ -884,7 +916,7 @@ If the `.diva-outer` element has a `min-height` attribute (as defined in the sty
 *   **Initial value:** 0
 *   **Comment (in the code):** The minimum height/width ratio for a page
 
-This ratio is used only when [`settings.fixedHeightGrid`][35] is set to true; i.e., when all the pages are supposed to have the same height in grid view. In this case, the row height is calculated using this ratio (to accommodate the widest page for a fixed page height).
+This ratio is used only when [`settings.fixedHeightGrid`](#fixedheightgrid) is set to true; i.e., when all the pages are supposed to have the same height in grid view. In this case, the row height is calculated using this ratio (to accommodate the widest page for a fixed page height).
 
 ### minWidth
 
@@ -905,10 +937,14 @@ This setting is determined by checking if `window.orientation` is defined. If so
 *   **Initial value:** 0
 *   **Comment (in the code):** Number of pages in the array
 
+Taken from the generated JSON [`objectData`](#objectdata). The total number of pages in the document.
+
 ### numRows
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Number of rows
+
+Calculated in loadGrid. Equal to `settings.numPages / settings.pagesPerRow`.
 
 ### oldPagesPerRow
 
@@ -925,19 +961,7 @@ This setting is determined by checking if `window.orientation` is defined. If so
 *   **Initial value:** false
 *   **Comment (in the code):** For handling device orientation changes for touch devices
 
-### originalHeight
-
-*   **Initial value:** 0
-*   **Comment (in the code):** Stores the original height of the .diva-outer element
-
-Used when resizing the document viewer on non-mobile/tablet devices.
-
-### originalWidth
-
-*   **Initial value:** 0
-*   **Comment (in the code):** Stores the original width of the .diva-outer element
-
-Used when resizing the document viewer on non-mobile/tablet devices.
+Used in `adjustMobileWebkitDims()` to resize the window upon orientation change.
 
 ### outerSelector
 
@@ -951,37 +975,46 @@ Used with jQuery: `$(settings.outerSelector)`.
 *   **Initial value:** []
 *   **Comment (in the code):** An array containing the data for all the pages
 
-The format of this array is identical to the format of the `pgs` array returned in the JSON response by the divaserve script. The data for each page is stored in an object, and all the zoom-level-specific data is stored in the under the `d` key, with one object per zoom level. The [`getPageData()`][9] function is a shortcut for looking up an attribute in the `d` object of a given page at the current zoom level.
+The format of this array is identical to the format of the `pgs` array returned in the `objectData` JSON response. The data for each page is stored in an object, and all the zoom-level-specific data is stored under the `d` key, with one object per zoom level. The `getPageData()` function is a shortcut for looking up an attribute in the `d` object of a given page at the current zoom level.
 
 The format is given below (only the first page is shown, and only the data for the first two zoom levels):
 
-    [
-        {
-            "d": [
-                {
-                    "c": 1,
-                    "r": 2,
-                    "h": 300,
-                    "w": 200
-                },
-                {
-                    "c": 2,
-                    "r": 3,
-                    "h": 600,
-                    "w": 400
-                }
-            ],
-            "m": 5,
-            "f": "1.tif"
-        }
-    ]
+```javascript
+[
+    {
+        "d": [
+            {
+                "c": 1,
+                "r": 2,
+                "h": 300,
+                "w": 200
+            },
+            {
+                "c": 2,
+                "r": 3,
+                "h": 600,
+                "w": 400
+            }
+        ],
+        "m": 5,
+        "f": "1.tif"
+    }
+]
+```
 
 ### pageLeftOffsets
 
 *   **Initial value:** []
 *   **Comment (in the code):** Offset from the left side of the pane to the edge of the page
 
-Used for positioning pages (and tiles) in [`loadPage`][9], and for checking if a tile is horizontally in the viewport ([`isTileVisible`][9]).
+Used for positioning pages (and tiles) in `loadPage()`, and for checking if a tile is horizontally in the viewport (`isTileVisible()`). Used to determine scroll amount in jumping to a page or zooming and for creating page elements in [horizontal orientation](#verticallyoriented). Consists of an array of `n` elements, where `n` is the number of pages in the document; each element is the width to the left of the corresponding page.
+
+### pageTopOffsets
+
+*   **Initial value:** []
+*   **Comment (in the code):** The height above each page at the current zoom level
+
+Used when determining the amount to scroll when jumping to a page or changing the zoom level when in document view in [vertical orientation](#verticallyoriented). Also used to determine the top offset when creating a page div (as they are absolutely-positioned). Consists of an array of `n` elements, where `n` is the number of pages in the document; each element is the height above the corresponding page.
 
 ### pageTimeouts
 
@@ -999,6 +1032,10 @@ More specifically, this holds the HTML (as a string) of the `.diva-page-tools` d
 
 For example, if exactly one plugin (called `info`) were enabled, then `settings.pageTools` would look like this:
 
+```html
+<div class="diva-page-tools"><div class="diva-info-icon" title="Title"></div></div>
+```
+
 The above would be appended to each page div, immediately before the first tile div.
 
 ### panelHeight
@@ -1008,55 +1045,74 @@ The above would be appended to each page div, immediately before the first tile 
 
 What exactly constitutes the "document viewer pane" is illustrated in the diagram below:
 
-![Screenshot][36]
+![Screenshot](img/document-viewer-pane.png)
 
 In fullscreen mode, this is the entire screen, minus the vertical scrollbar on the right.
 
-The height and width of this pane are stored as a means of determining whether or not certain pages should be loaded.
+The height and width of this pane are stored as a means of determining whether or not certain pages should be loaded. Pages outside the area delimited by `panelHeight` and `panelWidth` are not loaded until they are scrolled into view.
 
 ### panelWidth
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Width of the document viewer pane
 
-See [`settings.panelHeight`][37].
+See [`settings.panelHeight`](#panelheight).
 
 ### plugins
 
 *   **Initial value:** []
 *   **Comment (in the code):** Filled with the enabled plugins from window.divaPlugins
 
+This array of objects holds all initialized plugins. Diva uses it to run plugins' `init` methods on the initial load, and to bind click event handlers to plugin buttons from a given plugin's `handleClick` function.
+
+### previousLeftScroll
+
+*   **Initial value:** 0
+*   **Comment (in the code):** Used to determine horizontal scroll direction
+
+Within `scrollFunction`, stores the horizontal scroll and is compared against the current scroll to determine whether the user is scrolling left or right, in order to eventually determine which pages/tiles should be loaded.
+
 ### previousTopScroll
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Used to determine vertical scroll direction
 
-### preZoomOffset
-
-*   **Initial value:** null
-*   **Comment (in the code):** Holds the offset prior to zooming when double-clicking
+Within `scrollFunction`, stores the vertical scroll and is compared against the current scroll to determine whether the user is scrolling up or down, in order to eventually determine which pages/tiles should be loaded.
 
 ### realMaxZoom
 
 *   **Initial value:** -1
 *   **Comment (in the code):** To hold the true max zoom level of the document (needed for calculations)
 
-This is assigned the value of `max_zoom` as returned by the divaserve script. This is necessary in cases where [`settings.maxZoomLevel`][16] is set to something less than the true maximum zoom level of the document. In that case, the user should be limited to the maximum zoom level specified by the site administrator, but the true maximum zoom level of the document is still needed for calculating the zoom level to pass to IIPImage for each individual image.
+This is assigned the value of `max_zoom` as contained in the [`objectData`](#objectdata) JSON file. This is necessary in cases where [`settings.maxZoomLevel`](#maxzoomlevel) is set to something less than the true maximum zoom level of the document. In that case, the user should be limited to the maximum zoom level specified by the site administrator, but the true maximum zoom level of the document is still needed for calculating the zoom level to pass to IIPImage for each individual image.
 
 ### resizeTimer
 
 *   **Initial value:** -1
 *   **Comment (in the code):** Holds the ID of the timeout used when resizing the window (for clearing)
 
+Used for holding the timeout set before loading when the user resizes the window (resize timeout is set in `handleEvents()`).
+
 ### rowHeight
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Holds the max height of each row in grid view. Calculated in loadGrid()
 
+Used to determine the height of pages in grid view.
+
 ### scaleWait
 
 *   **Initial value:** false
 *   **Comment (in the code):** For preventing double-zoom on touch devices (iPad, etc)
+
+Ensures that loading due to a scale event completes before another scale event is called.
+
+### scrollbarWidth
+
+*   **Initial value:** 0
+*   **Comment (in the code):** Set to the actual scrollbar width in init()
+
+Stores the scrollbar width to be used in viewer pane size calculations.
 
 ### selector
 
@@ -1065,126 +1121,114 @@ This is assigned the value of `max_zoom` as returned by the divaserve script. Th
 
 For example, to select an element with ID `1-diva-foo`, and given that there is only one document viewer on the page, one would do `$(settings.selector + 'foo')`.
 
-See [`settings.ID`][38].
+See [`settings.ID`](#id).
 
 ### singleClick
 
 *   **Initial value:** false
 *   **Comment (in the code):** Used for catching ctrl + double-click events in Firefox in Mac OS
 
-This is a workaround to get control + double-click events to work in Firefox on Macs. More information about the issue can be found in the issue tracker: [Ctrl + zooming doesn't work in Firefox on Mac][39]
+This is a workaround to get control + double-click events to work in Firefox on Macs. More information about the issue can be found in the issue tracker: [Ctrl + zooming doesn't work in Firefox on Mac](https://github.com/DDMAL/diva.js/issues/19).
 
-### scrollbarWidth
+### singleTap
 
-*   **Initial value:** 0
-*   **Comment (in the code):** Set to the actual scrollbar width in init()
+*   **Initial value:** false
+*   **Comment (in the code):** Used for caching double-tap events in mobile browsers
+
+Used in `handleEvents()` in a timeout to determine whether a tap is the second in a quick succession of taps (for double-tap zooming).
+
+### initialKeyScroll:
+
+*   **Initial value:** false
+*   **Comment (in the code):** Holds the initial state of enableKeyScroll
+
+Used in `enableScrollable()` and `disableScrollable()` to ensure the `enableKeyScroll` setting is persistent.
+
+### initialSpaceScroll
+
+*   **Initial value:** false
+*   **Comment (in the code):** Holds the initial state of enableSpaceScroll
+
+Used in `enableScrollable()` and `disableScrollable()` to ensure the `enableSpaceScroll` setting is persistent.
+
+### isScrollable
+
+*   **Initial value:** true
+*   **Comment (in the code):** Used in enable/disableScrollable public methods
 
 ### throbberTimeoutID
 
 *   **Initial value:** -1
 *   **Comment (in the code):** Holds the ID of the throbber loading timeout
 
-Used to clear the timeout (with `clearTimeout()`) if the request completes before the timeout ends. See also [`settings.throbberTimeout`][40].
+Used to clear the timeout (with `clearTimeout()`) if the request completes before the timeout ends. See also [`settings.throbberTimeout`](#throbbertimeout).
 
 ### toolbar
 
 *   **Initial value:** null
 *   **Comment (in the code):** Holds an object with some toolbar-related functions
 
-### topScrollSoFar
-
-*   **Initial value:** 0
-*   **Comment (in the code):** Holds the number of pixels of vertical scroll
+Holds functions for updating the toolbar display (see `createToolbar()`).
 
 ### totalHeights
 
 *   **Initial value:** []
 *   **Comment (in the code):** The total height of all pages (stacked together) for each zoom level
 
-This is set to the value returned as `t_hei` in the JSON response from the divaserve script, so it does not include vertical padding.
+This is set to the value returned as `t_hei` in the [`objectData`](#objectdata) JSON response, so it does not include vertical padding.
 
 ### totalHeight
 
 *   **Initial value:** 0
 *   **Comment (in the code):** The total height for the current zoom level (including padding)
 
-### verticallyOriented
+The value from the appropriate zoom level from [`totalHeights`](#totalheights).
 
-When set to true, the viewer will be initialized with pages layed out vertically, i.e. the user scrolls down to view the next page. When false, pages are layed out horizontally from left to right, such that the user scrolls to the right to view the next page.
+### totalWidths
+
+*   **Initial value:** []
+*   **Comment (in the code):** The total width of all pages (stacked together) for each zoom level
+
+This is set to the value returned as `t_hei` in the JSON response from the divaserve script, so it does not include vertical padding.
+
+### totalWidth
+
+*   **Initial value:** 0
+*   **Comment (in the code):** The total width for the current zoom level (including padding)
+
+The value from the appropriate zoom level from [`totalWidths`](#totalwidths).
+
+### verticallyOriented
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Determines vertical vs. horizontal orientation
+
+When set to true, the viewer will be initialized with pages layed out vertically, i.e. the user scrolls down to view the next page. When false, pages are layed out horizontally from left to right, such that the user scrolls to the right to view the next page.
 
 ### verticalOffset
 
 *   **Initial value:** 0
 *   **Comment (in the code):** See horizontalOffset
 
-[`settings.horizontalOffset`][41]
+See [`settings.horizontalOffset`](#horizontaloffset).
 
 ### verticalPadding
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Either the fixed padding or adaptive padding
 
-See [`settings.fixedPadding`][2] and [`settings.adaptivePadding`][11] for details on how this is calculated.
+See [`settings.fixedPadding`](#fixedpadding) and [`settings.adaptivePadding`](#adaptivepadding) for details on how this is calculated.
 
 ### viewerXOffset
 
 *   **Initial value:** 0
-*   **Comment (in the code):** Distance between left edge of viewer and document left edge
+*   **Comment (in the code):** Distance between left edge of window and viewer left edge (used for double-click zooming)
 
-Used for determining the selected page when double-clicking in grid view. See [`handleGridDoubleClick`][9].
+Used for determining the selected page when double-clicking in grid view. See `handleGridDoubleClick()`.
 
 ### viewerYOffset
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Like viewerXOffset but for the top edges
 
-See [`settings.viewerXOffset`][42].
-
-
-
-* * *
-
- [1]: #other-settings
- [2]: #fixedpadding
- [4]: #getitemtitle
- [5]: /using/plugins/#the-canvas-plugin
- [6]: /customising/configuring-plugins
- [7]: /using/plugin/#the-download-plugin
- [8]: #js-hash-parameters
- [9]: #gethashparams
- [10]: img/jumping-to-a-page.png
- [11]: #adaptivepadding
- [12]: img/fixed-width-grid.png
- [13]: img/fixed-height-grid.png
- [14]: #enablefilename
- [15]: #minpagesperrow
- [16]: #maxzoomlevel
- [17]: #enablegotopage
- [18]: #enablekeyscroll
- [19]: #onscrollup
- [20]: #onscrolldown
- [21]: #onzoomin
- [22]: #onzoomout
- [23]: #pageloadtimeout
- [24]: img/throbber.png
- [25]: http://api.jquery.com/fadein/
- [26]: #tileheight
- [27]: #minzoomlevel
- [28]: #onready
- [29]: #user-configurable-settings-list
- [30]: #verticalpadding
- [31]: #horizontalpadding
- [32]: #averageheights
- [33]: #selector
- [34]: #enableautotitle
- [35]: #fixedheightgrid
- [36]: img/document-viewer-pane.png
- [37]: #panelheight
- [38]: #id
- [39]: https://github.com/DDMAL/diva.js/issues/19
- [40]: #throbbertimeout
- [41]: #horizontaloffset
- [42]: #viewerxoffset
+See [`settings.viewerXOffset`](#viewerxoffset).
