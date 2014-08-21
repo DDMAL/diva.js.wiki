@@ -20,7 +20,6 @@ See below for a complete list of public methods.
 
 * [destroy](#destroy)
 * [disableScrollable](#disablescrollable)
-* [distanceBeforePage](#distancebeforepage)
 * [enableScrollable](#enablescrollable)
 * [enterFullscreenMode](#enterfullscreenmode)
 * [enterGridView](#entergridview)
@@ -38,8 +37,10 @@ See below for a complete list of public methods.
 * [getMaxZoomLevelForPage](#getmaxzoomlevelforpage)
 * [getMinZoomLevel](#getminzoomlevel)
 * [getNumberOfPages](#getnumberofpages)
+* [getPageDimensionsAtCurrentGridLevel](#getpagedimensionsatcurrentgridlevel)
 * [getPageDimensionsAtZoomLevel](#getpagedimensionsatzoomlevel)
 * [getPageIndex](#getpageindex)
+* [getPageOffsets](#getpageoffsets)
 * [getSettings](#getsettings)
 * [getState](#getstate)
 * [getURLHash](#geturlhash)
@@ -76,15 +77,6 @@ Disables document dragging, scrolling (by keyboard if set with `enableKeyScroll`
 
 **Parameters:** none  
 **Returns:** none
-
-### distanceBeforePage
-Get the distance between the top-left corner of diva-inner and the top-left corner of the current page along the longer axis. Works for both horizontal and vertical orientation.
-
-**Parameters:** 
-
-* int pageIndex - The index of the page to get distance for.
-
-**Returns:** An integer representing the distance.
 
 ### enableScrollable
 Re-enables document dragging, scrolling (by keyboard if set with `enableKeyScroll`), and zooming by double-clicking.
@@ -189,6 +181,15 @@ Gets the total number of pages in the document.
 **Parameters:** none  
 **Returns:** False if the document view has not completed loading, otherwise an integer representing the number of pages.
 
+### getPageDimensionsAtCurrentGridLevel
+Get the dimensions of a specific page at the current amount of pages per row
+
+**Parameters:**
+
+* int pageIndex
+
+**Returns:** An object of format `{ width: w, height: h }`.
+
 ### getPageDimensionsAtZoomLevel
 Gets the dimensions of a given page index at a given zoom level. If you want the dimensions for the current page, see [`getCurrentPageDimensionsAtCurrentZoomLevel`](#getcurrentpagedimensionsatcurrentzoomlevel). If the zoom level given is higher than maximum, returns the page dimensions at the maximum zoom level.
 
@@ -207,6 +208,15 @@ Get the page index (0-indexed) corresponding to a given filename.
 * string filename - The filename of the page whose index is to be retrieved.
 
 **Returns:** -1 if page index does not exist, otherwise an integer representing a page index.
+
+### getPageOffsets
+Get the distance between the top-left corner of diva-inner and the top-left corner of the queried page. 
+
+**Parameters:** 
+
+* int pageIndex
+
+**Returns:** An object with two parameters (top, left) representing the offset. Similar to jQuery's `$(selector).offset()`.
 
 ### getSettings
 Gets on object representing the current values of each setting for this instance of the document viewer. For documentation on these settings, see [[Settings]].
