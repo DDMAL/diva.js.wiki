@@ -1,5 +1,7 @@
 ## How to use Diva.js
 
+[[img/usage-buttons.jpg]]
+
 Go to a page with a document viewer serving up a specific document. For example, try [this demo instance](http://ddmal.github.io/diva.js/try/single.html).
 
 * To browse through the pages, simply scroll up or down, using the scrollbar or the scrollwheel on your mouse. 
