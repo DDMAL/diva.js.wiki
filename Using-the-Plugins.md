@@ -1,8 +1,4 @@
-> **This documentation is a work in progress.**
-
-Diva.js comes with three plugins that are enabled by default. The highlight and canvas plugins add a
-small icon to the top left of every page in document view which, when clicked, 
-activate their respective plugins:
+Diva.js comes with three plugins that are enabled by default. The canvas and download plugins add small icons to the top left of every page in document view which, when clicked, activate their respective plugins:
 
 [[img/plugin-icons.png]]
 
@@ -48,7 +44,7 @@ device), use the scroll wheel, arrow keys, or scrollbars, or click on the previe
 box shows you where you currently are). You can see a screenshot of this
 feature in action below.
 
-[[img/canvas-demo.png]]
+[[img/canvas-demo.jpg]]
 
 Diva.js will remember any changes you've applied, so that the next time you
 activate the canvas plugin for the same image, the changes that you last applied will
