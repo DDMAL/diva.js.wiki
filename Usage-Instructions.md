@@ -5,9 +5,9 @@ Go to a page with a document viewer serving up a specific document. For example,
 * To browse through the pages, simply scroll up or down, using the scrollbar or the scrollwheel on your mouse. 
     * You can also use the arrow or page up and page down keys. The 'Home' key jumps to the first page of the document, while 'End' jumps to the last page.
 
-* To zoom in and out, press the zoom buttons on the upper left.
+* To zoom in and out, press the zoom buttons to the upper left of the document viewer pane.
 
-* To zoom in on a specific part of the document, double-click that region. (If on a touch device, pinch outwards.)
+* To zoom in on a specific part of the document, double-click an area on a page. (If on a touch device, pinch outwards or double-tap.)
   * To zoom out, simply hold the control-key while double-clicking, or pinch inwards.
   * The viewer will attempt to keep the clicked region under the cursor (this is not always possible when zooming out).
 
