@@ -30,7 +30,7 @@ Diva.js currently supports a limited variety of touch devices, most notably the 
 
 Features:
 
-* Pinch-zoom to zoom in or out in document view. Double-tap in Document view to zoom in, and in Grid view to get to a particular page.
+* Pinch-zoom on a page to zoom in or out in document view. Double-tap in Document view to zoom in, and in Grid view to get to a particular page.
 * Scroll with one finger within the document viewer. Inertial scrolling is supported.
 * If you add Diva.js as an app to the homepage, the URL bar will disappear, giving you extra screen real estate.
 * The document viewer will resize dynamically depending on the touch device screen size and orientation.
