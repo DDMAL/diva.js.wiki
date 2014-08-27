@@ -7,7 +7,7 @@ To enable or disable a given plugin, add `settings.enable[PLUGIN_NAME]: true` wh
         $('#diva-wrapper').diva({
             // ... other settings ...
             enableCanvas: true,
-            enableDownload, true
+            enableDownload: true
         });
     });
 </script>
