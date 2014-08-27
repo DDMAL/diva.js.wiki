@@ -79,6 +79,7 @@ from outside the `Diva` function, see the [[Public Methods]] page.
 * [toggleFullscreen](#togglefullscreen)
 * [toggleOrientation](#toggleorientation)
 * [toggleGrid](#togglegrid)
+
 ---
 
 ### addPageToQueue
