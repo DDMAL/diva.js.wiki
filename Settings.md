@@ -31,8 +31,6 @@ Find the full list of such settings below.
 * [enableAutoHeight](#enableautoheight)
 * [enableAutoTitle](#enableautotitle)
 * [enableAutoWidth](#enableautowidth)
-* [enableCanvas](#enablecanvas)
-* [enableDownload](#enabledownload)
 * [enableFilename](#enablefilename)
 * [enableFullscreen](#enablefullscreen)
 * [enableGotoPage](#enablegotopage)
@@ -152,22 +150,6 @@ If set to true, Diva displays the title (the name of the unprocessed input image
 This setting controls automatic width detection. When **enableAutoWidth** is set to true, Diva dynamically resizes to maintain its initial proportion relative to the browser window size. If the outer container has no `width` CSS property, this means the Diva element will fill the browser window width, with a margin determined by [viewerWidthPadding](#viewerwidthpadding).
 
 When **enableAutoWidth** is set to false, Diva simply fills its parent element. You can then control Diva's width easily by setting the `width` CSS property on the Diva element. See an example [here](https://github.com/DDMAL/diva.js/wiki/Integrating-Diva#enableautowidth).
-
-### enableCanvas
-
-*   **Required:** No
-*   **Default value:** true
-*   **Comment (in the code):** Used for the canvas plugin
-
-Set this to false to disable the canvas plugin. A user's guide to the canvas plugin can be found [here](https://github.com/DDMAL/diva.js/wiki/Using-the-Plugins#the-canvas-plugin). You can also configure certain settings used by the canvas plugin; more information on that can be found [here](https://github.com/DDMAL/diva.js/wiki/The-API-and-Plugins#configuring-the-canvas-plugin).
-
-### enableDownload
-
-*   **Required:** No
-*   **Default value:** true
-*   **Comment (in the code):** Used for the download plugin
-
-Set this to false to disable the download plugin. A user's guide to the download plugin can be found [here](https://github.com/DDMAL/diva.js/wiki/Using-the-Plugins#the-download-plugin)).
 
 ### enableFilename
 
