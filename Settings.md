@@ -109,7 +109,7 @@ By default, users viewing the document from a touch device (e.g. an iPad) are un
 *   **Default value:** none
 *   **Comment (in the code):** URL to the JSON file that provides the object dimension data
 
-The address to the script serving up the JSON data. Note that this URL must be on the same domain (including subdomain and port) as the frontend. If the document viewer is located on a different server than the JSON file, the webserver serving the JSON should be configured for CORS. See more about this issue in our [setup documentation](https://github.com/DDMAL/diva.js/wiki/Installation#a-note-about-cross-site-requests).
+The address to the script serving up the JSON data. Note that this URL must be on the same domain (including subdomain and port) as the frontend. If the document viewer is located on a different server than the JSON file, the webserver serving the JSON should be configured for CORS. See more about this issue in our [[setup documentation|Installation#a-note-about-cross-site-requests]].
 
 `objectData` can be specified as either a relative or absolute path. There is ordinarily no need to include the domain name and port as they will be the same as the domain name and port of the document viewer page.
 
@@ -149,7 +149,7 @@ If set to true, Diva displays the title (the name of the unprocessed input image
 
 This setting controls automatic width detection. When **enableAutoWidth** is set to true, Diva dynamically resizes to maintain its initial proportion relative to the browser window size. If the outer container has no `width` CSS property, this means the Diva element will fill the browser window width, with a margin determined by [viewerWidthPadding](#viewerwidthpadding).
 
-When **enableAutoWidth** is set to false, Diva simply fills its parent element. You can then control Diva's width easily by setting the `width` CSS property on the Diva element. See an example [here](https://github.com/DDMAL/diva.js/wiki/Integrating-Diva#enableautowidth).
+When **enableAutoWidth** is set to false, Diva simply fills its parent element. You can then control Diva's width easily by setting the `width` CSS property on the Diva element. See an example [[here|Integrating Diva#enableautowidth]].
 
 ### enableFilename
 
@@ -165,7 +165,7 @@ If set to true, the `p` hash parameter will be disabled and the viewer will inst
 *   **Default value:** true
 *   **Comment (in the code):** Enable or disable fullscreen icon (mode still available)
 
-Enable or disable the appearance of the fullscreen icon, which toggles fullscreen mode. If set to false, the icon will not appear, but it will still be possible to toggle fullscreen mode through the [public functions](https://github.com/DDMAL/diva.js/wiki/Public-Methods#togglefullscreenmode) and the `f` [hash parameter](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash).
+Enable or disable the appearance of the fullscreen icon, which toggles fullscreen mode. If set to false, the icon will not appear, but it will still be possible to toggle fullscreen mode through the [[public functions|Public Methods#togglefullscreenmode) and the `f` [[hash parameter|Public Methods#geturlhash]].
 
 ### enableGotoPage
 
@@ -183,7 +183,7 @@ When true, a "Go to page" input field is displayed in the upper right corner. It
 *   **Default value:** true
 *   **Comment (in the code):** A grid view of all the pages
 
-Set to true if you want to enable the icon for toggling grid view. If this is set to false, the icon will not appear but it will still be possible to toggle grid view using the [public functions](https://github.com/DDMAL/diva.js/wiki/Public-Methods#togglegridview) and the `g` [hash parameter](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash).
+Set to true if you want to enable the icon for toggling grid view. If this is set to false, the icon will not appear but it will still be possible to toggle grid view using the [[public functions|Public Methods#togglegridview]] and the `g` [[hash parameter|Public Methods#geturlhash]].
 
 ### enableGridControls
 
@@ -191,7 +191,7 @@ Set to true if you want to enable the icon for toggling grid view. If this is se
 *   **Default value:** 'buttons'
 *   **Comment (in the code):** Specify control of pages per grid row in Grid view. Possible values: 'buttons' (+/-), 'slider'. Any other value disables the controls.
 
-Sets the type of (or deactivates) the "pages per row" control in grid view. Can be set to 'buttons' to display plus and minus buttons, 'slider' to display a pages-per-row slider, or 'none' to not display any control. If set to 'none', then it's not possible to change the number of pages per row except through the `n` [hash parameter](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash).
+Sets the type of (or deactivates) the "pages per row" control in grid view. Can be set to 'buttons' to display plus and minus buttons, 'slider' to display a pages-per-row slider, or 'none' to not display any control. If set to 'none', then it's not possible to change the number of pages per row except through the `n` [[hash parameter|Public Methods#geturlhash]].
 
 ### enableKeyScroll
 
@@ -215,7 +215,7 @@ When set to true, pressing the spacebar scrolls the document viewer rather than 
 *   **Default value:** true
 *   **Comment (in the code):** Controls the visibility of the link icon
 
-Controls the presence of the link icon, in the top right corner. If set to false, the icon will no longer appear but the [hash parameters](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash) will still work. 
+Controls the presence of the link icon, in the top right corner. If set to false, the icon will no longer appear but the [[hash parameters|Public Methods#geturlhash]] will still work. 
 
 ### enableSpaceScroll
 
@@ -271,7 +271,7 @@ The alternative for this document would be to set it to true, resulting in the f
 *   **Default value:** 0
 *   **Comment (in the code):** Default initial page to show (0-indexed)
 
-This determines the first page that is shown when loading the document viewer. It is zero-indexed, so to load page number 10 (as seen in the page number label on Diva), set this to 9. Overridden by the `p` or `i` [hash parameters](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash) (see [`settings.enableFilename`](#enablefilename)).
+This determines the first page that is shown when loading the document viewer. It is zero-indexed, so to load page number 10 (as seen in the page number label on Diva), set this to 9. Overridden by the `p` or `i` [[hash parameters|Public Methods#geturlhash]] (see [`settings.enableFilename`](#enablefilename)).
 
 ### iipServerURL
 
@@ -289,7 +289,7 @@ $('#diva-wrapper').diva({
 });
 ```
 
-See [our documentation on setting up IIP Image Server](https://github.com/DDMAL/diva.js/wiki/Installation#setting-up-the-backend-iipimage).
+See [[our documentation on setting up IIP Image Server|Installation#setting-up-the-backend-iipimage]].
 
 ### inFullscreen
 
@@ -297,7 +297,7 @@ See [our documentation on setting up IIP Image Server](https://github.com/DDMAL/
 *   **Default value:** false
 *   **Comment (in the code):** Set to true to load fullscreen mode initially
 
-Set to true to enter fullscreen mode initially (upon page load). Can be overridden if the `f` [hash parameter](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash) is set to false.
+Set to true to enter fullscreen mode initially (upon page load). Can be overridden if the `f` [[hash parameter|Public Methods#geturlhash]] is set to false.
 
 ### inGrid
 
@@ -305,7 +305,7 @@ Set to true to enter fullscreen mode initially (upon page load). Can be overridd
 *   **Default value:** false
 *   **Comment (in the code):** Set to true to load grid view initially
 
-Set to true to enter grid view initially (upon page load). Can be overridden if the `g` [hash parameter](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash) is set to false. 
+Set to true to enter grid view initially (upon page load). Can be overridden if the `g` [[hash parameter|Public Methods#geturlhash]] is set to false. 
 
 ### imageDir
 
@@ -332,7 +332,7 @@ $('#diva-wrapper').diva({
 *   **Default value:** 8
 *   **Comment (in the code):** Maximum number of pages per row, grid view
 
-Controls the maximum number of pages per row to display in grid view. Should be equal to or greater than [`settings.minPagesPerRow`](#minpagesperrow). If it is not, it will be set to `settings.minPagesPerRow`(#minpagesperrow). This value is used by the grid slider and when validating the `n` [hash parameter](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash).
+Controls the maximum number of pages per row to display in grid view. Should be equal to or greater than [`settings.minPagesPerRow`](#minpagesperrow). If it is not, it will be set to `settings.minPagesPerRow`(#minpagesperrow). This value is used by the grid slider and when validating the `n` [[hash parameter|Public Methods#geturlhash]].
 
 ### maxZoomLevel
 
@@ -340,7 +340,7 @@ Controls the maximum number of pages per row to display in grid view. Should be 
 *   **Default value:** -1
 *   **Comment (in the code):** Optional; defaults to the max zoom returned in the JSON response
 
-Controls the maximum zoom level in document view. Should be equal to or less than the actual largest zoom level of the document as determined by IIP Image Server. If it is not, it will be set to this level. This value is used by the zoom controls and when validating the `z` [hash parameter](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash).
+Controls the maximum zoom level in document view. Should be equal to or less than the actual largest zoom level of the document as determined by IIP Image Server. If it is not, it will be set to this level. This value is used by the zoom controls and when validating the `z` [[hash parameter|Public Methods#geturlhash]].
 
 ### minPagesPerRow
 
@@ -348,7 +348,7 @@ Controls the maximum zoom level in document view. Should be equal to or less tha
 *   **Default value:** 2
 *   **Comment (in the code):** 2 for the spread view. Recommended to leave it
 
-Controls the minimum number of pages per row to display in grid view. Should be at least 2 (if not, will be set to 2). This value is used by the pages-per-row control in grid view and when validating the `n` [hash parameter](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash).
+Controls the minimum number of pages per row to display in grid view. Should be at least 2 (if not, will be set to 2). This value is used by the pages-per-row control in grid view and when validating the `n` [[hash parameter|Public Methods#geturlhash]].
 
 ### minZoomLevel
 
@@ -380,7 +380,7 @@ $('#diva-wrapper').diva({
 
 > ### onViewToggle
 
-> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+> Note: Callbacks are deprecated. Use the [[Events System]] instead.
 
 *   **Required:** No
 *   **Default value:** null
@@ -402,7 +402,7 @@ $('#diva-wrapper').diva({
 
 > ### onJump
 
-> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+> Note: Callbacks are deprecated. Use the [[Events System]] instead.
 
 *   **Required:** No
 *   **Default value:** null
@@ -424,7 +424,7 @@ $('#diva-wrapper').diva({
 
 > ### onPageLoad
 
-> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+> Note: Callbacks are deprecated. Use the [[Events System]] instead.
 
 *   **Required:** No
 *   **Default value:** null
@@ -446,7 +446,7 @@ $('#diva-wrapper').diva({
 
 > ### onReady
 
-> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+> Note: Callbacks are deprecated. Use the [[Events System]] instead.
 
 *   **Required:** No
 *   **Default value:** null
@@ -468,7 +468,7 @@ $('#diva-wrapper').diva({
 
 > ### onScroll
 
-> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+> Note: Callbacks are deprecated. Use the [[Events System]] instead.
 
 *   **Required:** No
 *   **Default value:** null
@@ -494,7 +494,7 @@ $('#diva-wrapper').diva({
     
 > ### onScrollDown
 
-> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+> Note: Callbacks are deprecated. Use the [[Events System]] instead.
 
 *   **Required:** No
 *   **Default value:** null
@@ -516,7 +516,7 @@ $('#diva-wrapper').diva({
     
 > ### onScrollUp
 
-> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+> Note: Callbacks are deprecated. Use the [[Events System]] instead.
 
 *   **Required:** No
 *   **Default value:** null
@@ -538,7 +538,7 @@ $('#diva-wrapper').diva({
     
 > ### onZoom
 
-> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+> Note: Callbacks are deprecated. Use the [[Events System]] instead.
 
 *   **Required:** No
 *   **Default value:** null
@@ -562,7 +562,7 @@ $('#diva-wrapper').diva({
     
 > ### onZoomIn
 
-> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+> Note: Callbacks are deprecated. Use the [[Events System]] instead.
 
 *   **Required:** No
 *   **Default value:** null
@@ -582,7 +582,7 @@ Format:
 
 > ### onZoomOut
 
-> Note: Callbacks are deprecated. Use the [Events system](https://github.com/DDMAL/diva.js/wiki/Events-System) instead.
+> Note: Callbacks are deprecated. Use the [[Events System]] instead.
 
 *   **Required:** No
 *   **Default value:** null
@@ -646,7 +646,7 @@ This is useful if a user is on a slow network connection or if the image server 
 *   **Default value:** 256
 *   **Comment (in the code):** The height of each tile, in pixels; usually 256
 
-The height of the individual tiles that make up page images, in pixels. This is configured when processing the images into tiled images using either [`process.py`](https://github.com/DDMAL/diva.js/wiki/Preparing-Your-Images) or other image processing tools. Usually tiles are 256x256, but if you have nonstandard tile sizes then you can change this. 
+The height of the individual tiles that make up page images, in pixels. This is configured when processing the images into tiled images using either [[`process.py`|Preparing Your Images]] or other image processing tools. Usually tiles are 256x256, but if you have nonstandard tile sizes then you can change this. 
 
 ### tileWidth
 
@@ -718,6 +718,70 @@ The initial zoom level. If the zoom controls have been enabled, then this is the
 # Other Settings
 These are members of the `settings` object that can't be changed when initialising a viewer. They can, however, be changed from within a plugin.
 
+* [allTilesLoaded](#alltilesloaded)
+* [averageHeights](#averageheights)
+* [averageWidths](#averagewidths)
+* [currentPageIndex](#currentpageindex)
+* [divaIsFullWindow](#divaisfullwindow)
+* [doubleClickZoom](#doubleclickzoom)
+* [firstPageLoaded](#firstpageloaded)
+* [firstRowLoaded](#firstrowloaded)
+* [gridPageWidth](#gridpagewidth)
+* [hashParamSuffix](#hashparamsuffix)
+* [heightProportion](#heightproportion)
+* [horizontalOffset](#horizontaloffset)
+* [horizontalPadding](#horizontalpadding)
+* [ID](#id)
+* [innerSelector](#innerselector)
+* [itemTitle](#itemtitle)
+* [lastPageLoaded](#lastpageloaded)
+* [lastRowLoaded](#lastrowloaded)
+* [loaded](#loaded)
+* [maxWidths](#maxwidths)
+* [maxHeights](#maxheights)
+* [maxRatio](#maxratio)
+* [minHeight](#minheight)
+* [minRatio](#minratio)
+* [minWidth](#minwidth)
+* [mobileWebkit](#mobilewebkit)
+* [numPages](#numpages)
+* [numRows](#numrows)
+* [oldPagesPerRow](#oldpagesperrow)
+* [oldZoomLevel](#oldzoomlevel)
+* [orientationChange](#orientationchange)
+* [outerSelector](#outerselector)
+* [pages](#pages)
+* [pageLeftOffsets](#pageleftoffsets)
+* [pageTopOffsets](#pagetopoffsets)
+* [pageTimeouts](#pagetimeouts)
+* [pageTools](#pagetools)
+* [panelHeight](#panelheight)
+* [panelWidth](#panelwidth)
+* [plugins](#plugins)
+* [previousLeftScroll](#previousleftscroll)
+* [previousTopScroll](#previoustopscroll)
+* [realMaxZoom](#realmaxzoom)
+* [resizeTimer](#resizetimer)
+* [rowHeight](#rowheight)
+* [scaleWait](#scalewait)
+* [scrollbarWidth](#scrollbarwidth)
+* [selector](#selector)
+* [singleClick](#singleclick)
+* [singleTap](#singletap)
+* [initialKeyScroll](#initialkeyscroll)
+* [initialSpaceScroll](#initialspacescroll)
+* [isScrollable](#isscrollable)
+* [throbberTimeoutID](#throbbertimeoutid)
+* [toolbar](#toolbar)
+* [totalHeights](#totalheights)
+* [totalHeight](#totalheight)
+* [totalWidths](#totalwidths)
+* [totalWidth](#totalwidth)
+* [verticallyOriented](#verticallyoriented)
+* [verticalOffset](#verticaloffset)
+* [verticalPadding](#verticalpadding)
+* [widthProportion](#widthproportion)
+
 ### allTilesLoaded
 
 *   **Initial value:** []
@@ -788,16 +852,16 @@ Stores the page width of pages to be loaded in grid view.
 *   **Initial value:** ''
 *   **Comment (in the code):** Used when there are multiple document viewers on a page
 
-If there is only one document viewer on the page, this will be empty, and you can set the [hash parameters](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash) for the document viewer in the standard way (e.g. with `#z=2&f=true`). However, if there is more than one document viewer, then it becomes necessary to use a suffix for each parameter for all but the first document viewer. In this case, the first diva.js instance created will have no suffix; the second will have a suffix of '2', and the third will have a suffix of '3', etc. To target only the second document viewer, you can set the hash parameters using, e.g., `#z2=2&f2=true`.
+If there is only one document viewer on the page, this will be empty, and you can set the [[hash parameters|Public Methods#geturlhash]] for the document viewer in the standard way (e.g. with `#z=2&f=true`). However, if there is more than one document viewer, then it becomes necessary to use a suffix for each parameter for all but the first document viewer. In this case, the first diva.js instance created will have no suffix; the second will have a suffix of '2', and the third will have a suffix of '3', etc. To target only the second document viewer, you can set the hash parameters using, e.g., `#z2=2&f2=true`.
 
-The generated link for each document viewer takes this into account, so there is no need to worry about this when using the [`getCurrentURL`](https://github.com/DDMAL/diva.js/wiki/Public-Methods#getcurrenturl) or [`getURLHash`](https://github.com/DDMAL/diva.js/wiki/Public-Methods#geturlhash) public methods (or the link icon).
+The generated link for each document viewer takes this into account, so there is no need to worry about this when using the [[`getCurrentURL`|Public Methods#getcurrenturl]] or [[`getURLHash`|Public Methods#geturlhash]] public methods (or the link icon).
 
 ### heightProportion
 
 *   **Initial value:** 0
 *   **Comment (in the code):** Stores the original proportion between parentSelector.height and window.height
 
-When `enableAutoHeight`(#enableautoheight) is enabled, `heightProportion` is used in [`adjustBrowserDims()`](https://github.com/DDMAL/diva.js/wiki/Public-Methods#adjustbrowserdims) to determine the proportion of the element containing the document viewer to the page.
+When `enableAutoHeight`(#enableautoheight) is enabled, `heightProportion` is used in [[`adjustBrowserDims()`|Private Functions#adjustbrowserdims]] to determine the proportion of the element containing the document viewer to the page.
 
 ### horizontalOffset
 
@@ -863,7 +927,7 @@ See [`firstPageLoaded`](#firstpageloaded), but applicable to grid view (called b
 *   **Initial value:** -1
 *   **Comment (in the code):** A flag for when everything is loaded and ready to go.
 
-True once all initial viewer loading and setup is complete. Used by the `checkLoaded()` function to prevent public functions from being called when there is not yet any corresponding data to return.
+True once all initial viewer loading and setup is complete. Used by the [[`checkLoaded()`|Private functions#checkloaded]] function to prevent public functions from being called when there is not yet any corresponding data to return.
 
 ### maxWidths
 
@@ -1201,16 +1265,10 @@ See [`settings.horizontalOffset`](#horizontaloffset).
 
 See [`settings.fixedPadding`](#fixedpadding) and [`settings.adaptivePadding`](#adaptivepadding) for details on how this is calculated.
 
-### viewerXOffset
+### widthProportion
 
 *   **Initial value:** 0
-*   **Comment (in the code):** Distance between left edge of window and viewer left edge (used for double-click zooming)
+*   **Comment (in the code):** Stores the original proportion between parentSelector.width and window.width
 
-Used for determining the selected page when double-clicking in grid view. See `handleGridDoubleClick()`.
+When `enableAutoWidth`(#enableautowidth) is enabled, `widthProportion` is used in [[`adjustBrowserDims()`|Private Functions#adjustbrowserdims) to determine the proportion of the element containing the document viewer to the page.
 
-### viewerYOffset
-
-*   **Initial value:** 0
-*   **Comment (in the code):** Like viewerXOffset but for the top edges
-
-See [`settings.viewerXOffset`](#viewerxoffset).
