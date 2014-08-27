@@ -1,11 +1,85 @@
-Private functions
------------------
-
 These functions are all local to the `Diva` function (which behaves like a
 class that can be instantiated). In other words, although they can be accessed
 _within_ the main diva.js code (within the outer `Diva` function), they cannot
 be accessed from outside it. For the list of functions that _can_ be accessed
 from outside the `Diva` function, see the [[Public Methods]] page.
+
+---
+##### Contents
+
+* [addPageToQueue](#addpagetoqueue)
+* [adjustBrowserDims](#adjustbrowserdims)
+* [adjustFullscreenDims](#adjustfullscreendims)
+* [adjustMobileWebkitDims](#adjustmobilewebkitdims)
+* [adjustPages](#adjustpages)
+* [adjustRows](#adjustrows)
+* [attemptPageHide](#attemptpagehide)
+* [attemptPageShow](#attemptpageshow)
+* [attemptRowHide](#attemptrowhide)
+* [attemptRowShow](#attemptrowshow)
+* [checkLoaded](#checkloaded)
+* [clearViewer](#clearviewer)
+* [createToolbar](#createtoolbar)
+* [deletePage](#deletepage)
+* [deleteRow](#deleterow)
+* [distance](#distance)
+* [executeCallback](#executecallback)
+* [getCurrentURL](#getcurrenturl)
+* [getPageData](#getpagedata)
+* [getPageIndex](#getpageindex)
+* [getState](#getstate)
+* [getURLHash](#geturlhash)
+* [getValidPagesPerRow](#getvalidpagesperrow)
+* [getValidZoomLevel](#getvalidzoomlevel)
+* [getXOffset](#getxoffset)
+* [getYOffset](#getyoffset)
+* [gotoPage](#gotopage)
+* [gotoPageTop](#gotopagetop)
+* [gotoRow](#gotorow)
+* [gridScroll](#gridscroll)
+* [handleDocumentDoubleClick](#handledocumentdoubleclick)
+* [scrollFunction](#scrollfunction)
+* [handleEvents](#handleevents)
+* [handleGrid](#handlegrid)
+* [handleGridScroll](#handlegridscroll)
+* [handleGridDoubleClick](#handlegriddoubleclick)
+* [handleModeChange](#handlemodechange)
+* [handlePinchZoom](#handlepinchzoom)
+* [handleViewChange](#handleviewchange)
+* [handleZoom](#handlezoom)
+* [hideThrobber](#hidethrobber)
+* [isHorizontallyInViewport](#ishorizontallyinviewport)
+* [isVerticallyInViewport](#isverticallyinviewport)
+* [init](#init)
+* [initPlugins](#initplugins)
+* [isPageLoaded](#ispageloaded)
+* [isPageValid](#ispagevalid)
+* [isPageVisible](#ispagevisible)
+* [isRowLoaded](#isrowloaded)
+* [isRowValid](#isrowvalid)
+* [isRowVisible](#isrowvisible)
+* [isTileLoaded](#istileloaded)
+* [isTileVisible](#istilevisible)
+* [loadDocument](#loaddocument)
+* [loadGrid](#loadgrid)
+* [loadPage](#loadpage)
+* [loadRow](#loadrow)
+* [loadViewer](#loadviewer)
+* [pageAboveViewport](#pageaboveviewport)
+* [pageAfterViewport](#pageafterviewport)
+* [pageLeftOfViewport](#pageleftofviewport)
+* [pageRightOfViewport](#pagerightofviewport)
+* [pageBeforeViewport](#pagebeforeviewport)
+* [pageBelowViewport](#pagebelowviewport)
+* [rowAboveViewport](#rowaboveviewport)
+* [rowBelowViewport](#rowbelowviewport)
+* [setCurrentPage](#setcurrentpage)
+* [setCurrentRow](#setcurrentrow)
+* [setupViewer](#setupviewer)
+* [toggleFullscreen](#togglefullscreen)
+* [toggleOrientation](#toggleorientation)
+* [toggleGrid](#togglegrid)
+---
 
 ### addPageToQueue
 
