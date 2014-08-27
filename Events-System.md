@@ -78,14 +78,14 @@ Fires when the viewer has zoomed out. Passes the new zoom level to subscribers.
 #### GridRowNumberDidChange [currentRow]
 Fires when the grid row number changes. Passes the new row number to subscribers.
 
-#### ViewerDidScroll [settings.topScrollSoFar]
+#### ViewerDidScroll [newTopScroll]
 Fires every time the viewer scrolls. This Event fires a lot, so if you don't want your subscribing function to fire every single time a scroll event occurs, you might want to wrap it in a Javascript [`setTimeout()`](https://developer.mozilla.org/en/docs/Web/API/window.setTimeout) call.
 Passes the current scroll position in pixels (measured from the top of the document) to subscribers.
 
-#### ViewerDidScrollUp  [settings.topScrollSoFar]
+#### ViewerDidScrollUp  [newTopScroll]
 Fires when the viewer has been scrolled up. Passes the current scroll position in pixels (measured from the top of the document) to subscribers.
 
-#### ViewerDidScrollDown [settings.topScrollSoFar]
+#### ViewerDidScrollDown [newTopScroll]
 Fires when the viewer has been scrolled down. Passes the current scroll position in pixels (measured from the top of the document) to subscribers.
 
 #### ViewerDidJump [pageIndex]
