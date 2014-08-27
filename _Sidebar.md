@@ -10,6 +10,7 @@
         * [[Events System]]
     * [[Public Methods]]
     * [[Settings]]
+    * [[Private Functions]]
     * [[Development Notes]]
     * [[The Rendering Process]]
 * [[Document Security]]
