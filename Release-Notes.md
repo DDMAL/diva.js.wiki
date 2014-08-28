@@ -1,10 +1,10 @@
 ## 3.0 (beta)
-Version 3.0 (released Summer 2014) contains many new features and improvements:
+Version 3.0 (released Fall 2014) contains many new features and improvements:
 
 * JavaScript Performance improvements
 * Simplified setup by removing dependency on divaserve script
 * Improved API
-* A new publish/subscribe system for viewer
+* New Events system
 * Bug-fixes (See our [commits](https://github.com/DDMAL/diva.js/commits/master) for more details).
 
 ### 2.2.3
