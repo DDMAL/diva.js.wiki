@@ -1,11 +1,14 @@
-## 3.0 (beta)
-Version 3.0 (released Fall 2014) contains many new features and improvements:
+## 3.0.0
+Version 3.0.0 (released Fall 2014) contains many new features and improvements:
 
-* JavaScript Performance improvements
-* Simplified setup by removing dependency on divaserve script
-* Improved API
-* New Events system
-* Bug-fixes (See our [commits](https://github.com/DDMAL/diva.js/commits/master) for more details).
+* Lots of speed optimizations – Documents load and scroll faster.
+* Horizontal orientation – Present the pages in your document side-by-side, or switch to the default vertical page layout.
+* Events system – Allows you to pass streaming data from the document viewer into your own website and plugins.
+* Improved mobile support – Tap and pinch to navigate through documents.
+* Drastically improved and updated documentation.
+* Tons of bug fixes (See our [commits](https://github.com/DDMAL/diva.js/commits/master) for more details).
+
+The new version includes many more minor features and bugfixes. In addition, the documentation has been updated and refactored into a concise, useful reference for anyone installing, using, or developing Diva.js.
 
 ### 2.2.3
 
