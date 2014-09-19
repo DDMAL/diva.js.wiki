@@ -10,6 +10,8 @@ Version 3.0.0 (released Fall 2014) contains many new features and improvements:
 
 The new version includes many more minor features and bugfixes. In addition, the documentation has been updated and refactored into a concise, useful reference for anyone installing, using, or developing Diva.js.
 
+[Commit tag](https://github.com/DDMAL/diva.js/tree/v3.0.0) :: [Download link (ZIP)](https://github.com/DDMAL/diva.js/releases/download/v3.0.0/diva-v3.0.0.zip) :: [Compare to 2.2.3](https://github.com/DDMAL/diva.js/compare/RELEASE-2.2.3...v3.0.0)
+
 ### 2.2.3
 
 [Commit tag](https://github.com/DDMAL/diva.js/tree/RELEASE-2.2.3) :: [Download link (ZIP)](https://github.com/DDMAL/diva.js/zipball/RELEASE-2.2.3) :: [Compare to 2.2.2](https://github.com/DDMAL/diva.js/compare/RELEASE-2.2.2...RELEASE-2.2.3)
