@@ -56,6 +56,8 @@ To fix this you must ensure that the Diva HTML page, and the location pointed to
 
 ## Configuring the Frontend (Diva.js)
 
+First, you must [download the release package](http://ddmal.github.io/diva.js/download/).
+
 ### The HTML file
 
 Create an HTML file that will contain the document viewer. For an example, see [`demo/diva/single.html`](https://github.com/DDMAL/diva.js/blob/develop/demo/diva/single.html). The important elements in the head are as follows:
@@ -95,7 +97,7 @@ If you wish to style your Diva front-end you can hand-edit the css/diva.css file
 
 # Building From Source
 
-If you wish to install from source, you can check out the code from [our GitHub repository](http://github.com/DDMAL/diva.js). To fully build Diva you will need the following dependencies:
+If you wish to install from source, you can check out the code from [our GitHub repository](http://github.com/DDMAL/diva.js), or use Bower (`bower install diva.js`). To fully build Diva you will need the following dependencies:
 
  * the [LESS stylesheet compiler](http://lesscss.org)
  * the [Closure Javascript compiler](https://github.com/google/closure-compiler#google-closure-compiler)
