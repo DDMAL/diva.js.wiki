@@ -13,33 +13,6 @@ Here is a selection of settings that you may wish to change in order to fully in
 
 By default, users viewing the document from a touch device (e.g. an iPad) are unable to move the webpage, to give it more of an app-like feel. This also results in users being unable to scroll the page, which is fine if the document viewer is the only element on the page; if this is not the case, then this behaviour is undesired, in which case it can be disabled by setting `blockMobileMove` to false.
 
-#### enableAutoHeight
-*  Required: No
-*  Default value: `false`
-
-This setting controls automatic height detection.
-
-If set to false, the document viewer will not dynamically resize based on the height of the window if you use a pixel dimension in your CSS. You can use a pixel measurement or percentage measurement in your CSS; if you use a percentage, make sure that the Diva element's parent element has a determinate height. Enabling automatic height detection is only recommended if the viewer is the only element on the page, or if there is nothing beneath it. Consequently, this is disabled by default.
-
-Regardless of this setting, the document viewer will always fill the window in fullscreen mode.
-
-#### enableAutoWidth
-*  Required: No
-*  Default value: `true`
-
-This setting controls automatic width detection. When **enableAutoWidth** is set to true, Diva dynamically resizes to maintain its initial proportion relative to the browser window size. If the outer container has no `width` CSS property, this means the Diva element will fill the browser window width, with a margin determined by [viewerWidthPadding](#viewerwidthpadding).
-
-When **enableAutoWidth** is set to false, Diva simply fills its parent element. You can then control Diva's width easily by setting the `width` CSS property on the Diva element. For example, to control the width of Diva in the demo (and center it on the page using `margin: auto`), our CSS would look like this:
-
-```css
-#diva-wrapper {
-    width: 800px;
-    margin: 0 auto;
-}
-```
-
-You can also use percentage values.
-
 #### enableAutoTitle
 *  Required: No
 *  Default value: `true`
@@ -62,22 +35,6 @@ When set to true, the user can scroll down through the document by using the arr
 *   Comment (in the code): Scrolling down by pressing the space key
 
 When set to true, pressing the spacebar scrolls the document viewer rather than the entire webpage.
-
-#### viewerHeightPadding
-
-*   **Required:** No
-*   **Default value:** 15
-*   **Comment (in the code):** Vertical padding when resizing the viewer, if enableAutoHeight is set
-
-When [`enableAutoHeight`](#enableautoheight) is true, this setting determines the amount of vertical padding on the bottom of the viewer pane.
-
-#### viewerWidthPadding
-
-*   **Required:** No
-*   **Default value:** 30
-*   **Comment (in the code):** Horizontal padding when resizing the viewer, if enableAutoHeight is set
-
-When [`enableAutoWidth`](#enableautowidth) is true, this setting determines the amount of horizontal padding on either side of the viewer pane.
 
 ## CSS
 The easiest way to integrate Diva into your website is to add CSS styles after importing the existing Diva.js stylesheet. If you would like to control the default styles, you may either edit the `build/css/diva.css` file, or [edit and build from the LESS source](#build-process) if you need more power and control.
