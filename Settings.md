@@ -28,9 +28,7 @@ Find the full list of such settings below.
 * [arrowScrollAmount](#arrowscrollamount)
 * [blockMobileMove](#blockmobilemove)
 * [objectData](#objectdata)
-* [enableAutoHeight](#enableautoheight)
 * [enableAutoTitle](#enableautotitle)
-* [enableAutoWidth](#enableautowidth)
 * [enableFilename](#enablefilename)
 * [enableFullscreen](#enablefullscreen)
 * [enableGotoPage](#enablegotopage)
@@ -123,16 +121,6 @@ $('#diva-wrapper').diva({
 });
 ```
 
-### enableAutoHeight
-
-*   **Required:** No
-*   **Default value:** false
-*   **Comment (in the code):** Automatically adjust height based on the window size
-
-This setting controls automatic height detection. If set to false, the document viewer will not dynamically resize based on the height of the window if you use a pixel dimension in your CSS. You can use a pixel measurement or percentage measurement in your CSS; if you use a percentage, make sure that the Diva element's parent element has a determinate height. Enabling automatic height detection is only recommended if the viewer is the only element on the page, or if there is nothing beneath it. Consequently, this is disabled by default.
-
-Regardless of this setting, the document viewer will always fill the window in fullscreen mode.
-
 ### enableAutoTitle
 
 *   **Required:** No
@@ -140,16 +128,6 @@ Regardless of this setting, the document viewer will always fill the window in f
 *   **Comment (in the code):** Shows the title within a div of id diva-title
 
 If set to true, Diva displays the title (the name of the unprocessed input image directory) above the document viewer. The title is a div element with id `?-diva-title` (where ? is the number of the document viewer, 1-indexed). This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the `getItemTitle()` method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting the 'diva-title' class.
-
-### enableAutoWidth
-
-*   **Required:** No
-*   **Default value:** true
-*   **Comment (in the code):** Automatically adjust width based on the window size
-
-This setting controls automatic width detection. When **enableAutoWidth** is set to true, Diva dynamically resizes to maintain its initial proportion relative to the browser window size. If the outer container has no `width` CSS property, this means the Diva element will fill the browser window width, with a margin determined by [viewerWidthPadding](#viewerwidthpadding).
-
-When **enableAutoWidth** is set to false, Diva simply fills its parent element. You can then control Diva's width easily by setting the `width` CSS property on the Diva element. See an example [[here|Integrating Diva#enableautowidth]].
 
 ### enableFilename
 
