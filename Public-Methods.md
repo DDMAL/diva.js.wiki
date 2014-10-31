@@ -40,6 +40,7 @@ See below for a complete list of public methods.
 * [getPageDimensionsAtCurrentGridLevel](#getpagedimensionsatcurrentgridlevel)
 * [getPageDimensionsAtZoomLevel](#getpagedimensionsatzoomlevel)
 * [getPageIndex](#getpageindex)
+* [getPageIndexForPageXYValues](#getPageIndexForPageXYValues)
 * [getPageOffsets](#getpageoffsets)
 * [getSettings](#getsettings)
 * [getState](#getstate)
@@ -208,6 +209,18 @@ Get the page index (0-indexed) corresponding to a given filename.
 * string filename - The filename of the page whose index is to be retrieved.
 
 **Returns:** -1 if page index does not exist, otherwise an integer representing a page index.
+
+### getPageIndexForPageXYValues
+_Only available in develop branch as of 10/31/2014._
+Get the page index corresponding to a given set of page x/y values
+
+**Parameters:**
+* int pageX - pageX value of (x, y) point to check
+* int pageY - pageY value of (x, y) point to check
+
+**Returns:**
+* False if a diva-page element does not exist at the point (x, y)
+* Page index (0-based) of diva-page element that exists at the point (x, y)
 
 ### getPageOffsets
 Get the distance between the top-left corner of diva-inner and the top-left corner of the queried page. 
