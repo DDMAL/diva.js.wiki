@@ -9,6 +9,7 @@ This page contains information and notes on how some of the internal functions o
 *   [Maximum zoom level calculations](#maximum-zoom-level-calculations)
 *   [Virtual rendering](#virtual-rendering)
 *   [loadRow image sizing](#loadrow-image-sizing)
+*   [Panel size changes](#panel-size-changes)
 
 ## Tools
 
@@ -109,3 +110,7 @@ The first versions of diva.js worked like this: all the pages were loaded initia
 ## loadRow image sizing
 
 When requesting images for grid mode within `loadRow`, images are requested at a particular height, and the full image is always returned, instead of disparate tiles (as in loadPage). However, the height of the images returned by IIPImage is often one or two pixels less than the requested height. This results in an unseemly white border along the bottom and right edges. To counter this, the requested height is 2 pixels greater than it should be, which should result in an image that may be cut off vertically by a few pixels but which will not be too short to fill the container. This appears to be an issue with IIPImage and the way image dimensions are calculated, so this workaround will have to do for now.
+
+## Panel size changes
+
+As noted in https://github.com/DDMAL/diva.js/issues/235, the adjustBrowserDims/updatePanelSize function can not be called dynamically when an element is resized, as jQuery doesn't support that without creating a custom setTimeout and seeing if the size of the element has changed. Our workaround for this, as of https://github.com/DDMAL/diva.js/commit/f21c0c7c17fce2e23d8d56b0a76f428ebfed8f8c, is to create a Diva event called PanelSizeDidChange that will serve as an automatic call to the private adjustBrowserDims/updatePanelSize function. This will force the panel size to update so that all internal functions relying on it will respond with correct values; external code can be hooked off this event as well.
