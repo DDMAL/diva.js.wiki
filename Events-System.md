@@ -95,6 +95,9 @@ Fires when the viewer has been scrolled down. Passes the current scroll position
 #### ViewerDidJump [pageIndex]
 Fires when the "Go to Page" box has been used. Passes the index of the requested page to subscribers.
 
+#### PanelSizeDidChange
+Is up to the user to fire when the panel width/height changes on something that is not a full-window resize. Will automatically call updatePanelSize to update internal variables.
+
 ### plugins/highlight.js
 #### HighlightCompleted
 If the highlight plugin is loaded, this event fires when the highlight function has finished highlighting the current page. The highlight function is called every time the current page changes, regardless of whether there is anything to be highlighted on the current page (it is itself subscribed to the **PageWillLoad** event).
