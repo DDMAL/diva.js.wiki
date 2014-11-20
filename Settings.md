@@ -68,7 +68,7 @@ Find the full list of such settings below.
 * [throbberTimeout](#throbbertimeout)
 * [tileHeight](#tileheight)
 * [tileWidth](#tilewidth)
-* [toolbarParentSelector](#toolbarparentselector)
+* [toolbarParentObject](#toolbarParentObject)
 * [verticallyOriented](#verticallyoriented)
 * [viewerHeightPadding](#viewerheightpadding)
 * [viewerWidthPadding](#viewerwidthpadding)
@@ -634,19 +634,19 @@ The height of the individual tiles that make up page images, in pixels. This is 
 
 The width of the tiles, in pixels. See [`settings.tileHeight`](#tileheight).
 
-### toolbarParentSelector
+### toolbarParentObject
 
 *   **Required:** No
 *   **Default value:** null
 
-The toolbar parent selector. If you wish the toolbar to be located in a separate element from the document viewer, set this value to the desired element. If set to `null`, it defaults to the primary Diva element.
+The toolbar parent object. If you wish the toolbar to be located in a separate element from the document viewer, set this value to the desired element. If set to `null`, it defaults to the primary Diva element.
 
-This must be a jQuery selector, complete with a leading '#'. Format:
+This must be a jQuery object. Format:
 
 ```javascript
 $('#diva-wrapper').diva({
     // ...
-    toolbarParentSelector: '#myToolbarDiv',
+    toolbarParentObject: $('#myToolbarDiv'),
     // ...
 });
 ```
@@ -706,11 +706,10 @@ These are members of the `settings` object that can't be changed when initialisi
 * [firstRowLoaded](#firstrowloaded)
 * [gridPageWidth](#gridpagewidth)
 * [hashParamSuffix](#hashparamsuffix)
-* [heightProportion](#heightproportion)
 * [horizontalOffset](#horizontaloffset)
 * [horizontalPadding](#horizontalpadding)
 * [ID](#id)
-* [innerSelector](#innerselector)
+* [innerObject](#innerobject)
 * [itemTitle](#itemtitle)
 * [lastPageLoaded](#lastpageloaded)
 * [lastRowLoaded](#lastrowloaded)
@@ -727,7 +726,7 @@ These are members of the `settings` object that can't be changed when initialisi
 * [oldPagesPerRow](#oldpagesperrow)
 * [oldZoomLevel](#oldzoomlevel)
 * [orientationChange](#orientationchange)
-* [outerSelector](#outerselector)
+* [outerObject](#outerobject)
 * [pages](#pages)
 * [pageLeftOffsets](#pageleftoffsets)
 * [pageTopOffsets](#pagetopoffsets)
@@ -758,7 +757,6 @@ These are members of the `settings` object that can't be changed when initialisi
 * [verticallyOriented](#verticallyoriented)
 * [verticalOffset](#verticaloffset)
 * [verticalPadding](#verticalpadding)
-* [widthProportion](#widthproportion)
 
 ### allTilesLoaded
 
@@ -834,13 +832,6 @@ If there is only one document viewer on the page, this will be empty, and you ca
 
 The generated link for each document viewer takes this into account, so there is no need to worry about this when using the [[`getCurrentURL`|Public Methods#getcurrenturl]] or [[`getURLHash`|Public Methods#geturlhash]] public methods (or the link icon).
 
-### heightProportion
-
-*   **Initial value:** 0
-*   **Comment (in the code):** Stores the original proportion between parentSelector.height and window.height
-
-When `enableAutoHeight`(#enableautoheight) is enabled, `heightProportion` is used in [[`adjustBrowserDims()`|Private Functions#adjustbrowserdims]] to determine the proportion of the element containing the document viewer to the page.
-
 ### horizontalOffset
 
 *   **Initial value:** 0
@@ -870,12 +861,12 @@ This is to ensure that all the elements have unique IDs (as is required for the 
 
 See also [`settings.selector`](#selector).
 
-### innerSelector
+### innerObject
 
 *   **Initial value:** ''
-*   **Comment (in the code):** settings.selector + 'inner', for selecting the .diva-inner element
+*   **Comment (in the code):** $(settings.ID + 'inner'), for selecting the .diva-inner element
 
-Used with jQuery: `$(settings.innerSelector)`.
+Used with jQuery: `settings.innerObject`.
 
 ### itemTitle
 
@@ -987,12 +978,12 @@ Calculated in loadGrid. Equal to `settings.numPages / settings.pagesPerRow`.
 
 Used in `adjustMobileWebkitDims()` to resize the window upon orientation change.
 
-### outerSelector
+### outerObject
 
 *   **Initial value:** ''
-*   **Comment (in the code):** settings.selector + 'outer', for selecting the .diva-outer element
+*   **Comment (in the code):** $(settings.ID + 'outer'), for selecting the .diva-outer element
 
-Used with jQuery: `$(settings.outerSelector)`.
+Used with jQuery: `settings.outerObject`.
 
 ### pages
 
@@ -1242,11 +1233,3 @@ See [`settings.horizontalOffset`](#horizontaloffset).
 *   **Comment (in the code):** Either the fixed padding or adaptive padding
 
 See [`settings.fixedPadding`](#fixedpadding) and [`settings.adaptivePadding`](#adaptivepadding) for details on how this is calculated.
-
-### widthProportion
-
-*   **Initial value:** 0
-*   **Comment (in the code):** Stores the original proportion between parentSelector.width and window.width
-
-When `enableAutoWidth`(#enableautowidth) is enabled, `widthProportion` is used in [[`adjustBrowserDims()`|Private Functions#adjustbrowserdims) to determine the proportion of the element containing the document viewer to the page.
-
