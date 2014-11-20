@@ -25,6 +25,8 @@ from outside the `Diva` function, see the [[Public Methods]] page.
 * [distance](#distance)
 * [executeCallback](#executecallback)
 * [getCurrentURL](#getcurrenturl)
+* [getCurrentXOffset](#getcurrentxoffset)
+* [getCurrentYOffset](#getcurrentyoffset)
 * [getPageData](#getpagedata)
 * [getPageIndex](#getpageindex)
 * [getState](#getstate)
@@ -325,6 +327,28 @@ document viewer, with the state encoded in the hash (see
 [`getURLHash()`](#geturlhash)). This URL is what is shown when the link icon is
 clicked.
 
+### getCurrentXOffset
+
+* **Parameters**: 0
+* **Return type**: integer
+* **Called by**: [`getState()`](#getstate), [`gotoPageTop`](#gotopagetop), [`handleModeChange`](#handlemodechange), [`toggleOrientation`](#toggleorientation), [`handleZoom`](#handlezoom)
+
+Returns the amount of horizontal scroll between the centre of the diva-outer element and
+the left of the current page.
+
+Used for more precise horizontal scrolling in document view.
+
+### getCurrentYOffset
+
+* **Parameters**: 0
+* **Return type**: integer
+* **Called by**: [`getState()`](#getstate), [`gotoPageTop`](#gotopagetop), [`handleModeChange`](#handlemodechange), [`toggleOrientation`](#toggleorientation), [`handleZoom`](#handlezoom), [`setupViewer`](#setupviewer)
+
+Returns the amount of vertical scroll between the centre of the diva-outer element and
+the top of the current page.
+
+Used for more precise vertical scrolling in document view.
+
 ### getPageData
 
 * **Parameters**: 2
@@ -422,30 +446,26 @@ otherwise, it returns [[`minZoomLevel`|Settings#minZoomLevel]].
 ### getXOffset
 
 * **Parameters**: 2
-    * **currentPosition**: if true, return current offset position; if false, return offset position for the top of the page
     * **pageIndex**: (optional) the page from which to get offset information (defaults to current page)
+    * **anchor**: (optional) "left", "right", or "center"(default)
 * **Return type**: integer
 * **Called by**: [`getState()`](#getstate), [`gotoPageTop`](#gotopagetop), [`handleModeChange`](#handlemodechange), [`toggleOrientation`](#toggleorientation), [`handleZoom`](#handlezoom)
 
-Returns the amount of horizontal scroll between the centre of the current page and
-the centre of the viewport. A negative number indicates that the centre of the
-viewport is to the left of the centre of page.
+Returns the offset necessary to get the (anchor) edge/part of the page aligned with the (anchor) edge/part of the diva-outer element. Will default to aligning the horizontal center.
 
-Used for more precise horizontal scrolling in document view.
+Used to align pages as desired.
 
 ### getYOffset
 
 * **Parameters**: 2
-    * **currentPosition**: if true, return current offset position; if false, return offset position for the top of the page
     * **pageIndex**: (optional) the page from which to get offset information (defaults to current page)
+    * **anchor**: (optional) "center", "centre", "bottom", or "top"(default)
 * **Return type**: integer
 * **Called by**: [`getState()`](#getstate), [`gotoPageTop`](#gotopagetop), [`handleModeChange`](#handlemodechange), [`toggleOrientation`](#toggleorientation), [`handleZoom`](#handlezoom), [`setupViewer`](#setupviewer)
 
-Returns the amount of vertical scroll between the middle of the current page and
-the top of the viewport. A negative number indicates that the top of the
-viewport is _above_ the top of the page.
+Returns the offset necessary to get the (anchor) edge/part of the page aligned with the (anchor) edge/part of the diva-outer element. Will default to aligning the top.
 
-Used for more precise vertical scrolling in document view.
+Used to align pages as desired.
 
 ### gotoPage
 
