@@ -129,6 +129,52 @@ Reset the highlights object and removes all highlights from the document.
 
 See `source/js/plugins/highlight.js` for technical details of how and when the highlights are drawn.
 
+## Using the pagealias plugin
+
+The pagealias plugin allows page numbers to be set up with custom aliases for different numbering schemas. This plugin is purely cosmetic and will only change the "Page __ of __" display and create functions that run in parallel with their non-aliased equivalents.
+
+### Necessary settings
+
+Diva needs to be instantiated with one or both of the following settings:
+
+1) a pageAliases dictionary attribute, structured as {(0-indexed page index): (aliased page index)}. For example, a document with three "forward" pages may be constructed as:
+
+    {0: 'i', 1: 'ii', 2: 'iii'}
+
+This object does not need to have a complete list of possible page indices. 
+
+2) a pageAliasFunction function that takes in a 0-indexed integer value (the original page index) and returns either the aliased page index or the boolean value "false". For example, the default mapping from 0-index to 1-index may be constructed as:
+
+    pageAliasFunction: function(originalPageIndex)
+    {
+        return originalPageIndex + 1;
+    }
+
+When an aliased function is called, the plugin will first try to find the page alias in the pageAliases dictionary attribute. If this fails, the plugin will then pass the original page index into the pageAliasFunction function. If this function returns a boolean "false" (NOT a number 0 or an undefined), the plugin will revert to the default page index.
+
+### Public functions
+
+#### getAliasForPageIndex(originalPageIndex)
+Will return the first of the following three values that is not "undefined" or boolean "false" for a given original index originalPageIndex:
+* Explicit alias as defined in pageAliases dictionary
+* Result of pageAliasFunction
+* originalPageIndex + 1 (to simulate the original mapping)
+
+Else the function will return false.
+
+#### getPageIndexForAlias(aliasedNumber) and getPageIndicesForAlias(aliasedNumber)
+Returns the first page index found for a given aliased number or false if not found. This may cause issues if a specific alias is found for multiple page indices; use getPageIndicesForAlias if this is the case.
+
+Former returns a number or "false", latter returns an array of values found. Array may be empty.
+
+#### getCurrentAliasedPageIndex
+Returns the aliased page index for the current page.
+
+#### gotoPageByAliasedNumber(aliasedNumber, xAnchor, yAnchor)
+Serves as an aliased wrapper for https://github.com/DDMAL/diva.js/wiki/Public-Methods#gotopagebynumber.
+
+See source/js/plugins/pagealias.js for technical details of how this plugin works.
+
 ## Disabling a plugin
 
 To temporarily disable a plugin for testing or because you have no need of that functionality for a particular instance of Diva, set `enablePluginName` to false when instantiating the viewer. For instance, to disable the download plugin, the viewer instantiation might look something like this:
