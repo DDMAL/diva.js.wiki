@@ -40,7 +40,7 @@ See below for a complete list of public methods.
 * [getPageDimensionsAtCurrentGridLevel](#getpagedimensionsatcurrentgridlevel)
 * [getPageDimensionsAtZoomLevel](#getpagedimensionsatzoomlevel)
 * [getPageIndex](#getpageindex)
-* [getPageIndexForPageXYValues](#getPageIndexForPageXYValues)
+* [getPageIndexForPageXYValues](#getpageindexforpagexyvalues)
 * [getPageOffsets](#getpageoffsets)
 * [getSettings](#getsettings)
 * [getState](#getstate)
