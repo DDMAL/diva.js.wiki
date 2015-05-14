@@ -111,6 +111,8 @@ The address to the script serving up the JSON data. Note that this URL must be o
 
 `objectData` can be specified as either a relative or absolute path. There is ordinarily no need to include the domain name and port as they will be the same as the domain name and port of the document viewer page.
 
+[[See here|Development notes#data-received-through-ajax-request]] for more information about the JSON request.
+
 Format:
 
 ```javascript
@@ -990,7 +992,7 @@ Used with jQuery: `settings.outerObject`.
 *   **Initial value:** []
 *   **Comment (in the code):** An array containing the data for all the pages
 
-The format of this array is identical to the format of the `pgs` array returned in the `objectData` JSON response. The data for each page is stored in an object, and all the zoom-level-specific data is stored under the `d` key, with one object per zoom level. The `getPageData()` function is a shortcut for looking up an attribute in the `d` object of a given page at the current zoom level.
+The format of this array is identical to the format of the `pgs` array returned in [the `objectData` JSON response](#objectdata). The data for each page is stored in an object, and all the zoom-level-specific data is stored under the `d` key, with one object per zoom level. The `getPageData()` function is a shortcut for looking up an attribute in the `d` object of a given page at the current zoom level.
 
 The format is given below (only the first page is shown, and only the data for the first two zoom levels):
 
