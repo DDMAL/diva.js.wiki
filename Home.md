@@ -12,7 +12,7 @@ Version 3.0 contains many new features and improvements:
  * New demo!
  * Bug fixes (see commit log for details)
 
-To browse through the pages within a document, simply scroll through the document panel using the scrollwheel, the scrollbar, the arrow keys or the page up/page down keys. To zoom in, either move the slider to the right or double-click the document viewer. To zoom out, move the slider to the left or hold control while double-clicking the document viewer. You can enter and subsequently exit fullscreen mode by clicking the icon in the top left corner.
+To browse through the pages within a document, simply scroll through the document panel using the scrollwheel, the scrollbar, the arrow keys or the page up/page down keys. To zoom in, either click the plus button or double-click the page you are viewing. To zoom out, click the minus button or hold control while double-clicking the current page. You can enter and subsequently exit fullscreen mode by clicking the icon above the viewer pane on the right.
 
 You can try a demo installation [here](http://ddmal.github.io/diva.js/try/single.html).
 
@@ -24,4 +24,4 @@ There are two main components to a diva.js install:
 *   The [IIPImage](http://iipimage.sourceforge.net/) installation, which will serve the images of the pages of the documents
 *   The frontend for the document viewer, created using the diva.js jQuery plugin
 
-Additionally, you will need to configure your web server (Apache, Nginx, or similar) to serve JSON files to your JavaScript front-end. For a complete guide, see [[Installation]].
+Additionally, you will need to configure your web server (Apache, Nginx, or similar) to serve JSON files to the viewer. For a complete guide, see [[Installation]].
