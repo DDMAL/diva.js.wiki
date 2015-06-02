@@ -18,6 +18,7 @@ See below for a complete list of public methods.
 
 ##### Contents
 
+* [closePopups](#closepopups)
 * [destroy](#destroy)
 * [disableScrollable](#disablescrollable)
 * [enableScrollable](#enablescrollable)
@@ -65,6 +66,13 @@ See below for a complete list of public methods.
 * [zoomOut](#zoomout)
 
 ---------------------
+
+### closePopups
+
+Hides all elements with the class 'diva-popup', i.e. Diva popups.
+
+**Parameters:** none  
+**Returns:** none
 
 ### destroy
 
