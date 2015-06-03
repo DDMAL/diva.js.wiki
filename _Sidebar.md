@@ -16,4 +16,4 @@
 * [[Document Security]]
 * [[FAQ]]
 * [[Release Notes|http://github.com/DDMAL/diva.js/releases]]
-    * [[Legacy Release Notes]]
+    * [[Legacy|Legacy Release Notes]]
