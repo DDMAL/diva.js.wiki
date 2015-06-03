@@ -14,5 +14,6 @@
     * [[Development Notes]]
     * [[The Rendering Process]]
 * [[Document Security]]
-* [[Release Notes]]
 * [[FAQ]]
+* [[Release Notes|http://github.com/DDMAL/diva.js/releases]]
+* [[Legacy Release Notes]]
