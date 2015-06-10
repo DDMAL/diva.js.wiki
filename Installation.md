@@ -151,11 +151,14 @@ server {
                 fastcgi_param   CONTENT_TYPE $content_type;
                 fastcgi_param   CONTENT_LENGTH $content_length;
 	}
-
 }
 ```
 
-You would configure this setup by pointing the `iipServerBaseUrl` to `http://example.com:9000/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image_directory_name`.
+The `listen` port in the server block can be any preferred port (default 80). You would configure this setup by initializing Diva with settings resembling these:
+```
+iipServerURL: "http://example.com:9000/fcgi-bin/iipsrv.fcgi",
+imageDir: "/server/path/to/images/"
+```
 
 ### Memcached
 
