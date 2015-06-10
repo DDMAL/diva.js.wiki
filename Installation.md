@@ -60,7 +60,7 @@ First, you must [download the release package](http://ddmal.github.io/diva.js/do
 
 ### The HTML file
 
-Create an HTML file that will contain the document viewer. For an example, see [`demo/diva/single.html`](https://github.com/DDMAL/diva.js/blob/develop/demo/diva/single.html). The important elements in the head are as follows:
+Create an HTML file that will contain the document viewer. For an example, see [`demo/diva/single.html`](https://github.com/DDMAL/diva.js/blob/develop/demo/diva/single.html). The important elements in the head of your document are as follows:
 ```html
 <head>
     <link rel="stylesheet" href="/css/diva.min.css" />
@@ -79,10 +79,6 @@ Create an HTML file that will contain the document viewer. For an example, see [
 </head>
 ```
 
-To see the other options that can be set upon instantiation, see the [[Settings]] page. Such options include setting a fixed (as opposed to adaptive) interpage padding, enabling the use of the space key to scroll down, and making use of callback functions for document viewer events like jumping to a specific page, zooming in or out, or scrolling.
-
-It is not recommended to use a DOCTYPE of strict for the document, as that causes problems with support for Apple touch devices.
-
 The body element should contain a block-level element, generally a `div`, with the ID specified above (`diva-wrapper` in this case, although any unique ID is valid, as long as the same one is used within the script tags above). For instance:
 
 ```html
@@ -91,9 +87,17 @@ The body element should contain a block-level element, generally a `div`, with t
 </body>
 ```
 
+If you load up the HTML document, you should see Diva loaded with your images! If not, try opening your browser's Javascript console to display any errors.
+
+To see the other options that can be set upon instantiation in the `<script>` tag, see the [[Settings]] page. Such options include setting a fixed (as opposed to adaptive) interpage padding, enabling the use of the space key to scroll down, and changing the location of the toolbar to fit within your existing website or application.
+
+For deployment to your website, include `diva.min.js` to include all default plugins (see [[Using the Plugins]] and [[The API and Plugins]]). If you wish to develop Diva or write plugins for it, you may wish to instead include `diva.js`, which consists of only the Diva core (for more on this, see the [[development notes|Development notes#debugging-setup]]).
+
+It is not recommended to use a DOCTYPE of strict for your HTML document, as that causes problems with support for Apple touch devices.
+
 ### The CSS
 
-If you wish to style your Diva front-end you can hand-edit the css/diva.css file and include it in your `<head>`. If, however, you wish to perform more extensive modifications, it may be easier to instead edit the LESS source and re-compile the CSS. More information on this is available in the section on [development for Diva](Development-notes).
+If you wish to style your Diva front-end you can hand-edit the `css/diva.css` file and include it in your `<head>`. If, however, you wish to perform more extensive modifications, it may be easier to instead edit the LESS source and re-compile the CSS. More information on this is available in the section on [[development for Diva|Development notes]].
 
 # Building From Source
 
