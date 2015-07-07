@@ -106,6 +106,9 @@ parameters:
     'divID': 'highlight'
 }
 ```
+
+The `divID` attribute of the regions object is useful, as it can be passed into the `goToHighlight` function to navigate to a particular highlight.
+
 Where 'ulx' is the x-coordinate of the upper-left corner of the box to be highlighted, and 'uly' is the y-coordinate. This example would highlight a box of width 350 pixels and height 100 pixels, starting at the coordinate (500, 200). The coordinates, width, and height of highlights are specified at the maximum zoom level (original size of the images).
 * `colour` (optional) - A colour for the highlighted boxes, specified in RGBA CSS format (i.e. `(255, 0, 0, 0.5)` for 50% transparent red)
 * `divClass` (optional)- The CSS class name that will be applied to new highlight boxes
