@@ -17,9 +17,11 @@ Go to a page with a document viewer serving up a specific document. For example,
 
 * To enter or leave fullscreen mode, click the fullscreen button in the far upper right corner **(E)**.
 
-* To enter grid view, click the grid icon in the top right of your screen **(C)**.
-  * To adjust the number of pages that display in each row, press the +/- buttons. Plus (+) increases the number of pages per row, making each page smaller. Minus (-) decreases the number of pages per row, making them larger.
-  * To leave grid view, either click the icon again or double-click on a specific page you would like to view.
+* To change views, click the view icon in the top right of your screen **(C)**.
+  * The view icon changes depending on whether you are in **document**, **book**, or **grid** view. Choose a different view in the drop down menu. Document (the initial view) and Book View work similarly.
+  * In Grid view:
+    * To adjust the number of pages that display in each row, press the +/- buttons. Plus (+) increases the number of pages per row, making each page smaller. Minus (-) decreases the number of pages per row, making them larger.
+    * To leave grid view, either click the icon again or double-click on a specific page you would like to view.
 
 * To obtain a link to the current page that you are viewing (including your exact position, zoom level, and fullscreen state), click the link icon in the top right of your screen **(D)**.
   * Clicking on the text field will select the link. You can then copy and paste it to share with others.
