@@ -18,8 +18,7 @@
 </ol>
 </td></tr></table>
 
-Here you'll find instructions on how to install and set up the Diva.js document viewer and IIP Image Server on your own server. Diva can then be easily integrated into an existing website.
-
+Here you'll find instructions on how to install and set up the Diva.js document viewer and image server software on your own server. Diva can then be easily integrated into an existing website.
 
 ## What you'll need
 This guide assumes that you already have a website set up, and that the images you want to display can be stored on a server capable of running the [IIPImage server](http://iipimage.sourceforge.net) or any IIIF-compatible image server (see [a list of IIIF-compatible Image Servers](http://iiif.io/apps-demos.html)). It is also possible to use Diva without installing your own image server if the images you want to view are accessible through an existing IIIF repository.
