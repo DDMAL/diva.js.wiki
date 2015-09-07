@@ -17,18 +17,20 @@
 </ol>
 </td></tr></table>
 
-Here you'll find instructions on how to install and set up the document viewer on your own server. It can then be easily integrated into an existing website.
+Here you'll find instructions on how to install and set up the Diva.js document viewer and IIP Image Server on your own server. Diva can then be easily integrated into an existing website.
 
 
 ## What you'll need
-This guide assumes that you already have a website set up on a server and that the images you want to display can be stored on a server capable of running the [IIPImage server](http://iipimage.sourceforge.net).
+This guide assumes that you already have a website set up, and that the images you want to display can be stored on a server capable of running the [IIPImage server](http://iipimage.sourceforge.net) or any IIIF-compatible image server (see [a list of IIIF-compatible Image Servers](http://iiif.io/apps-demos.html)). It is also possible to use Diva without installing your own image server if the images you want to view are accessible through an existing IIIF repository.
 
 *    [IIPImage server](http://iipimage.sourceforge.net) installation package ([download](http://iipimage.sourceforge.net/download/#software))
 *    Some images that you want to display using Diva.js
 *    The [ImageMagick](http://www.imagemagick.org/script/binary-releases.php) and [Kakadu](http://www.kakadusoftware.com/index.php?option=com_content&task=view&id=26&Itemid=22) libraries to process your images
 *    The installation package for Diva.js
 
-## Setting up the Backend (IIPImage)
+Read on below if you plan to use IIPImage. Otherwise, follow the installation instructions for the IIIF-compatible server you wish to use, and skip to [Setting up IIIF](#setting-up-iiif).
+
+## Setting up IIPImage
 1. Download the IIPImage Server installation package from the [IIPImage website](http://iipimage.sourceforge.net/download/#software). Ensure you download the package compatible with your server's operating system.
 
 2. Install the IIPImage Server as a FastCGI module ([instructions here](http://iipimage.sourceforge.net/documentation/server/)). If you wish to serve JPEG2000 and install from the binaries, see [[our installation instructions|Installing the IIPImage binaries]].
@@ -40,7 +42,7 @@ This guide assumes that you already have a website set up on a server and that t
 http://www.your-domain.com/fcgi-bin/iipsrv.fcgi?FIF=/path/to/images/image.tif&CVT=JPG
 ```<br />
 
-5. As part of the processing script in step 3, the system will generate a `.json` file containing the measurement information for your image collection. This file may be served using any web server, but it must be accessible to the front-end.
+5. As part of the processing script in step 3, the system will generate a `.json` file containing the measurement information for your image collection. This file may be served using any web server, but it must be accessible to the front-end. To provide Diva with the document dimensions, the URL of this JSON file will be included as the `objectData` setting ([[see Settings|Settings#objectdata]]).
 
 ### A note about Cross-site Requests
 
@@ -52,9 +54,17 @@ XMLHttpRequest cannot load http://example.com/demo/imagefiles.json. No 'Access-C
 
 This is a security precaution that all browsers use to prevent cross-site request forgeries. If you receive this message it is because your `objectData` parameter and the server used to serve the Diva page are not at the same server address.
 
-To fix this you must ensure that the Diva HTML page, and the location pointed to by the `objectData` page are being served by the same server, or you must create an exception using the `Access-Control-Allow-Origin` header on your server to explicitly white-list the `objectData` location.
+To fix this you must ensure that the HTML page within which Diva.js is embedded and the location pointed to by the `objectData` page are being served by the same server, or you must create an exception using the `Access-Control-Allow-Origin` header on your server to explicitly white-list the `objectData` location. See [http://enable-cors.org/] for more details.
 
-## Configuring the Frontend (Diva.js)
+## Setting up IIIF
+
+In order to use your own images with IIIF and Diva, you'll need two components: 1. an image server and 2. a IIIF Manifest, or metadata in the form of a JSON file that describes the structure of your document. (If you are using an external IIIF repository, simply skip to [#configuring-the-divajs-viewer].)
+
+1. If you are using a IIIF-compatible image server, follow its setup instructions to get your images displaying.
+
+2. Some IIIF-compatible servers have facilities to serve a IIIF manifest that references the served images. If not, you will have to publish a manifest that conforms to the [IIIF Presentation API](http://iiif.io/api/presentation/2.0/). As of this writing, tools to automatically generate a manifest from a set of image files are in development. You may wish to try the [Manifest Factory Python module](https://github.com/IIIF/presentation-api/tree/master/implementations/manifest-factory), or write the [IIIF Discuss list](https://groups.google.com/forum/#!forum/iiif-discuss) to see what possibilities are available depending on where your images are coming from.
+
+## Configuring the Diva.js viewer
 
 First, you must [download the release package](http://ddmal.github.io/diva.js/download/).
 
@@ -79,7 +89,11 @@ Create an HTML file that will contain the document viewer. For an example, see [
 </head>
 ```
 
-The body element should contain a block-level element, generally a `div`, with the ID specified above (`diva-wrapper` in this case, although any unique ID is valid, as long as the same one is used within the script tags above). For instance:
+If you are using IIPImage, you will want to set `iipServerURL` to the URL of your IIPImage fcgi executable, and `objectData` to the URL of the JSON file generated by `process.py` (see [Setting Up IIPImage](#setting-up-iipimage) above). `imageDir` should be the absolute path to the image directory on your server.
+
+If you are using IIIF (with your own images or an existing external repository), just set `objectData` to the URL of the Manifest and omit the `iipServerURL` and `imageDir` settings.
+
+The `body` element should contain a block-level element, generally a `div`, with the ID specified above (`diva-wrapper` in this case, although any unique ID is valid, as long as the same one is used within the script tags above). For instance:
 
 ```html
 <body>
@@ -89,43 +103,44 @@ The body element should contain a block-level element, generally a `div`, with t
 
 If you load up the HTML document, you should see Diva loaded with your images! If not, try opening your browser's Javascript console to display any errors.
 
-To see the other options that can be set upon instantiation in the `<script>` tag, see the [[Settings]] page. Such options include setting a fixed (as opposed to adaptive) interpage padding, enabling the use of the space key to scroll down, and changing the location of the toolbar to fit within your existing website or application.
+At this point, you have completed the basic installation process. If you're having trouble, stop by our [Gitter chat](https://gitter.im/DDMAL/diva.js) or [open an issue](https://github.com/DDMAL/diva.js/issues). To see the other options that can be set in the `script` tag, see the [[Settings]] page and the wiki sidebar. Such options include adjusting formatting, adding custom actions to hook into viewer events, changing the location of the toolbar to fit within your existing website or application, and more.
 
-For deployment to your website, include `diva.min.js` to include all default plugins (see [[Using the Plugins]] and [[The API and Plugins]]). If you wish to develop Diva or write plugins for it, you may wish to instead include `diva.js`, which consists of only the Diva core (for more on this, see the [[development notes|Development notes#debugging-setup]]).
+For deployment to your website, include `diva.min.js` to include all default plugins (see [[Using the Plugins]] and [[The API and Plugins]]). (If you wish to develop Diva or write plugins for it, you may wish to instead include `diva.js`, which consists of only the Diva core (for more on this, see the [[development notes|Development notes#debugging-setup]]))
 
 It is not recommended to use a DOCTYPE of strict for your HTML document, as that causes problems with support for Apple touch devices.
 
 ### The CSS
 
-If you wish to style your Diva front-end you can hand-edit the `css/diva.css` file and include it in your `<head>`. If, however, you wish to perform more extensive modifications, it may be easier to instead edit the LESS source and re-compile the CSS. More information on this is available in the section on [[development for Diva|Development notes]].
+If you wish to style the document viewer you can hand-edit the `css/diva.css` file and include it in your `<head>`. If, however, you wish to perform more extensive modifications, it may be easier to instead edit the LESS source and re-compile the CSS. More information on this is available in the section on [[development for Diva|Development notes]].
 
 # Building From Source
 
-If you wish to install from source, you can check out the code from [our GitHub repository](http://github.com/DDMAL/diva.js), or use Bower (`bower install diva.js`). To fully build Diva you will need the following dependencies:
+If you wish to install from source, you can check out the code from [our GitHub repository](http://github.com/DDMAL/diva.js), use npm (`npm install diva.js`), or use Bower (`bower install diva.js`). Bower and npm automatically download and install dependencies. We use [gulp](http://gulpjs.com/) for development tasks, although a shell script `build.sh` is also included.
+
+If you retrieved the code from our GitHub repository and already have [npm](https://www.npmjs.com/) installed, run `npm install` to fetch all dependencies. Install gulp if not already installed using `npm install -g gulp` and you can now run the following development tasks from the commandline:
+
+```
+gulp develop:watch    // Runs a server at localhost:9001 and automatically builds and reloads upon changes
+gulp develop:build    // Compiles the Javascript and LESS source and places it in the build/ directory
+gulp develop:jshint   // Lints the Javascript source with JSHint
+gulp develop:test     // Runs the unit tests and outputs a report to the console
+gulp develop:release x.x.x   // Builds the release package for the specified version number
+gulp develop:clean    // Removes the contents of the build/ directory
+```
+
+If not using npm, to fully build Diva you will need to install the following additional packages:
 
  * the [LESS stylesheet compiler](http://lesscss.org)
  * the [Closure Javascript compiler](https://github.com/google/closure-compiler#google-closure-compiler)
 
 To streamline the compilation process, you can copy Closure compiler to your `$PATH`, or install on Mac OS X using `brew install closure-compiler`.
 
-To test Diva you will need [PhantomJS](http://phantomjs.org/).
+Finally, to test Diva you will need [PhantomJS](http://phantomjs.org/).
 
-All other dependencies are listed above.
-
-The full installation gives you access to the un-minified JavaScript source, the plugins, the documentation, and our unit-tests. We use a build script (`build.sh`) for basic development tasks:
-
- * `./build.sh less`: Compiles and minifies the LESS files into CSS.
- * `./build.sh minify`: Minifies the JavaScript files using the Closure compiler.
- * `./build.sh all`: Performs both less and minify. (Also copies relevant source files to the build directory.)
- * `./build.sh test`: Runs Diva's unit tests with [PhantomJS](http://phantomjs.org/).
- * `./build.sh release VERSION`: Builds the release package. `VERSION` is the release name, so `./build.sh release 3.0.0` will create `diva-3.0.0.tar.gz`. 
-
-You may need to specify the path to Closure compiler by changing the `CLOSURE_COMPILER_PATH` variable within the script.
-
-See the Code Documentation section of the [wiki sidebar](#) for more information about developing Diva.
+The full installation gives you access to the un-minified JavaScript source, the plugins, the documentation, and our unit-tests. See the Code Documentation section of the [wiki sidebar](#) for more information about developing Diva.
 
 ## Advanced Topics
-If you are expecting to serve up many images, we have found that using load balancing across multiple IIP FastCGI instances, along with multiple Memcached stores, dramatically improves the performance of Diva. 
+If you are expecting to serve up many images, we have found that using load balancing across multiple IIP FastCGI instances along with multiple Memcached stores dramatically improves the performance of Diva. 
 
 ### Load Balancing
 We use the NginX webserver for a front-end to the IIP Image Server. The following is a snippet from an NginX configuration file that load balances across five IIP Image Servers.
@@ -162,4 +177,4 @@ imageDir: "/server/path/to/images/"
 
 ### Memcached
 
-The 0.9.9 release of the IIP Image Server supports the definition of multiple memcached instances for caching pre-processed images. This dramatically reduces the response time of the tile server, and is especially useful for often-consulted books. Notes on how to set this up are available on the [IIP website](http://iipimage.sourceforge.net/documentation/server/) (see Server Configuration).
+IIPImage Server supports the definition of multiple memcached instances for caching pre-processed images. This dramatically reduces the response time of the tile server, and is especially useful for often-consulted books. Notes on how to set this up are available on the [IIP website](http://iipimage.sourceforge.net/documentation/server/) (see Server Configuration).
