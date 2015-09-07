@@ -8,7 +8,7 @@ It is possible, however, to put in place measures to discourage this. This page 
 
 High-resolution images in Diva are served by requesting smaller image regions ("tiles") of the larger page, and serving only the regions of the image that the user is currently viewing. This means that all other pages, or even regions of a large image, are not downloaded until the user scrolls to that part of the document.
 
-The tiled image serving is accomplished using the IIP Image Server, which takes a URL from the client and serves out an image corresponding to that request. Consider the following URL:
+Unless IIIF is being used, the tiled image serving is accomplished using the IIP Image Server, which takes a URL from the client and serves out an image corresponding to that request. Consider the following URL:
 
 `http://example.com/fcgi-bin/iipsrv.fcgi?FIF=/images/book/001.tif&JTL=3,3`
 
