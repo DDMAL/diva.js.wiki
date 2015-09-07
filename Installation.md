@@ -2,8 +2,9 @@
 <h5>Contents</h5>
 <ol>
 <li><a href="#what-youll-need">What You'll Need</a></li>
-<li><a href="#setting-up-the-backend-iipimage">Setting up the Backend (IIPImage)</a></li>
-<li><a href="#configuring-the-frontend-divajs">Configuring the Frontend (Diva.js)</a></li>
+<li><a href="#setting-up-iipimage">Setting up IIPImage</a></li>
+<li><a href="#setting-up-iiif">Setting up IIIF</a></li>
+<li><a href="#configuring-the-divajs-viewer">Configuring the Diva.js viewer</a></li>
 <ol>
     <li><a href="#the-html-file">The HTML File</a></li>
     <li><a href="#the-css">The CSS</a></li>
