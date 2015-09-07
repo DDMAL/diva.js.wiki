@@ -6,12 +6,12 @@ These icons are for the canvas plugin and the download plugin respectively. You
 can find an explanation of what they do below. Note that one or both may be
 disabled for a particular document viewer, or could be configured with
 different settings. Instructions on configuring the default plugins is
-available [here](https://github.com/DDMAL/diva.js/wiki/The-API-and-Plugins#existing-plugins).
+available [here](https://github.com/DDMAL/diva.js/wiki/The-API-and-Plugins#existing-plugins). See also the [Autoscroll plugin](#the-autoscroll-plugin) and the [IIIF Metadata plugin](#the-iiif-metadata-plugin).
 
 Additionally, site administrators can create custom plugins. More information
 on that is available [here](https://github.com/DDMAL/diva.js/wiki/The-API-and-Plugins#tutorial-writing-your-own-plugin).
 
-If you are interested in using the highlight plugin's API to highlight regions of pages in Diva or the pagealias plugin's API to create new page number schemas, see the API documentation [here](https://github.com/DDMAL/diva.js/wiki/The-API-and-Plugins).
+If you are interested in using the Highlight plugin's API to highlight regions of pages in Diva or the Page Alias plugin's API to create new page number schemas, see the API documentation [here](https://github.com/DDMAL/diva.js/wiki/The-API-and-Plugins).
 
 ## The canvas plugin
 
@@ -74,3 +74,7 @@ This plugin allows you to download an image for the page, at the current zoom
 level, in JPEG format. Click on the icon and a new tab or window will be
 opened to a page containing only the image. To download it to your computer,
 right-click the image and save it.
+
+## The Autoscroll plugin
+
+## The IIIF Metadata plugin
