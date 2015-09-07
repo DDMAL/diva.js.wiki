@@ -7,7 +7,7 @@ Version 4.0 contains many new features and improvements:
 
  * Support for the [International Image Interoperability Framework](http://iiif.io)
  * Book Layout view (facing pages)
- * New [plugins|Plugins] including Autoscroll, Page Alias, and IIIF Metadata
+ * New [[plugins|Using the plugins]] including Autoscroll, Page Alias, and IIIF Metadata
  * Improved development workflow (Gulp, new unit tests)
  * Numerous bug fixes and optimizations (see commits for details)
 
