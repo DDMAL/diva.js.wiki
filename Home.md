@@ -5,7 +5,7 @@ Diva.js (Document Image Viewer with AJAX) is a web application for viewing docum
 
 Version 4.0 contains many new features and improvements:
 
- * Support for the [International Image Interoperability Framework](http://iiif.io)
+ * Support for the [International Image Interoperability Framework](http://iiif.io) (IIIF)
  * Book Layout view (facing pages)
  * New [[plugins|Using the plugins]] including Autoscroll, Page Alias, and IIIF Metadata
  * Improved development workflow (Gulp, new unit tests)
