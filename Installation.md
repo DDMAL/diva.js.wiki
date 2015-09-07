@@ -58,7 +58,7 @@ To fix this you must ensure that the HTML page within which Diva.js is embedded 
 
 ## Setting up IIIF
 
-In order to use your own images with IIIF and Diva, you'll need two components: _1. an image server_ and _2. a IIIF Manifest_, or metadata in the form of a JSON file that describes the structure of your document. (If you are using an external IIIF repository, simply skip to [Configuring the Diva.js Viewer](#configuring-the-divajs-viewer).)
+In order to use your own images with IIIF and Diva, you'll need two components: *1. an image server* and *2. a IIIF Manifest*, or metadata in the form of a JSON file that describes the structure of your document. (If you are using an external IIIF repository, simply skip to [Configuring the Diva.js Viewer](#configuring-the-divajs-viewer).)
 
 1. If you are using a IIIF-compatible image server, follow its setup instructions to get your images displaying.
 
