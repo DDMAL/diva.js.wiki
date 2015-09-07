@@ -3,7 +3,7 @@ Frequently Asked Questions
 
 How do I get support?
 ---------------------
-We've tried to make the documentation in the wiki as thorough as possible. The [[Usage instructions]], [[Installation]], [[Code documentation]] and [[Development notes]] pages all attempt to provide relevant instructions or explanations. If you have a problem that isn't solved by looking in the documentation, then feel free to [join our Gitter chat room](https://gitter.im/DDMAL/diva.js) or submit an issue to the [issue tracker](/DDMAL/diva.js/issues/).
+We've tried to make the documentation in the wiki as thorough as possible. The [[Usage instructions]], [[Installation]], Code documentation and [[Development notes]] pages all attempt to provide relevant instructions or explanations. If you have a problem that isn't solved by looking in the documentation, then feel free to [join our Gitter chat room](https://gitter.im/DDMAL/diva.js) or submit an issue to the [issue tracker](/DDMAL/diva.js/issues/).
 
 What if I find a bug?
 --------------------
