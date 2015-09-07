@@ -8,6 +8,21 @@ disabled for a particular document viewer, or could be configured with
 different settings. Instructions on configuring the default plugins is
 available [here](https://github.com/DDMAL/diva.js/wiki/The-API-and-Plugins#existing-plugins). See also the [Autoscroll plugin](#the-autoscroll-plugin) and the [IIIF Metadata plugin](#the-iiif-metadata-plugin).
 
+To enable or disable a given plugin, add `settings.enable[PluginName]: true` when instantiating Diva in your HTML. For example:
+```html
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('#diva-wrapper').diva({
+            // ... other settings ...
+            enableCanvas: true,
+            enableDownload: false,
+            enableIIIFMetadata: true,
+            enableAutoscroll: true
+        });
+    });
+</script>
+```
+
 Additionally, site administrators can create custom plugins. More information
 on that is available [here](https://github.com/DDMAL/diva.js/wiki/The-API-and-Plugins#tutorial-writing-your-own-plugin).
 
@@ -77,4 +92,12 @@ right-click the image and save it.
 
 ## The Autoscroll plugin
 
+[[img/autoscroll-plugin.png]]
+
+This plugin, activated by clicking the play button in the toolbar, automatically scrolls the page at a variable rate. This may be helpful if you have an image of sheet music and wish to sing or play along hands-free.
+
 ## The IIIF Metadata plugin
+
+[[img/iiif-metadata.png]]
+
+This plugin shows a 'Details' link underneath the document title, centered above the viewer pane. When clicked, an overlay containing the document metadata read from the [IIIF Manifest](http://iiif.io/api/presentation/2.0/#presentation-resource-properties) is displayed. Click 'Details' again to hide the overlay.
