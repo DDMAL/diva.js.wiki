@@ -17,6 +17,8 @@ $('#diva-wrapper').diva({
 
 Required settings:
 * [`objectData`](#objectdata)
+
+Required if using IIPImage and not IIIF:
 * [`iipServerURL`](#iipserverurl)
 * [`imageDir`](#imagedir)
 
@@ -45,23 +47,13 @@ Find the full list of such settings below.
 * [goDirectlyTo](#godirectlyto)
 * [iipServerURL](#iipserverurl)
 * [inFullscreen](#infullscreen)
+* [inBookLayout](#inbooklayout)
 * [inGrid](#ingrid)
 * [imageDir](#imagedir)
 * [maxPagesPerRow](#maxpagesperrow)
 * [maxZoomLevel](#maxzoomlevel)
 * [minPagesPerRow](#minpagesperrow)
 * [minZoomLevel](#minzoomlevel)
-* [onModeToggle](#onmodetoggle)
-* [onViewToggle](#onviewtoggle)
-* [onJump](#onjump)
-* [onPageLoad](#onpageload)
-* [onReady](#onready)
-* [onScroll](#onscroll)
-* [onScrollDown](#onscrolldown)
-* [onScrollUp](#onscrollup)
-* [onZoom](#onzoom)
-* [onZoomIn](#onzoomin)
-* [onZoomOut](#onzoomout)
 * [pageLoadTimeout](#pageloadtimeout)
 * [pagesPerRow](#pagesperrow)
 * [rowLoadTimeout](#rowloadtimeout)
@@ -70,8 +62,6 @@ Find the full list of such settings below.
 * [tileWidth](#tilewidth)
 * [toolbarParentObject](#toolbarParentObject)
 * [verticallyOriented](#verticallyoriented)
-* [viewerHeightPadding](#viewerheightpadding)
-* [viewerWidthPadding](#viewerwidthpadding)
 * [viewportMargin](#viewportmargin)
 * [zoomLevel](#zoomlevel)
 
@@ -81,7 +71,7 @@ Find the full list of such settings below.
 *   **Default value:** 0.05
 *   **Comment (in the code):** The ratio of padding to the page dimension
 
-A float, between 0 and 1, that determines the padding between pages (vertically) and around the edges of pages (horizontally) based on the average height and width of the pages in the document. For instance, if set to 0.05, horizontal padding will be 5% of the average width and vertical padding will be 5% of the average height. Note that if there are any plugins with icons enabled, the vertical padding will be at least 40 pixels to make room for the icons above each page. 
+A float, between 0 and 1, that determines the padding between pages (vertically) and around the edges of pages (horizontally) based on the average height and width of the pages in the document. For instance, if set to 0.05, horizontal padding will be 5% of the average width and vertical padding will be 5% of the average height. Note that if there are any plugins with icons enabled, the vertical padding will be at least 40 pixels to make room for the icons above each page.
 
 To disable adaptive padding and instead used a fixed padding per page, set this to 0; the fixed padding per page can then be set in [`settings.fixedPadding`](#fixedpadding).
 
@@ -195,7 +185,7 @@ When set to true, pressing the spacebar scrolls the document viewer rather than 
 *   **Default value:** true
 *   **Comment (in the code):** Controls the visibility of the link icon
 
-Controls the presence of the link icon, in the top right corner. If set to false, the icon will no longer appear but the [[hash parameters|Public Methods#geturlhash]] will still work. 
+Controls the presence of the link icon, in the top right corner. If set to false, the icon will no longer appear but the [[hash parameters|Public Methods#geturlhash]] will still work.
 
 ### enableSpaceScroll
 
@@ -279,20 +269,28 @@ See [[our documentation on setting up IIP Image Server|Installation#setting-up-t
 
 Set to true to enter fullscreen mode initially (upon page load). Can be overridden if the `f` [[hash parameter|Public Methods#geturlhash]] is set to false.
 
+### inBookLayout
+
+*   **Required:** No
+*   **Default value:** false
+*   **Comment (in the code):** Set to true to load book view initially
+
+Set to true to enter book layout view initially (upon page load). Can be overridden if the `v` [[hash parameter|Public Methods#geturlhash]] is set to something other than `b`.
+
 ### inGrid
 
 *   **Required:** No
 *   **Default value:** false
 *   **Comment (in the code):** Set to true to load grid view initially
 
-Set to true to enter grid view initially (upon page load). Can be overridden if the `g` [[hash parameter|Public Methods#geturlhash]] is set to false. 
+Set to true to enter grid view initially (upon page load). Can be overridden if the `v` [[hash parameter|Public Methods#geturlhash]] is set to something other than `g`.
 
 ### imageDir
 
-*   **Required:** Yes
+*   **Required:** Yes (only if using IIPImage and not IIIF)
 *   **Default value:** null
 
-The absolute path of the directory that contains the images on the IIP Image Server if you don't have the `FILESYSTEM_PREFIX` variable set for IIP; otherwise, the path of the images relative to `FILESYSTEM_PREFIX`. 
+The absolute path of the directory that contains the images on the IIP Image Server if you don't have the `FILESYSTEM_PREFIX` variable set for IIP; otherwise, the path of the images relative to `FILESYSTEM_PREFIX`.
 
 Example:
 
@@ -338,250 +336,6 @@ Controls the minimum number of pages per row to display in grid view. Should be 
 
 Controls the minimum zoom level in document view. This must be greater than or equal to 0 and less than [`settings.maxZoomLevel`](#maxzoomlevel) (or equal to it, if you wish to disable zooming entirely).
 
-> ### onModeToggle (deprecated)
-
-*   **Required:** No
-*   **Default value:** null
-*   **Comment (in the code):** Callback for toggling fullscreen mode
-
-Callback function, executed when the user enters or exits fullscreen mode. Receives one parameter: a boolean representing whether the user is now in fullscreen mode (if it is true, then yes).
-
-Format:
-
-```javascript
-$('#diva-wrapper').diva({
-    // ...
-    onModeToggle: function (inFullscreen) {
-        // Write your code here
-    },
-    // ...
-});
-``` 
-
-> ### onViewToggle
-
-> Note: Callbacks are deprecated. Use the [[Events System]] instead.
-
-*   **Required:** No
-*   **Default value:** null
-*   **Comment (in the code):** Callback for switching between grid and document view
-
-Callback function, executed when the user enters or exits grid view. Receives one parameter: a boolean representing whether the user is now in grid view (if it is true, then yes).
-
-Format:
-
-```javascript
-$('#diva-wrapper').diva({
-    // ...
-    onViewToggle: function (inGrid) {
-        // Write your code here
-    },
-    // ...
-});
-```
-
-> ### onJump
-
-> Note: Callbacks are deprecated. Use the [[Events System]] instead.
-
-*   **Required:** No
-*   **Default value:** null
-*   **Comment (in the code):** Callback function for jumping to a specific page (using the gotoPage feature)
-
-A callback function that will be executed each time the user attempts to go straight to a page using the "Go to page" box. Can be wrapped in an anonymous function that takes the desired page number (0-indexed) as the parameter (optional). Will only be used if [`settings.enableGotoPage`](#enablegotopage) is set to true.
-
-Format:
-
-```javascript
-$('#diva-wrapper').diva({
-    // ...
-    onJump: function (pageIndex) {
-        // Write your code here
-    },
-    // ...
-});
-```
-
-> ### onPageLoad
-
-> Note: Callbacks are deprecated. Use the [[Events System]] instead.
-
-*   **Required:** No
-*   **Default value:** null
-*   **Comment (in the code):** Callback function for loading pages
-
-A callback function that will be executed any time a page is loaded (i.e. the page div is appended to the DOM). Takes three parameters: the page index (0-indexed), the page filename, and a string that can be used to select the page div using jQuery (`$(pageSelector)`) where `pageSelector` is the name of the parameter).
-
-Format:
-
-```javascript
-$('#diva-wrapper').diva({
-    // ...
-    onPageLoad: function (pageIndex, filename, pageSelector) {
-        // Write your code here
-    },
-    // 
-});
-```
-
-> ### onReady
-
-> Note: Callbacks are deprecated. Use the [[Events System]] instead.
-
-*   **Required:** No
-*   **Default value:** null
-*   **Comment (in the code):** Callback function for initial load
-
-Callback function, executed when (and only when) the initial load is complete. Takes the `settings` object as an optional parameter (passed by reference, so any changes made to this object will affect the document viewer's settings).
-
-Format:
-
-```javascript
-$('#diva-wrapper').diva({
-    // ...
-    onReady: function (settings) {
-        // Write your code here
-    },
-    // ...
-});
-```
-
-> ### onScroll
-
-> Note: Callbacks are deprecated. Use the [[Events System]] instead.
-
-*   **Required:** No
-*   **Default value:** null
-*   **Comment (in the code):** Callback function for scrolling
-
-A callback function that will be executed whenever any vertical or horizontal scroll event is fired within the document viewer. Scroll events occur when the user scrolls through the documents by any method, including the page up/down keys (if [`settings.enableKeyScroll`](#enablekeyscroll) is enabled), the scrollbar, dragging the viewer pane, and the mousewheel; a scroll event is also fired after each zoom and when the user attempts to jump to a specific page. Note that this function will be executed for *every* scroll event, regardless of whether the user is scrolling up or down; if it is necessary to distinguish between the two, you can assign callback functions to [`settings.onScrollUp`](#onscrollup) and [`settings.onScrollDown`](#onscrolldown) instead.
-
-This callback takes one parameter: the current page number (0-indexed), after having scrolled. 
-
-There are currently no callbacks for exclusively handling horizontal scrolling.
-
-Format:
-
-```javascript
-$('#diva-wrapper').diva({
-    // ...
-    onScroll: function (newPageIndex) {
-        // Write your code here
-    },
-    // ...
-});
-```
-    
-> ### onScrollDown
-
-> Note: Callbacks are deprecated. Use the [[Events System]] instead.
-
-*   **Required:** No
-*   **Default value:** null
-*   **Comment (in the code):** Callback function for scrolling down, only
-
-A callback function that is only executed when a user scrolls down. Takes the new page number (0-based indexing) as a parameter.
-
-Format:
-
-```javascript
-$('#diva-wrapper').diva({
-    // ...
-    onScrollDown: function (newPageIndex) {
-        // Write your code here
-    },
-    // ...
-});
-```
-    
-> ### onScrollUp
-
-> Note: Callbacks are deprecated. Use the [[Events System]] instead.
-
-*   **Required:** No
-*   **Default value:** null
-*   **Comment (in the code):** Callback function for scrolling up only
-
-A callback function that is only executed when a user scrolls up. Takes the new page number (0-based indexing) as a parameter.
-
-Format:
-
-```javascript
-$('#diva-wrapper').diva({
-    // ...
-    onScrollUp: function (newPageIndex) {
-        // Write your code here
-    },
-    // ...
-});
-```
-    
-> ### onZoom
-
-> Note: Callbacks are deprecated. Use the [[Events System]] instead.
-
-*   **Required:** No
-*   **Default value:** null
-*   **Comment (in the code):** Callback function for zooming in general
-
-A callback function that is executed whenever a zoom event is fired on the document viewer. Such an event will be fired whenever the user moves the zoom slider, double-clicks to zoom in or out, or pinch-zooms on a touch device. The new zoom level is passed as a parameter.
-
-If you need to distinguish between zooming in and zooming out, you can make use of [`settings.onZoomIn`](#onzoomin) and [`settings.onZoomOut`](#onzoomout) instead.
-
-Format:
-
-```javascript
-$('#diva-wrapper').diva({
-    // ...
-    onZoom: function (newZoomLevel) {
-        // Write your code here
-    },
-    // ...
-});
-```
-    
-> ### onZoomIn
-
-> Note: Callbacks are deprecated. Use the [[Events System]] instead.
-
-*   **Required:** No
-*   **Default value:** null
-*   **Comment (in the code):** Callback function for zooming in only
-
-A callback function that is executed when a user zooms in. The new zoom level is passed as a parameter.
-
-Format:
-
-    $('#diva-wrapper').diva({
-        // ...
-        onZoomIn: function (newZoomLevel) {
-            // Write your code here
-        },
-        // ...
-    });
-
-> ### onZoomOut
-
-> Note: Callbacks are deprecated. Use the [[Events System]] instead.
-
-*   **Required:** No
-*   **Default value:** null
-*   **Comment (in the code):** Callback function for zooming out only
-
-A callback function that is executed when a user zooms out. The new zoom level is passed as a parameter.
-
-Format:
-
-```javascript
-$('#diva-wrapper').diva({
-    // ...
-    onZoomOut: function (newZoomLevel) {
-        // Write your code here
-    },
-    // ...
-});
-```
-
 ### pageLoadTimeout
 
 *   **Required:** No
@@ -626,7 +380,7 @@ This is useful if a user is on a slow network connection or if the image server 
 *   **Default value:** 256
 *   **Comment (in the code):** The height of each tile, in pixels; usually 256
 
-The height of the individual tiles that make up page images, in pixels. This is configured when processing the images into tiled images using either [[`process.py`|Preparing Your Images]] or other image processing tools. Usually tiles are 256x256, but if you have nonstandard tile sizes then you can change this. 
+The height of the individual tiles that make up page images, in pixels. This is configured when processing the images into tiled images using either [[`process.py`|Preparing Your Images]] or other image processing tools. Usually tiles are 256x256, but if you have nonstandard tile sizes then you can change this.
 
 ### tileWidth
 
@@ -660,22 +414,6 @@ $('#diva-wrapper').diva({
 *   **Comment (in the code):** Determines vertical vs. horizontal orientation
 
 This setting indicates whether pages in document view are layed out vertically or horizontally. When set to true, the user scrolls downwards to view the next page in document view. When set to false, the user scrolls to the right to view the next page.
-
-### viewerHeightPadding
-
-*   **Required:** No
-*   **Default value:** 15
-*   **Comment (in the code):** Vertical padding when resizing the viewer, if enableAutoHeight is set
-
-When [`enableAutoHeight`](#enableautoheight) is true, this setting determines the amount of vertical padding on the bottom of the viewer pane.
-
-### viewerWidthPadding
-
-*   **Required:** No
-*   **Default value:** 30
-*   **Comment (in the code):** Horizontal padding when resizing the viewer, if enableAutoHeight is set
-
-When [`enableAutoWidth`](#enableautowidth) is true, this setting determines the amount of horizontal padding on either side of the viewer pane.
 
 ### viewportMargin
 
