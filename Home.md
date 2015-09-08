@@ -1,7 +1,7 @@
 [[img/diva-logo.png]]
 Description
 -------------
-Diva.js (Document Image Viewer with AJAX) is a document image viewer designed to present multi-page documents. Using "lazy loading" methods for loading parts of a document on demand, it presents an "instant-on" method of displaying high-resolution document images, which makes it ideal for use in libraries, archives, and museums.
+Diva.js is an open-source document image viewer, especially suited for use in archival book digitization initiatives where viewing high-resolution images is a crucial part of the user experience. Using Diva, libraries, archives, and museums can present high-resolution document page images in a user-friendly “instant-on” interface that has been optimized for speed and flexibility.
 
 Version 4.0 contains many new features and improvements:
 
