@@ -6,7 +6,7 @@ These icons are for the canvas plugin and the download plugin respectively. You
 can find an explanation of what they do below. Note that one or both may be
 disabled for a particular document viewer, or could be configured with
 different settings. Instructions on configuring the default plugins is
-available [here](https://github.com/DDMAL/diva.js/wiki/The-API-and-Plugins#existing-plugins). See also the [Autoscroll plugin](#the-autoscroll-plugin) and the [IIIF Metadata plugin](#the-iiif-metadata-plugin).
+available [here](https://github.com/DDMAL/diva.js/wiki/The-API-and-Plugins#existing-plugins). See also the [Autoscroll plugin](#the-autoscroll-plugin), the [IIIF Highlight plugin](#the-iiif-highlight-plugin) and the [IIIF Metadata plugin](#the-iiif-metadata-plugin).
 
 To enable or disable a given plugin, add `settings.enable[PluginName]: true` when instantiating Diva in your HTML. For example:
 ```html
@@ -95,6 +95,10 @@ right-click the image and save it.
 [[img/autoscroll-plugin.png]]
 
 This plugin, activated by clicking the play button in the toolbar, automatically scrolls the page at a variable rate. This may be helpful if you have an image of sheet music and wish to sing or play along hands-free.
+
+## The IIIF Highlight plugin
+
+This plugin displays annotations embedded in the manifest specified in the [`objectData`](https://github.com/DDMAL/diva.js/wiki/Settings#objectdata) setting. For Diva to display an annotation, it must be embedded in the [canvas `otherContent` property](http://iiif.io/api/presentation/2.0/#canvas). Diva will display   a JSON annotation list with `"@type":"sc:AnnotationList"`.
 
 ## The IIIF Metadata plugin
 
