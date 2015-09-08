@@ -178,7 +178,7 @@ Diva needs to be instantiated with one or both of the following settings:
 
     {0: 'i', 1: 'ii', 2: 'iii'}
 
-This object does not need to have a complete list of possible page indices. 
+This object does not need to have a complete list of possible page indices.
 
 2) a pageAliasFunction function that takes in a 0-indexed integer value (the original page index) and returns either the aliased page index or the boolean value "false". For example, the default mapping from 0-index to 1-index may be constructed as:
 
@@ -238,7 +238,7 @@ If you're compiling the CSS from the LESS files, delete the `[pluginname].less` 
 
 **The Javascript**
 
-If you're using the minified version, it's recommended that you re-minify from the source files rather than modifying `diva.min.js` directly. Simply exclude the relevant `source/js/plugins/pluginname.js` file from the compilation command, or, if you're using the `compile` command of `build.sh` or `gulp develop:compile`, just delete the Javascript file for the plugin.
+If you're using the minified version, it's recommended that you re-minify from the source files rather than modifying `diva.min.js` directly. Simply exclude the relevant `source/js/plugins/pluginname.js` file from the compilation command, or, if you're using `gulp develop:compile`, just delete the Javascript file for the plugin.
 
 **Images**
 
@@ -366,7 +366,7 @@ Then, we add this line to `source/css/imports.less`, to the end of the file:
 @import "plugins/info.less";
 ```
 
-Then we would simply need to compile the LESS (`lessc source/css/imports.less > build/css/diva.css`, with the optional `-x` flag for minifying, or just `gulp develop:styles` (or `./build.sh less` using the build script)). One of the benefits of writing in LESS rather than CSS is that you can use any of the mixins and variables defined for other components of Diva (the `.pretty-shadow` mixin used above is one example).
+Then we would simply need to compile the LESS (`lessc source/css/imports.less > build/css/diva.css`, with the optional `-x` flag for minifying, or just `gulp develop:styles`). One of the benefits of writing in LESS rather than CSS is that you can use any of the mixins and variables defined for other components of Diva (the `.pretty-shadow` mixin used above is one example).
 
 ## The images
 

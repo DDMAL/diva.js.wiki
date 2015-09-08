@@ -23,7 +23,7 @@ If set to true, a div element containing the title of the document, with id `?-d
 
 *   Required: No
 *   Default value: `true`
-*   Comment (in the code): Captures scrolling using the arrow and page up/down keys regardless of page 
+*   Comment (in the code): Captures scrolling using the arrow and page up/down keys regardless of page
 focus. When off, defers to default browser scrolling behavior.
 
 When set to true, the user can scroll down through the document by using the arrow, page up, and page down keys anywhere on the page. This overrides the default arrow and page up/down keys behaviour of scrolling the page (as opposed to the document viewer), and can be disabled if desired (i.e. if there is other content on the webpage that the user may wish to scroll).
@@ -40,4 +40,4 @@ When set to true, pressing the spacebar scrolls the document viewer rather than 
 The easiest way to integrate Diva into your website is to add CSS styles after importing the existing Diva.js stylesheet. If you would like to control the default styles, you may either edit the `build/css/diva.css` file, or [edit and build from the LESS source](#build-process) if you need more power and control.
 
 #### Build process
-The CSS for the document viewer is compiled from a [LESS](http://lesscss.org/) stylesheet, enabling nesting of styles and other features. If you wish to edit the LESS source, edit the stylesheets in `source/css`, then compile `imports.less` to `build/css/diva.css`. You can easily build the LESS styles and copy them to the `build` directory by running `gulp develop:styles` or `./build.sh less` from the project root.
+The CSS for the document viewer is compiled from a [LESS](http://lesscss.org/) stylesheet, enabling nesting of styles and other features. If you wish to edit the LESS source, edit the stylesheets in `source/css`, then compile `imports.less` to `build/css/diva.css`. You can easily build the LESS styles and copy them to the `build` directory by running `gulp develop:styles` from the project root.

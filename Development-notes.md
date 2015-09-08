@@ -15,17 +15,13 @@ This page contains information and notes on how some of the internal functions o
 
 Starting with Diva version 2.0, we have moved to a more tool-based development environment. We use the Closure compiler for unifying and minifying the JavaScript source and the LESS CSS language for developing the styles of the front-end.
 
-You should see `build.sh` to see how these are being used and to customize the paths to these tools in your own environment. The commands available are:
-
- * `./build.sh less`: Compiles and minifies the LESS files into CSS.
- * `./build.sh minify`: Minifies the JavaScript files using the Closure compiler.
- * `./build.sh all`: Performs both less and minify. (Also copies relevant source files to the build directory.)
- * `./build.sh test`: Runs Diva's unit tests with [PhantomJS](http://phantomjs.org/) and [QUnit](http://qunitjs.com/).
- * `./build.sh release VERSION`: Builds the release package. `VERSION` is the release name, so `./build.sh release 3.0.0` will create `diva-3.0.0.tar.gz`. 
+Starting with 4.0, we're using [gulp](https://github.com/gulpjs/gulp) as our build system. See [[Installation#building-from-source]] for the commands available for common development tasks.
 
 ## Debugging setup
 
-In order to effectively debug Diva (i.e. using your browser's developer tools), you may wish to load the un-minified source code as opposed to the compiled, minified versions. Since the build process compiles several source files into `diva.min.js`, if you wish to debug, you'll need to include more than just `diva.js` in your `<head>`. Once you include the sources as below, you may make full use of your browser's error reporting and debugging functions.
+Starting with Diva 4.0, we've included source maps so that when the compiled Javascript (via [UglifyJS](https://github.com/mishoo/UglifyJS)) and CSS (via [LESS](http://lesscss.org/)) are loaded into a browser with debugging capabilities, the original source is displayed in the elements panel and console.
+
+Sometimes, it is still necessary to work with the original source (i.e. when one wishes to evaluate functions by their full name in the console when paused on a breakpoint.) Since the build process compiles several source files into `diva.min.js`, you'll need to include more than just `diva.js` in your `<head>`.
 
 In order to do this, you may wish to create a new HTML file based off of [`demo/diva/single.html`](https://github.com/DDMAL/diva.js/blob/develop/demo/diva/single.html). To include the full sources, the head of your HTML file should look like this:
 
@@ -45,7 +41,7 @@ In order to do this, you may wish to create a new HTML file based off of [`demo/
 ```
 Critically, we've replaced `diva.min.js` with `utils.js`, `diva.js`, and `highlight.js`. For CSS debugging, we've replaced `diva.min.css` with `diva.css`.
 
-Once you have the source files included as above, you can run `./build.sh` from the `diva.js` project root directory (as documented above), which will copy the relevant source files to the build/ directory. Then you can simply launch your webserver with `build/` as your webserver root directory. I like to use `$ python -m SimpleHTTPServer` in `build/` as my development server.
+Once you have the source files included as above, you can run `gulp develop` and a webserver that auto-reloads the minified code upon changes will be started at `http://localhost:9001`.
 
 Now, since the unminified source is included, errors and `console.log` statements will print out with the correct line numbers in the console, and you can click on the line number to explore the source code or set breakpoints using the debugging tools.
 
@@ -63,7 +59,7 @@ The compilation level `SIMPLE_OPTIMIZATION` is used, as the `ADVANCED_OPTIMIZATI
 
 ## Container IDs
 
-In order to allow more than one document viewer on a single page, we use the `$.generateId` plugin (included in `diva-utils.js`) to generate a prefix for the IDs of the elements of the document viewer. The first document viewer instantiated on the page will have an ID prefix of `1-diva-`, the second `2-diva-`, and so on. 
+In order to allow more than one document viewer on a single page, we use the `$.generateId` plugin (included in `diva-utils.js`) to generate a prefix for the IDs of the elements of the document viewer. The first document viewer instantiated on the page will have an ID prefix of `1-diva-`, the second `2-diva-`, and so on.
 
 To target all instances of a specific type of element using CSS, you can use `$=` (i.e., ends with). For example, to make the text within all title elements grey, you could do something like this:
 
@@ -77,7 +73,7 @@ div[id$=diva-title] {
 
 The following data is returned through each AJAX request:
 
-*    `item_title`: The title of the document, as derived from the image directory name. The title is derived by substituting spaces for hyphens and then applying title case. For example, 
+*    `item_title`: The title of the document, as derived from the image directory name. The title is derived by substituting spaces for hyphens and then applying title case. For example,
 ```
 this-is-an-image-directory-name
 ```

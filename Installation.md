@@ -115,7 +115,7 @@ If you wish to style the document viewer you can hand-edit the `css/diva.css` fi
 
 # Building From Source
 
-If you wish to install from source, you can check out the code from [our GitHub repository](http://github.com/DDMAL/diva.js), use npm (`npm install diva.js`), or use Bower (`bower install diva.js`). Bower and npm automatically download and install dependencies. We use [gulp](http://gulpjs.com/) for development tasks, although a shell script `build.sh` is also included.
+If you wish to install from source, you can check out the code from [our GitHub repository](http://github.com/DDMAL/diva.js), use npm (`npm install diva.js`), or use Bower (`bower install diva.js`). Bower and npm automatically download and install dependencies. We use [gulp](http://gulpjs.com/) as our build system and for other development tasks.
 
 If you retrieved the code from our GitHub repository and already have [npm](https://www.npmjs.com/) installed, run `npm install` to fetch all dependencies. Install gulp if not already installed using `npm install -g gulp` and you can now run the following development tasks from the commandline:
 
@@ -140,7 +140,7 @@ Finally, to test Diva you will need [PhantomJS](http://phantomjs.org/).
 The full installation gives you access to the un-minified JavaScript source, the plugins, the documentation, and our unit-tests. See the Code Documentation section of the [wiki sidebar](#) for more information about developing Diva.
 
 ## Advanced Topics
-If you are expecting to serve up many images, we have found that using load balancing across multiple IIP FastCGI instances along with multiple Memcached stores dramatically improves the performance of Diva. 
+If you are expecting to serve up many images, we have found that using load balancing across multiple IIP FastCGI instances along with multiple Memcached stores dramatically improves the performance of Diva.
 
 ### Load Balancing
 We use the NginX webserver for a front-end to the IIP Image Server. The following is a snippet from an NginX configuration file that load balances across five IIP Image Servers.
