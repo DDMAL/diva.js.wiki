@@ -270,8 +270,10 @@ Optional attributes are:
 
   ![Mouseover text screenshot](img/download-plugin.png "Also this")
 * `init`: a function executed near the beginning of the initialisation process, usually before the first AJAX request has completed; takes in one parameter, the settings object
-* `setupHook`: a function executed after the first AJAX request has completed
-* `destroy`: a function executed when `destroy()` is called on a Diva instance (`destroy` completely eradicates a Diva instance from the page). This should clean up any data or DOM elements introduced by the plugin.
+
+You may wish to subscribe a function to the [`ObjectDidLoad`](https://github.com/DDMAL/diva.js/wiki/Events-System#objectdidload) event to run after the AJAX request to the URL specified in [`objectData`](https://github.com/DDMAL/diva.js/wiki/Settings#objectdata) has completed.
+
+The [`ViewerDidTerminate`](https://github.com/DDMAL/diva.js/wiki/Events-System#viewerdidterminate) event is triggered when the Diva instance's [destroy() method](https://github.com/DDMAL/diva.js/wiki/Public-Methods#destroy) is called. Every plugin should have a method subscribed to `ViewerDidTerminate` that cleans up any data or DOM elements introduced by the plugin.
 
 Now, to register the plugin with diva, we must add it to the `window.divaPlugins` array. This can be done using `window.divaPlugins.push()`. If we have a very simple plugin that does not require local variables, we could add the object directly, using object literal syntax:
 
