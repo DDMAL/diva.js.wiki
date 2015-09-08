@@ -120,7 +120,7 @@ If you wish to install from source, you can check out the code from [our GitHub 
 If you retrieved the code from our GitHub repository and already have [npm](https://www.npmjs.com/) installed, run `npm install` to fetch all dependencies. Install gulp if not already installed using `npm install -g gulp` and you can now run the following development tasks from the commandline:
 
 ```
-gulp develop:watch    // Runs a server at localhost:9001 and automatically builds and reloads upon changes
+gulp develop          // Runs a server at localhost:9001 and automatically builds and reloads upon changes
 gulp develop:build    // Compiles the Javascript and LESS source and places it in the build/ directory
 gulp develop:jshint   // Lints the Javascript source with JSHint
 gulp develop:test     // Runs the unit tests and outputs a report to the console
