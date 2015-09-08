@@ -98,7 +98,52 @@ This plugin, activated by clicking the play button in the toolbar, automatically
 
 ## The IIIF Highlight plugin
 
-This plugin displays annotations embedded in the manifest specified in the [`objectData`](https://github.com/DDMAL/diva.js/wiki/Settings#objectdata) setting. For Diva to display an annotation, it must be embedded in the [canvas `otherContent` property](http://iiif.io/api/presentation/2.0/#canvas). Diva will display   a JSON annotation list with `"@type":"sc:AnnotationList"`.
+This plugin displays annotations embedded in the manifest specified in the [`objectData`](https://github.com/DDMAL/diva.js/wiki/Settings#objectdata) setting. It draws highlights according to the page region specified by each annotation, and when the mouse hovers over the region, a tooltip with the annotation text is displayed. [See the demo](http://ddmal.github.io/diva.js/try/iiif-highlight-pages/).
+
+For Diva to display an annotation, it must be embedded in the [canvas `otherContent` property](http://iiif.io/api/presentation/2.0/#canvas). Diva will display a JSON annotation list with `"@type":"sc:AnnotationList"`. See details below.
+
+Here is an example of a canvas with an annotation list embedded in the `otherContent` property:
+
+```js
+{
+    @id: "http://www.e-codices.unifr.ch/metadata/iiif/csg-0390/canvas/csg-0390_027.json",
+    @type: "sc:Canvas",
+    label: "27",
+    height: 8176,
+    width: 6132,
+    images: [
+        // ...
+    ],
+    otherContent: [
+        {
+            @id: "http://dev.simssa.ca/iiif/csg-0390_027/list.json",
+            @type: "sc:AnnotationList"
+        }
+    ]
+}
+```
+
+And an annotation within `csg-0390_027/list.json`:
+
+```js
+[
+    {
+        on: "http://www.e-codices.unifr.ch/metadata/iiif/csg-0390/canvas/csg-390_027.json#xywh=836,674,38,59",
+        motivation: "oa:classifying",
+        resource:
+        {
+            chars: "Clivis Simple",
+            @type: "cnt:ContentAsText",
+            language: "en",
+            format: "text/plain"
+        },
+        @context: "http://iiif.io/api/presentation/2/context.json",
+        @id: "http://dev.simssa.ca/iiif/csg-390_027/2",
+        @type: "oa:Annotation"
+    },
+    // ...
+]
+```
 
 ## The IIIF Metadata plugin
 
