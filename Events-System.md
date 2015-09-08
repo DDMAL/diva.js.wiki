@@ -45,7 +45,7 @@ Use the `completely` parameter with caution - setting this to `true` will unsubs
 (For further reference, the core of Diva's Events subsystem is located in `utils.js` on line 668.)
 
 ## Core Events ##
-These are the Events that Diva publishes so far. The arguments in brackets are passed to subscribed functions.<br />Subscribe to these in your plugin, and/or fork `diva.js/develop` and add more! 
+These are the Events that Diva publishes so far. The arguments in brackets are passed to subscribed functions.<br />Subscribe to these in your plugin, and/or fork `diva.js/develop` and add more!
 
 #### DocumentDidLoad [firstPageIndex, fileName]
 Fires when the entire document has finished loading. Passes the page index and filename of the first page to subscribing functions.
@@ -97,6 +97,9 @@ Fires when the "Go to Page" box has been used. Passes the index of the requested
 
 #### PanelSizeDidChange
 Is up to the user to fire when the panel width/height changes on something that is not a full-window resize. Will automatically call updatePanelSize to update internal variables.
+
+#### ViewerDidTerminate [settings]
+Fires when the [`destroy()`](https://github.com/DDMAL/diva.js/wiki/Public-Methods#destroy) method is called on a Diva instance. Passes the settings object to subscribers. Should be used to clean up and remove any data associated with the Diva instance.
 
 ### plugins/highlight.js
 #### HighlightCompleted
