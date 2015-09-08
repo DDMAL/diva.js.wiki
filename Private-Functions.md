@@ -8,7 +8,6 @@ from outside the `Diva` function, see the [[Public Methods]] page.
 ##### Contents
 
 * [addPageToQueue](#addpagetoqueue)
-* [adjustBrowserDims](#adjustbrowserdims)
 * [adjustFullscreenDims](#adjustfullscreendims)
 * [adjustMobileWebkitDims](#adjustmobilewebkitdims)
 * [adjustPages](#adjustpages)
@@ -17,13 +16,16 @@ from outside the `Diva` function, see the [[Public Methods]] page.
 * [attemptPageShow](#attemptpageshow)
 * [attemptRowHide](#attemptrowhide)
 * [attemptRowShow](#attemptrowshow)
+* [bindMobileEvents](#bindmobileevents)
+* [bindMouseEvents](#bindmouseevents)
+* [calculatePageOffsets](#calculatepageoffsets)
+* [changeView](#changeview)
 * [checkLoaded](#checkloaded)
 * [clearViewer](#clearviewer)
 * [createToolbar](#createtoolbar)
 * [deletePage](#deletepage)
 * [deleteRow](#deleterow)
 * [distance](#distance)
-* [executeCallback](#executecallback)
 * [getCurrentURL](#getcurrenturl)
 * [getCurrentXOffset](#getcurrentxoffset)
 * [getCurrentYOffset](#getcurrentyoffset)
@@ -73,14 +75,20 @@ from outside the `Diva` function, see the [[Public Methods]] page.
 * [pageRightOfViewport](#pagerightofviewport)
 * [pageBeforeViewport](#pagebeforeviewport)
 * [pageBelowViewport](#pagebelowviewport)
+* [parseManifest](#parsemanifest)
+* [parseImageInfo](#parseimageinfo)
+* [parseObjectData](#parseobjectdata)
 * [rowAboveViewport](#rowaboveviewport)
 * [rowBelowViewport](#rowbelowviewport)
 * [setCurrentPage](#setcurrentpage)
 * [setCurrentRow](#setcurrentrow)
 * [setupViewer](#setupviewer)
+* [switchViewState](#switchviewstate)
 * [toggleFullscreen](#togglefullscreen)
 * [toggleOrientation](#toggleorientation)
 * [toggleGrid](#togglegrid)
+* [updatePanelSize](#updatepanelsize)
+* [updateViewMenu](#updateviewmenu)
 
 ---
 
@@ -105,23 +113,6 @@ still needs to be loaded). The duration of the delay is controlled by
 The ID of the timeout (as returned by `setTimeout`) is added to the
 pageTimeouts array to ensure that the loading is halted
 if the user leaves grid view.
-
-### adjustBrowserDims
-
-* **Parameters**: 0
-* **Return type**: none
-* **Called by**: [`handleEvents()`](#handleevents) (within the event handler
-  for the `resize` event on the window, when not in fullscreen mode),
-  [`setupViewer()`](#setupviewer) (in the `success` callback function)
-
-Changes the dimensions of the document viewer pane based on the dimensions of
-the window, for non-mobile devices (e.g., desktop computers) when [[`enableAutoHeight`|Settings#enableautoheight]] or [[`enableAutoWidth`|Settings#enableautowidth]] are enabled. This adjustment is performed following the initial load, and again whenever the window is
-resized (and the user is not in fullscreen mode).
-
-To disable this automatic resizing for either width or height, set
-[[`enableAutoHeight`|Settings#enableAutoHeight]] or [[`enableAutoWidth`|Settings#enableAutoWidth]] to false.
-
-For more, see the [[Integrating Diva]] documentation.
 
 ### adjustFullscreenDims
 
@@ -175,7 +166,7 @@ Like [`adjustPages()`](#adjustpages) but for rows.
 ### attemptPageHide
 
 * **Parameters**: 2
-    * **pageIndex**: the index of the initial page we want to hide 
+    * **pageIndex**: the index of the initial page we want to hide
     * **direction**: the direction in which we are scrolling (positive for
       downward scroll, negative for upward scroll
 * **Return type**: none
@@ -183,7 +174,7 @@ Like [`adjustPages()`](#adjustpages) but for rows.
   [`adjustPages()`](#adjustpages)
 
 Recursively attempts to hide the next page that is present in the DOM but is
-not within the viewport, based on the direction of scroll. 
+not within the viewport, based on the direction of scroll.
 
 ### attemptPageShow
 
@@ -203,7 +194,7 @@ viewport), it stops.
 ### attemptRowHide
 
 * **Parameters**: 2
-    * **rowIndex**: the index of the initial row we want to hide 
+    * **rowIndex**: the index of the initial row we want to hide
     * **direction**: the direction in which we are scrolling (positive for
       downward scroll, negative for upward scroll
 * **Return type**: none
@@ -224,6 +215,42 @@ Like [`attemptPageHide`](#attemptpagehide) but for rows.
   [`adjustRows()`](#adjustrows)
 
 Like [`attemptPageShow`](#attemptpageshow) but for rows.
+
+### bindMobileEvents
+
+* **Parameters**: 0
+* **Return type**: none
+* **Called by**: [`handleEvents`](#handleevents)
+
+Binds touch (pinch-zoom, double tap) and orientation change events.
+
+### bindMouseEvents
+
+* **Parameters**: 0
+* **Return type**: none
+* **Called by**: [`handleEvents`](#handleevents)
+
+Binds mouse events (drag scroll using jQuery dragscrollable plugin, double-click zooming).
+
+### calculatePageOffsets
+
+* **Parameters**: 2
+    * **widthToSet**: the index of the initial row we want to show
+    * **heightToSet**: the direction in which we are scrolling (positive for
+      downward scroll, negative for upward scroll
+* **Return type**: none
+* **Called by**: [`loadDocument`](#loaddocument)
+
+Calculates [[`pageLeftOffsets` and `pageTopOffsets`|Settings#pageleftoffsets]] for document view and book layout view. Deals with excluding pages flagged as `viewingHint: non-paged` within a IIIF manifest from within book view.
+
+### changeView
+
+Called when the change view icon is clicked. Changes the document viewer to the specified view, preserving the center of the viewport and the current page.
+
+* **Parameters**: 1
+    * **destinationView**: {String} 'document', 'book', or 'grid'.
+* **Return type**: {boolean} `false` if invalid destinationView, `true` if successful
+* **Called by**: [[`this.changeView`|Public Functions#changeview]], [`createToolbar`](#createtoolbar), [`enterGridView`](#entergridview)
 
 ### checkLoaded
 
@@ -291,30 +318,6 @@ Deletes a row from the DOM.
 
 This calculates the linear distance between two points using the Pythagorean theorem. Used to calculate the distance between two fingers for [`handlePinchZoom`](#handlepinchzoom).
 
-### executeCallback
-
-* **Parameters**: 1 or more
-    * **callback**: a callback function
-    * other arguments: arguments to pass to the callback function (0 or more)
-* **Return type**: boolean
-* **Called by**: [`adjustPages()`](#adjustpages),
-  [`adjustRows()`](#adjustrows), [`loadDocument()`](#loaddocument),
-  [`handleModeChange()`](#handlemodechange),
-  [`handleViewChange()`](#handleviewchange),
-  [`success()`],
-  [`loadPage()`](#loadpage),
-  [`initPlugins()`](#initplugins), [`setupViewer()`](#setupviewer),
-  [[`destroy()`|Public Methods#destroy]]
-
-Executes the callback with the document viewer instance as context (so
-referring to `this` within the callback function will give the diva instance).
-Any arguments following the callback function will be passed directly to the
-callback function. If the `callback` parameter is a function that can be
-executed, then it will be executed and the `executeCallback` function will
-return true; otherwise, it will return false.
-
-> **Note:** Callbacks are deprecated as of Diva.js 3.0. Use the [[Events System]] instead.
-
 ### getCurrentURL
 
 * **Parameters**: 0
@@ -353,7 +356,7 @@ Used for more precise vertical scrolling in document view.
 
 * **Parameters**: 2
     * **pageIndex**: the index of the page to get data about
-    * **attribute**: the name of the attribute, as returned by the JSON 
+    * **attribute**: the name of the attribute, as returned by the JSON
       [[`objectData`|Settings#objectdata]]. Limited to the attributes that depend on the current zoom level
       [[`settings.zoomLevel`|Settings#zoomlevel]]: `c` (number of columns), `r` (number
       of rows), `h` (height), `w` (width).
@@ -784,7 +787,7 @@ Like [`isPageVisible()`](#ispagevisible) but for rows.
 * **Called by**: [`loadPage()`](#loadpage)
 
 Checks if a tile has been loaded into the DOM. Note that tiles are only loaded
-if they are both vertically and horizontally within the viewport (taking 
+if they are both vertically and horizontally within the viewport (taking
 [[`viewportMargin`|Settings#viewportmargin]] into account).
 
 ### isTileVisible
@@ -808,8 +811,7 @@ viewport.
 This is called every time we need to reload the pages while in document view
 (e.g. after a zoom event, or changing mode, or resizing the window). Takes care
 of clearing the viewer, calculating padding and other dimensions, loading the
-first few pages, executing any zoom-related callbacks and scrolling to the
-correct page afterwards.
+first few pages, and scrolling to the correct page afterwards.
 
 After the initial load, the page to scroll to is determined by
 first by the `p` or `i` [[`hash parameter`|Public Methods#gethashparams]], and if that isn't specified or is invalid, by [[`goDirectlyTo`|Settings#goDirectlyTo]]. After a zoom event, the page to scroll to is the page that was being viewed directly prior to the zoom event, or the area of the page that was double-clicked if the zoom was triggered by a double-click/tap/pinch event. After switching into document view from grid view or entering or exiting fullscreen mode, the page to scroll to is the last page that was being viewed.
@@ -887,6 +889,37 @@ hide).
 * **Called by**: [`attemptPageShow()`](#attemptpageshow), [`attemptPageHide()`](#attemptpagehide)
 
 Depending on whether [[`verticallyOriented`|Settings#verticallyoriented]] is true or false, executes [`pageBelowViewport`](#pagebelowviewport) or [`pageRightOfViewport`](#pagerightofviewport), respectively.
+
+### parseManifest
+
+* **Parameters**: 1
+  * **{Object} manifest**: an object that represents [a valid IIIF manifest](http://iiif.io/api/presentation/2.0/)
+* **Return type**: {Object}
+* **Called by**: [`parseObjectData()`](#parseobjectdata)
+
+Parses a IIIF Presentation API Manifest and converts it into [a Diva.js-format metadata object](https://github.com/DDMAL/diva.js/wiki/Development-notes#data-received-through-ajax-request). A client-side reimplementation of [`generate_json.py`](https://github.com/DDMAL/diva.js/blob/master/source/processing/generate_json.py).
+
+Returns an object representing the data needed by Diva to show a view of a single document ([a Diva.js-format metadata object](https://github.com/DDMAL/diva.js/wiki/Development-notes#data-received-through-ajax-request)).
+
+### parseImageInfo
+
+* **Parameters**: 1
+  * **{Object} resource** - an object representing the resource block of a canvas section in a IIIF manifest
+* **Return type**: {Object} imageInfo - an object containing image URL and region
+* **Called by**: [`parseManifest()`](#parseManifest)
+
+Takes in a resource block from a canvas and outputs the following information associated with that resource:
+* Image URL
+* Image region to be displayed
+
+### parseObjectData
+
+* **Parameters**: 1
+  * **{Object} responseData** - the metadata defining document structure received directly from the ajax request to [[`objectData`|Settings#objectdata]]
+* **Return type**: {Object} imageInfo - an object containing image URL and region
+* **Called by**: [`setupViewer()` (in the `success` callback function)](#setupviewer)
+
+Checks if the objectData is a IIIF manifest and calls [`parseManifest`](#parsemanifest). Otherwise, accesses the data directly. Populates the settings with the document metadata and sets up initial dimension-related variables.
 
 ### pageLeftOfViewport
 
@@ -981,10 +1014,19 @@ Like [`setCurrentPage()`](#setcurrentpage), but for rows.
 
 Sends the asynchronous request to fetch the JSON data ([[`objectData`|Settings#objectdata]]) from the server, stores the results, adjusts the dimensions of the document viewer pane if necessary, creates the toolbar and other supplementary elements, and loads the viewer in its initial mode and view.
 
+### switchViewState
+
+* **Parameters** 1
+    * **stateObj**: {String} from the `v` parameter of a `state` object (as in [[`getState`|Public Methods#getstate]]) - 'd' - document, 'b' - book view, 'g' grid view
+* **Return type**: none
+* **Called by**: [`parseObjectData()`](#parseobjectdata), [`setState()`](#setstate)
+
+Sets [[`inGrid`|Settings#ingrid]] and [[`inBookLayout`|Settings#inbooklayout]] based on whether we are switching into document, book, or grid view.
+
 ### toggleFullscreen
 
 * **Parameters**: 0
-* **Return type**: none 
+* **Return type**: none
 * **Called by**: [`handleEvents()`](#handleevents) (in the event handler for
   clicking on the fullscreen icon), [[`toggleMode()`|Public Methods#togglemode]],
   [[`enterFullscreen()`|Public Methods#enterfullscreen]],
@@ -1010,3 +1052,21 @@ Changes between horizontal page layout (user scrolls to the right to view the ne
 
 Handles double-click/tap events in grid view. Causes the user to leave grid view
 and view the clicked page in document view.
+
+### updatePanelSize
+
+* **Parameters**: 0
+* **Return type**: none
+* **Called by**: [`handleEvents()`](#handleevents) (within the event handler
+  for the `resize` event on the window, when not in fullscreen mode),
+  [`setupViewer()`](#setupviewer) (in the `success` callback function)
+
+Updates [[`settings.panelWidth` and `settings.panelHeight`|Settings#panelheight]]. Is automatically subscribed to the [[`PanelSizeDidChange` event|Events-System#panelsizedidchange]]. If your web application resizes Diva's parent div, fire this event so that Diva can properly make calculations related to the viewport needed for scrolling and displaying properly.
+
+### updateViewMenu
+
+* **Parameters**: 0
+* **Return type**: none
+* **Called by**: [`createToolbar`](#createtoolbar)
+
+Constructs the HTML for the view menu. Displays the current view as the visible button icon, and displays the icons of the remaining two views in a dropdown.
