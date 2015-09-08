@@ -120,11 +120,25 @@ parameters:
 * `colour` (optional) - A colour for the highlighted boxes, specified in RGBA CSS format (i.e. `(255, 0, 0, 0.5)` for 50% transparent red)
 * `divClass` (optional)- The CSS class name that will be applied to new highlight boxes
 
-Highlights regions on multiple pages.
+Highlights regions on multiple pages. See `highlightOnPage()`.
 
 ##### removeHighlightsOnPage (pageIndex)
 
 Resets the highlights for a single page. Note that page index refers to the 0-indexed page number, so that page index is one less than the page number visible in Diva.
+
+##### gotoHighlight (divID)
+parameters:
+* `divID` - The ID of the highlight div to jump to. This ID must be attached to the div using .highlightOnPage(s) as the highlight may not be currently appended to the DOM.
+
+Jumps to an existing highlight in the document and centres the viewer pane on the highlight. The `divID` should be added to highlights upon their creation using the regions object parameter of `highlightOnPage()`.
+
+##### gotoNextHighlight()
+
+Jumps to the next highlight in the document and centres the viewer pane on the highlight.
+
+##### gotoPreviousHighlight()
+
+Jumps to the previous highlight in the document and centres the viewer pane on the highlight.
 
 ##### resetHighlights()
 
