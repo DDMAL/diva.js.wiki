@@ -1,3 +1,23 @@
+<table><tr><td>
+<h5>Contents</h5>
+<ol>
+<li><a href="#existing-plugins">Existing plugins</a></li>
+<ol>
+    <li><a href="#configuring-the-download-plugin">Configuring the download plugin</a></li>
+    <li><a href="#configuring-the-canvas-plugin">Configuring the canvas plugin</a></li>
+    <li><a href="#using-the-highlight-plugin">Using the highlight plugin</a></li>
+    <li><a href="#using-the-pagealias-plugin">Using the pagealias plugin</a></li>
+</ol>
+<li><a href="#disabling-a-plugin">Disabling a plugin</a></li>
+<li><a href="#tutorial-writing-your-own-plugin">Tutorial: Writing your own plugin</a></li>
+<ol>
+    <li><a href="#the-javascript">The Javascript</a></li>
+    <li><a href="#the-css">The CSS</a></li>
+    <li><a href="#the-images">The images</a></li>
+</ol>
+</ol>
+</td></tr></table>
+
 Despite being a jQuery plugin itself, Diva.js has a modular plugin system that allows developers to easily add page-level functionality. There are two included plugins, the download plugin and the canvas plugin, both of which are enabled by default in the single-viewer demo. This wiki page contains documentation on configuring or disabling the existing plugins as well as a tutorial on how to create a new plugin.
 
 To enable or disable a given plugin, add `settings.enable[PLUGIN_NAME]: true` when instantiating Diva in your HTML. For example:
@@ -218,7 +238,7 @@ If you're compiling the CSS from the LESS files, delete the `[pluginname].less` 
 
 **The Javascript**
 
-If you're using the minified version, it's recommended that you re-minify from the source files rather than modifying `diva.min.js` directly. Simply exclude the relevant `source/js/plugins/pluginname.js` file from the compilation command, or, if you're using the `minify` command of `build.sh`, just delete the Javascript file for the plugin.
+If you're using the minified version, it's recommended that you re-minify from the source files rather than modifying `diva.min.js` directly. Simply exclude the relevant `source/js/plugins/pluginname.js` file from the compilation command, or, if you're using the `compile` command of `build.sh` or `gulp develop:compile`, just delete the Javascript file for the plugin.
 
 **Images**
 
@@ -346,7 +366,7 @@ Then, we add this line to `source/css/imports.less`, to the end of the file:
 @import "plugins/info.less";
 ```
 
-Then we would simply need to compile the LESS (`lessc source/css/imports.less > build/css/diva.css`, with the optional `-x` flag for minifying, or just `./build.sh less` using the build script). One of the benefits of writing in LESS rather than CSS is that you can use any of the mixins and variables defined for other components of Diva (the `.pretty-shadow` mixin used above is one example).
+Then we would simply need to compile the LESS (`lessc source/css/imports.less > build/css/diva.css`, with the optional `-x` flag for minifying, or just `gulp develop:styles` (or `./build.sh less` using the build script)). One of the benefits of writing in LESS rather than CSS is that you can use any of the mixins and variables defined for other components of Diva (the `.pretty-shadow` mixin used above is one example).
 
 ## The images
 
