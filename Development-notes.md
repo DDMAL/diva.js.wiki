@@ -3,10 +3,8 @@ This page contains information and notes on how some of the internal functions o
 ## Table of Contents
 *   [Tools](#tools)
 *   [Debugging setup](#debugging-setup)
-*   [Compiling a minified version](#compiling-a-minified-version)
 *   [Container IDs](#container-ids)
 *   [Data received through AJAX request](#data-received-through-ajax-request)
-*   [Maximum zoom level calculations](#maximum-zoom-level-calculations)
 *   [Virtual rendering](#virtual-rendering)
 *   [loadRow image sizing](#loadrow-image-sizing)
 *   [Panel size changes](#panel-size-changes)
@@ -33,29 +31,17 @@ In order to do this, you may wish to create a new HTML file based off of [`demo/
     <!--[if IE]>
     <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
     <![endif]-->
-    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js" type="text/javascript"></script>
-    <script src="/js/utils.js" type="text/javascript"></script>
-    <script src="/js/diva.js" type="text/javascript"></script>
-    <script src="/js/plugins/highlight.js" type="text/javascript"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/js/diva.js"></script>
+    <script src="/js/plugins/highlight.js"></script>
 </head>
 ```
-Critically, we've replaced `diva.min.js` with `utils.js`, `diva.js`, and `highlight.js`. For CSS debugging, we've replaced `diva.min.css` with `diva.css`.
+Critically, we've replaced `diva.min.js` with `utils.js`, `diva.js`, and any plugins you wish to enable. For CSS debugging, we've replaced `diva.min.css` with `diva.css`.
 
 Once you have the source files included as above, you can run `gulp develop` and a webserver that auto-reloads the minified code upon changes will be started at `http://localhost:9001`.
 
 Now, since the unminified source is included, errors and `console.log` statements will print out with the correct line numbers in the console, and you can click on the line number to explore the source code or set breakpoints using the debugging tools.
-
-## Compiling a minified version ##
-
-We use the [Closure Compiler](https://developers.google.com/closure/compiler/) to create the minified file `diva-min.js`, which contains both `utils.js` and `diva.js`. This is done via the command line, using the .jar file available from the Closure Compiler website (See ['How Do I Start'](https://developers.google.com/closure/compiler/)), as follows:
-
-```console
-cat diva-utils.js diva.js > diva-full.js && java -jar /path/to/compiler/compiler.jar --js diva-full.js --js_output_file diva-min.js && rm diva-full.js
-```
-
-The compilation level `SIMPLE_OPTIMIZATION` is used, as the `ADVANCED_OPTIMIZATION` level results in non-functioning code due to overly aggressive renaming. This compilation level results in a file size decrease of ~70%.
-
-[`./build.sh minify`](#tools) does this automatically.
 
 ## Container IDs
 
@@ -71,7 +57,7 @@ div[id$=diva-title] {
 
 ## Data received through AJAX request
 
-The following data is returned through each AJAX request:
+The following data is returned through each AJAX request for [[`objectData`|Settings#objectdata]] (or shimmed from a IIIF manifest if you are using IIIF):
 
 *    `item_title`: The title of the document, as derived from the image directory name. The title is derived by substituting spaces for hyphens and then applying title case. For example,
 ```
@@ -92,12 +78,6 @@ would result in a title of `This Is An Image Directory Name`.
 *    `pgs`: An array holding the data for all the pages in the document. See the explanation for the `pages` array in the [[Settings documentation|Settings#pages]] for more information.
 
 The contents of the `pgs` array should be sorted according on their filename prior to the request, and returned in a sorted order, so that the user doesn't have to wait for it to be dynamically sorted.
-
-## Maximum zoom level calculations
-
-Each document is tied to a specific maximum zoom level. This "maximum" zoom level actually corresponds to the lowest maximum zoom level among all the pages in the document, and it is this value that is used for calculating dimensions at a particular zoom level. This is necessary to prevent zooming in more than is actually possible based on the number of zoom levels of a particular page. This is important to keep in mind when modifying the PHP script or porting it to another language/environment.
-
-Furthermore, although pre-release versions of the document viewer required the user to determine and input the maximum zoom level of a document, later versions incorporated this maximum zoom level directly into the JSON data, without any action on the part of the user necessary. However, to avoid sizing issues in documents whose pages do not all have the same maximum zoom level, it was necessary to determine, within `divaserve.php`, the maximum zoom level of each page and output that in the JSON response. This fact may be relevant in terms of support for other tile image formats or processing libraries, as the VIPS library has a fairly specific way of calculating the number of zoom levels - based on the dimensions of the image and the tile size - while other libraries or formats may use different formulae. Currently, `divaserve.php` assumes that the images are being processed using the VIPS library. In later versions, we may add a layer of abstraction and increase the number of processing libraries supported, but for now it is recommended to use VIPS.
 
 ## Virtual rendering
 
