@@ -96,7 +96,7 @@ Fires when the viewer has been scrolled down. Passes the current scroll position
 Fires when the "Go to Page" box has been used. Passes the index of the requested page to subscribers.
 
 #### PanelSizeDidChange
-Is up to the user to fire when the panel width/height changes on something that is not a full-window resize. Will automatically call updatePanelSize to update internal variables.
+Is up to the user to fire when the panel width/height changes on something that is not a full-window resize. Will automatically call [[updatePanelSize|Private-Functions#updatepanelsize]] to update internal variables.
 
 #### ViewerDidTerminate [settings]
 Fires when the [`destroy()`](https://github.com/DDMAL/diva.js/wiki/Public-Methods#destroy) method is called on a Diva instance. Passes the settings object to subscribers. Should be used to clean up and remove any data associated with the Diva instance.
