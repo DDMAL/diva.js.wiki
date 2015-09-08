@@ -18,17 +18,21 @@ See below for a complete list of public methods.
 
 ##### Contents
 
+* [activate](#activate)
+* [changeObject](#changeobject)
+* [changeView](#changeView)
 * [closePopups](#closepopups)
+* [deactivate](#deactivate)
 * [destroy](#destroy)
 * [disableScrollable](#disablescrollable)
 * [enableScrollable](#enablescrollable)
 * [enterFullscreenMode](#enterfullscreenmode)
 * [enterGridView](#entergridview)
-* [getCurrentPage](#getcurrentpage)
 * [getCurrentPageDimensionsAtCurrentZoomLevel](#getcurrentpagedimensionsatcurrentzoomlevel)
 * [getCurrentPageFilename](#getcurrentpagefilename)
 * [getCurrentPageIndex](#getcurrentpageindex)
 * [getCurrentPageNumber](#getcurrentpagenumber)
+* [getCurrentPageOffset](#getcurrentpageoffset)
 * [getCurrentURL](#getcurrenturl)
 * [getFilenames](#getfilenames)
 * [getInstanceId](#getinstanceid)
@@ -42,7 +46,7 @@ See below for a complete list of public methods.
 * [getPageDimensionsAtZoomLevel](#getpagedimensionsatzoomlevel)
 * [getPageIndex](#getpageindex)
 * [getPageIndexForPageXYValues](#getpageindexforpagexyvalues)
-* [getPageOffsets](#getpageoffsets)
+* [getPageOffset](#getpageoffset)
 * [getSettings](#getsettings)
 * [getState](#getstate)
 * [getURLHash](#geturlhash)
@@ -53,12 +57,12 @@ See below for a complete list of public methods.
 * [inViewport](#inviewport)
 * [isPageInViewport](#ispageinviewport)
 * [isReady](#isready)
+* [isVerticallyOriented](#isverticallyoriented)
 * [leaveFullscreenMode](#leavefullscreenmode)
 * [leaveGridView](#leavegridview)
 * [setState](#setstate)
 * [setZoomLevel](#setzoomlevel)
 * [toggleFullscreenMode](#togglefullscreenmode)
-* [toggleGridView](#togglegridview)
 * [toggleOrientation](#toggleorientation)
 * [translateFromMaxZoomLevel](#translatefrommaxzoomlevel)
 * [translateToMaxZoomLevel](#translatetomaxzoomlevel)
@@ -67,106 +71,139 @@ See below for a complete list of public methods.
 
 ---------------------
 
+### activate
+
+Registers this Diva instance as the 'active' Diva object -- i.e. if there are multiple Diva viewers on the same page, this one will receive focus with regards to keystrokes for scrolling.
+
+**Parameters:** none
+**Returns:** none
+
+### changeObject
+
+Allows for changing the document the user is viewing without having to destroy and reload the viewer instance. Simply pass it the new URL (i.e. to a IIIF manifest) and the viewer clears the current document and loads the data from the new manifest.
+
+**Parameters:** {String} objectData - The new [[`objectData`|Settings#objectdata]] setting
+**Returns:** none
+
+### changeView
+
+Switches the document viewer to the specified view.
+
+**Parameters:** {String} destinationView - 'document', 'book', or 'grid'
+**Returns:** none
+
 ### closePopups
 
 Hides all elements with the class 'diva-popup', i.e. Diva popups.
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** none
+
+### deactivate
+
+De-registers this Diva instance as the 'active' Diva object. It will no longer listen to keystrokes for scrolling and other non-browser-default user input.
+
+**Parameters:** none
+**Returns:** none
+
 
 ### destroy
 
 Destroys this instance, and tells plugins to clear any data (via each plugin's `destroy` method). Also clears all events in the [[Events system]].
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** none
 
 ### disableScrollable
 Disables document dragging, scrolling (by keyboard if set with `enableKeyScroll`), and zooming by double-clicking.
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** none
 
 ### enableScrollable
 Re-enables document dragging, scrolling (by keyboard if set with `enableKeyScroll`), and zooming by double-clicking.
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** none
 
 ### enterFullscreenMode
-Enter fullscreen mode if currently not in fullscreen mode. 
+Enter fullscreen mode if currently not in fullscreen mode.
 This function will work even if enableFullscreen is set to false.
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** False if in fullscreen mode initially, true otherwise.
 
 ### enterGridView
 Enter grid view if currently not in grid view. Returns false if in grid view initially, true otherwise.
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** none
-
->### getCurrentPage
-Deprecated. Use [`getCurrentPageIndex`](#getcurrentpageindex) instead.
 
 ### getCurrentPageDimensionsAtCurrentZoomLevel
 Get the dimensions of the current page at the current zoom level
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** An object of format `{ width: w, height: h }`.
 
 ### getCurrentPageFilename
 Get the filename of the current page.
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** A string containing the current page's filename.
 
 ### getCurrentPageIndex
 Get the page index of the current (visible) page (with indexing starting at 0).
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** An integer representing the current page number, 0-indexed.
 
 ### getCurrentPageNumber
 Get the page number of the current page (indexed starting at 1).
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** An integer representing the current page number, 1-indexed.
+
+### getCurrentPageOffset
+
+Shortcut for [getPageOffset](#getpageoffset) for the current page.
+
+**Parameters:** none
+**Returns:** An object with two parameters (top, left) representing the offset. Similar to jQuery's `$(selector).offset()`.
 
 ### getCurrentURL
 Gets the URL to the current state of the document viewer. This url includes hash parameters at the end of the URL that represent the viewer state. See `getState` for an enumeration of these properties.
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** A string containing the current page's full URL with viewer parameters.
 
 ### getFilenames
 Get an array of all filenames in the document. Filenames are those used by IIP Image server (i.e. the filenames of the processed images).
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** An array of strings representing each page's filename.
 
 ### getInstanceId
 Gets the instance ID -- essentially the selector without the leading '#' (i.e. "1-diva-"). (See [`getInstanceSelector`](#getinstanceselector)).
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** A string representing the instance ID.
 
 ### getInstanceSelector
 Gets a string representing the CSS ID prefix for a the elements belonging to a document viewer instance. For example, if the viewer's ID is 1, the instance selector is "#1-diva-".
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** A string representing the instance selector.
 
 ### getItemTitle
 Returns the title of the document, based on the name of the directory of input (unprocessed) images.
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** A string representing the title of the document.
 
 ### getMaxZoomLevel
 Gets the maximum zoom level for the entire document.
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** An integer representing the maximum zoom level.
 
 ### getMaxZoomLevelForPage
@@ -181,13 +218,13 @@ Gets the maximum zoom level for a given page.
 ### getMinZoomLevel
 Gets the minimum possible zoom level (checks for validity first).
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** False if the zoom level is invalid, true otherwise.
 
 ### getNumberOfPages
 Gets the total number of pages in the document.
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** False if the document view has not completed loading, otherwise an integer representing the number of pages.
 
 ### getPageDimensionsAtCurrentGridLevel
@@ -230,10 +267,10 @@ Get the page index corresponding to a given set of page x/y values
 * False if a diva-page element does not exist at the point (x, y)
 * Page index (0-based) of diva-page element that exists at the point (x, y)
 
-### getPageOffsets
-Get the distance between the top-left corner of diva-inner and the top-left corner of the queried page. 
+### getPageOffset
+Get the distance between the top-left corner of diva-inner and the top-left corner of the queried page.
 
-**Parameters:** 
+**Parameters:**
 
 * int pageIndex
 
@@ -242,7 +279,7 @@ Get the distance between the top-left corner of diva-inner and the top-left corn
 ### getSettings
 Gets on object representing the current values of each setting for this instance of the document viewer. For documentation on these settings, see [[Settings]].
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** An object representing all settings of the document viewer instance.
 
 ### getState
@@ -263,7 +300,7 @@ The object format is as follows:
 }
 ```
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** An object representing the viewer state.
 
 ### getURLHash
@@ -275,13 +312,13 @@ An example Diva URL containing hash parameters:
 In this instance, `getURLHash()` returns the following:
 `f=true&z=3&n=5&i=bm_006.tif&y=885&x=567`
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** A string representing hash parameters.
 
 ### getZoomLevel
 Gets the current zoom level.
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** An int representing the current zoom level.
 
 ### gotoPageByIndex
@@ -339,13 +376,20 @@ Determines if any part of a given page is currently in the viewport. See the `is
 ### isReady
 Checks whether the viewer is fully loaded and ready to use.
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** True if the viewer has completed loading, false otherwise.
+
+### isVerticallyOriented
+
+Reports whether the viewer is in [[vertical orientation|Settings#verticallyoriented]] or horizontal orientation.
+
+**Parameters:** none
+**Returns:** {boolean} true if the viewer is in vertical orientation, false otherwise.
 
 ### leaveFullscreenMode
 Leave fullscreen mode if currently in fullscreen mode.
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** True if viewer was in fullscreen mode at calltime, false otherwise.
 
 ### leaveGridView
@@ -376,19 +420,19 @@ Set the zoom level of the document viewer.
 
 Toggles the viewer into and out of Fullscreen mode.
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** none
 
 ### toggleGridView
 Toggles the viewer into and out of Grid view.
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** none
 
 ### toggleOrientation
 Switches between vertical orientation and horizontal orientation (where y or x, respectively, is the primary axis).
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** true if document is vertically oriented, false if horizontal.
 
 ### translateFromMaxZoomLevel
@@ -421,11 +465,11 @@ on the current zoom level).
 ### zoomIn
 Zooms the document viewer in by one zoom level. If in Grid view, switches to Document view.
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** False if the viewer is already at the maximum zoom level, otherwise true.
 
 ### zoomOut
 Zooms the document viewer out by one zoom level. If in Grid view, switches to Document view.
 
-**Parameters:** none  
+**Parameters:** none
 **Returns:** False if the viewer is already at the minimum zoom level, otherwise true.
