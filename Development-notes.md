@@ -11,13 +11,11 @@ This page contains information and notes on how some of the internal functions o
 
 ## Tools
 
-Starting with Diva version 2.0, we have moved to a more tool-based development environment. We use the Closure compiler for unifying and minifying the JavaScript source and the LESS CSS language for developing the styles of the front-end.
-
-Starting with 4.0, we're using [gulp](https://github.com/gulpjs/gulp) as our build system. See [[Installation#building-from-source]] for the commands available for common development tasks.
+Starting with Diva.js 4.0, we're using [gulp](https://github.com/gulpjs/gulp) as our build system. See [[Installation#building-from-source]] for the commands available for common development tasks.
 
 ## Debugging setup
 
-Starting with Diva 4.0, we've included source maps so that when the compiled Javascript (via [UglifyJS](https://github.com/mishoo/UglifyJS)) and CSS (via [LESS](http://lesscss.org/)) are loaded into a browser with debugging capabilities, the original source is displayed in the elements panel and console.
+Also starting with 4.0, we've included source maps so that when the compiled Javascript (via [UglifyJS](https://github.com/mishoo/UglifyJS)) and CSS (via [LESS](http://lesscss.org/)) are loaded into a browser with debugging capabilities, the original source is displayed in the elements panel and console.
 
 Sometimes, it is still necessary to work with the original source (i.e. when one wishes to evaluate functions by their full name in the console when paused on a breakpoint.) Since the build process compiles several source files into `diva.min.js`, you'll need to include more than just `diva.js` in your `<head>`.
 
