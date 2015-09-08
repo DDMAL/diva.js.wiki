@@ -290,7 +290,7 @@ The object format is as follows:
 ```javascript
 {
     'f': settings.inFullscreen, // A boolean representing whether the viewer is in fullscreen
-    'g': settings.inGrid,       // A boolean representing whether the viewer is in grid mode
+    'v':            // A string representing whether the viewer is in 'd' document, 'b' book, or 'g' grid view
     'z': settings.zoomLevel,    // An int representing the current zoom level
     'n': settings.pagesPerRow,  // An int representing the current number of pages per row in grid view
     'i': string                 // The filename of the current page, if settings.enableFilename is true. Else, false.
