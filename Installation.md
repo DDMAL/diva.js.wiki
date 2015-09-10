@@ -1,7 +1,6 @@
 <table><tr><td>
 <h5>Contents</h5>
 <ol>
-<li><a href="#what-youll-need">What You'll Need</a></li>
 <li><a href="#setting-up-iipimage">Setting up IIPImage</a></li>
 <li><a href="#setting-up-iiif">Setting up IIIF</a></li>
 <li><a href="#configuring-the-divajs-viewer">Configuring the Diva.js viewer</a></li>
@@ -20,17 +19,19 @@
 
 Here you'll find instructions on how to install and set up the Diva.js document viewer and image server software on your own server. Diva can then be easily integrated into an existing website.
 
-## What you'll need
 This guide assumes that you already have a website set up, and that the images you want to display can be stored on a server capable of running the [IIPImage server](http://iipimage.sourceforge.net) or any IIIF-compatible image server (see [a list of IIIF-compatible Image Servers](http://iiif.io/apps-demos.html)). It is also possible to use Diva without installing your own image server if the images you want to view are accessible through an existing IIIF repository.
-
-*    [IIPImage server](http://iipimage.sourceforge.net) installation package ([download](http://iipimage.sourceforge.net/download/#software))
-*    Some images that you want to display using Diva.js
-*    The [ImageMagick](http://www.imagemagick.org/script/binary-releases.php) and [Kakadu](http://www.kakadusoftware.com/index.php?option=com_content&task=view&id=26&Itemid=22) libraries to process your images
-*    The installation package for Diva.js
 
 Read on below if you plan to use IIPImage. Otherwise, follow the installation instructions for the IIIF-compatible server you wish to use, and skip to [Setting up IIIF](#setting-up-iiif).
 
 ## Setting up IIPImage
+
+The packages you'll need to set up Diva.js with IIPImage are as follows:
+
+*    [IIPImage server](http://iipimage.sourceforge.net) installation package ([download](http://iipimage.sourceforge.net/download/#software))
+*    Some images that you want to display using Diva.js
+*    The [ImageMagick](http://www.imagemagick.org/script/binary-releases.php) and [Kakadu](http://www.kakadusoftware.com/index.php?option=com_content&task=view&id=26&Itemid=22) libraries to process your images
+*    The installation package for Diva.js ([download](https://github.com/DDMAL/diva.js/releases/download/v4.0.0/diva-v4.0.0.zip))
+
 1. Download the IIPImage Server installation package from the [IIPImage website](http://iipimage.sourceforge.net/download/#software). Ensure you download the package compatible with your server's operating system.
 
 2. Install the IIPImage Server as a FastCGI module ([instructions here](http://iipimage.sourceforge.net/documentation/server/)). If you wish to serve JPEG2000 and install from the binaries, see [[our installation instructions|Installing the IIPImage binaries]].
