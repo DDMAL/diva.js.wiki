@@ -58,23 +58,21 @@ To fix this you must ensure that the HTML page within which Diva.js is embedded 
 
 ## Setting up IIIF
 
-In order to use your own images with IIIF and Diva, you'll need two components: **1. an image server** and **2. a IIIF Manifest**, or metadata in the form of a JSON file that describes the structure of your document. (If you are using an external IIIF repository, simply skip to [Configuring the Diva.js Viewer](#configuring-the-divajs-viewer).)
+In order to use your own images with IIIF and Diva, you'll need two components: **1. a IIIF-compatible image server** and **2. a IIIF Manifest**, or metadata in the form of a JSON file that describes the structure of your document. (If you are using an external IIIF repository, simply skip to [Configuring the Diva.js Viewer](#configuring-the-divajs-viewer).)
 
-1. If you are using a IIIF-compatible image server, follow its setup instructions to get your images displaying.
+1. If you are using a IIIF-compatible image server, follow its setup instructions to get your images displaying. See [this page](http://iiif.io/technical-details.html) for a list of recommended servers.
 
 2. Some IIIF-compatible servers have facilities to serve a IIIF manifest that references the served images. If not, you will have to publish a manifest that conforms to the [IIIF Presentation API](http://iiif.io/api/presentation/2.0/). As of this writing, tools to automatically generate a manifest from a set of image files are in development. You may wish to try the [Manifest Factory Python module](https://github.com/IIIF/presentation-api/tree/master/implementations/manifest-factory), or write the [IIIF Discuss list](https://groups.google.com/forum/#!forum/iiif-discuss) to see what possibilities are available depending on where your images are coming from.
 
 ## Configuring the Diva.js viewer
 
-First, you must [download the release package](http://ddmal.github.io/diva.js/download/) or install using Bower (`bower install diva.js`). If you prefer, you can instead just include Diva from CDNjs without downloading anything like so:
-```html
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/diva/4.0.0/diva.min.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/diva/4.0.0/diva.min.js" type="text/javascript"></script>
-```
+First, you must [download the release package](http://ddmal.github.io/diva.js/download/) or install using npm (`npm install diva.js`) or Bower (`bower install diva.js`).
 
 ### The HTML file
 
-Create an HTML file that will contain the document viewer. For an example, see [`demo/diva/single.html`](https://github.com/DDMAL/diva.js/blob/develop/demo/diva/single.html). The important elements in the head of your document are as follows:
+Create an HTML file that will contain the document viewer. For an example, see [`demo/diva/single.html`](https://github.com/DDMAL/diva.js/blob/develop/demo/diva/single.html). 
+The important elements in the head of your document are as follows. If you are using IIIF, only the `objectData` setting is required, and should point to your IIIF manifest JSON file. If you are using IIPImage, you need all three:
+
 ```html
 <head>
     <link rel="stylesheet" href="/css/diva.min.css" />
