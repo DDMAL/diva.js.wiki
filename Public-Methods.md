@@ -20,7 +20,7 @@ See below for a complete list of public methods.
 
 * [activate](#activate)
 * [changeObject](#changeobject)
-* [changeView](#changeView)
+* [changeView](#changeview)
 * [closePopups](#closepopups)
 * [deactivate](#deactivate)
 * [destroy](#destroy)
