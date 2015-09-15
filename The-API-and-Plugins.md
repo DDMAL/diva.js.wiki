@@ -270,7 +270,7 @@ Optional attributes are:
 
   ![Mouseover text screenshot](img/download-plugin.png "Also this")
 * `init`: a function executed near the beginning of the initialisation process, usually before the first AJAX request has completed; takes in one parameter, the settings object
-
+<a name="plugins-events"></a>
 You may wish to subscribe a function to the [`ObjectDidLoad`](https://github.com/DDMAL/diva.js/wiki/Events-System#objectdidload) event to run after the AJAX request to the URL specified in [`objectData`](https://github.com/DDMAL/diva.js/wiki/Settings#objectdata) has completed.
 
 The [`ViewerDidTerminate`](https://github.com/DDMAL/diva.js/wiki/Events-System#viewerdidterminate) event is triggered when the Diva instance's [destroy() method](https://github.com/DDMAL/diva.js/wiki/Public-Methods#destroy) is called. Every plugin should have a method subscribed to `ViewerDidTerminate` that cleans up any data or DOM elements introduced by the plugin.
