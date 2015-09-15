@@ -82,7 +82,7 @@ Registers this Diva instance as the 'active' Diva object -- i.e. if there are mu
 
 Allows for changing the document the user is viewing without having to destroy and reload the viewer instance. Simply pass it the new URL (i.e. to a IIIF manifest) and the viewer clears the current document and loads the data from the new manifest.
 
-**Parameters:** {String} objectData - The new [[`objectData`|Settings#objectdata]] setting
+**Parameters:** {String} objectData - The new [[objectData|Settings#objectdata]] setting
 **Returns:** none
 
 ### changeView
