@@ -269,7 +269,8 @@ Optional attributes are:
 * `titleText`: The mouseover text for the plugin icon above each page, like this:
 
   ![Mouseover text screenshot](img/download-plugin.png "Also this")
-* `init`: a function executed near the beginning of the initialisation process, usually before the first AJAX request has completed; takes in one parameter, the settings object
+* `init`: a function executed near the beginning of the initialisation process, usually before the first AJAX request has completed. The Diva settings object is passed to this function automatically.
+
 <a name="plugins-events"></a>
 You may wish to subscribe a function to the [`ObjectDidLoad`](https://github.com/DDMAL/diva.js/wiki/Events-System#objectdidload) event to run after the AJAX request to the URL specified in [`objectData`](https://github.com/DDMAL/diva.js/wiki/Settings#objectdata) has completed.
 
