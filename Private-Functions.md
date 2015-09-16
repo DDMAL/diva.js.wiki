@@ -86,7 +86,6 @@ from outside the `Diva` function, see the [[Public Methods]] page.
 * [switchViewState](#switchviewstate)
 * [toggleFullscreen](#togglefullscreen)
 * [toggleOrientation](#toggleorientation)
-* [toggleGrid](#togglegrid)
 * [updatePanelSize](#updatepanelsize)
 * [updateViewMenu](#updateviewmenu)
 
@@ -619,7 +618,6 @@ enter document view.
 * **Parameters**: 0
 * **Return type**: none
 * **Called by**: [`handleModeChange()`](#handlemodechange),
-  [`toggleGrid()`](#togglegrid),
   [`handleGridDoubleClick()`](#handlegriddoubleclick),
   [`handleEvents()`](#handleevents), [[`setState()`|Public Methods#setstate]]
 
@@ -1041,17 +1039,6 @@ Called when the fullscreen icon is clicked. Stores the current page in [[`goDire
 * **Called by**: [[`toggleOrientation()`|Public Methods#toggleorientation]]
 
 Changes between horizontal page layout (user scrolls to the right to view the next page) and vertical layout (user scrolls down to view the next page) for document view. Returns true if document is now vertically oriented, false otherwise.
-
-### toggleGrid
-
-* **Parameters**: 1
-    * **event**: the jQuery event object for the double-click event
-* **Return type**: none
-* **Called by**: [`handleEvents()`](#handleevents) (within the event handler
-  for double-clicking a row)
-
-Handles double-click/tap events in grid view. Causes the user to leave grid view
-and view the clicked page in document view.
 
 ### updatePanelSize
 
