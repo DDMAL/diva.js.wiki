@@ -46,6 +46,11 @@ Then to unsubscribe from the same event:
 
 Use the `completely` boolean parameter with caution - setting this to `true` will unsubscribe all subscribers from the given event, including the default events included in the Diva core. When `completely` is set to true, it will unsubscribe all subscribers for an event from the scope of the original `subscribe` call if you are using the handle it returned - so if `subscribe` was called with the `instanceID` parameter, it will only unsubscribe subscribers from that particular instance. If no instance ID was supplied, `unsubscribe` will wipe out subscribers to that event globally.
 
+Finally, it is possible to call `unsubscribeAll` without any handler:
+    diva.Events.unsubscribeAll(instanceID)
+
+Calling `unsubscribeAll` without any ID argument removes all subscribers from all events on the webpage. Supplying it with an `instanceID` string that represents a particular Diva instance will unsubscribe all events within the scope of that instance. Instead of an ID, `'global'` may be supplied, which unsubscribes all events not subscribed to a particular instance.
+
 (For more detailed code documentation, [see Diva's Events system in `utils.js` on line 668.](https://github.com/DDMAL/diva.js/blob/v4.0.0/source/js/utils.js#L660))
 
 ## Core Events ##
