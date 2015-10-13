@@ -1,4 +1,4 @@
-Diva has a publish/subscribe Events system that allows plugins to hook in at certain points in the document viewing process.
+Diva has a publish/subscribe Events system that allows plugins or external applications to hook in at certain points in the document viewing process.
 
 If you are writing your own plugins, you will likely want to subscribe to Events to fire functions in your plugin at the appropriate points, and publish Events to allow Diva and other plugins to react to changes made by your plugin.
 
@@ -8,41 +8,45 @@ If you are writing your own plugins, you will likely want to subscribe to Events
 
 Any arguments (`args`) you supply will be passed to subscribers of the event. Arguments must be passed in as an array.
 
-The `scope` argument is optional, but when publishing an event from the main diva object should be `self`. This parameter will become the JavaScript `this` in any functions that are subscribed to the specific event; this allows the events to have access to the public Diva functions/settings.
+The `scope` argument is optional, but when publishing an event from the main Diva instance should be `self`. This parameter will become the JavaScript `this` in any functions that are subscribed to the specific event; this allows the events to have access to the public Diva functions and settings. Supplying the `scope` argument also allows events to trigger only subscribers subscribed within the same Diva instance, which is useful if there are multiple Diva instances on the same page.
 
 For example, we might want to create an Event for when a new page has loaded, and pass the new page index, filename, and selector (stored in the variables pageIndex, filename, and pageSelector respectively) to any subscribers:
 
     diva.Events.publish("PageDidLoad", [pageIndex, filename, pageSelector], self)
 
 ### Subscribe
-    diva.Events.subscribe(topic, callback)
+    diva.Events.subscribe(topic, callback, instanceID)
 
 In our PageDidLoad example, we might want to call a function every time a page has loaded:
 
-    diva.Events.subscribe("PageDidLoad", highlight)
+    diva.Events.subscribe("PageDidLoad", highlight, self)
 
-In the instance above, `highlight(pageIndex, filename, pageSelector)` will be called every time a page loads.  This is because the PageDidLoad event publishes `[pageIndex, filename, pageSelector]`. Within this function, accessing the JavaScript `this` will give access to all public methods and settings in the Diva object that published the event.
+In the example above, `highlight(pageIndex, filename, pageSelector)` will be called every time a page loads.  This is because the PageDidLoad event publishes `[pageIndex, filename, pageSelector]`. Within this function, accessing the JavaScript `this` will give access to all public methods and settings in the Diva object that published the event.
 
-For a list of default events and what they publish, see [Core Events](#core-events).
+When inside of a Diva instance, the `self` variable holds a reference to that instance. Specifying the current Diva instance stored in `self` as the `instanceID` argument tells the events system to only trigger the subscribed function when `publish` is called within the instance with the same ID. This way, if there are multiple Diva instances on the same page, `publish` calls within one instance will not affect events in other instances.
+
+If the `instanceID` argument is omitted, the subscribed function will be fired regardless of where the event originates on the webpage.
+
+For a list of default events, when they occur, and the data they publish to subscribers, see [Core Events](#core-events).
 
 `diva.Events.subscribe` returns a `handle` that we can use when unsubscribing from the Event.
 
 ### Unsubscribe and Event Handlers
-    diva.Events.unsubscribe(handle, completely)
+    diva.Events.unsubscribe(handle, completely);
 
-The `handle` argument is an array of the form `[topic, callback]`. In our PageDidLoad example, this array would look like `["PageDidLoad", highlight]`. We can pass the handle in manually, or we can use the handle returned by `diva.Events.subscribe`.
+The `handle` argument is an array of the form `[topic, callback(, instanceID)]`. In our PageDidLoad example, this array would look like `["PageDidLoad", highlight]`. We can pass the handle in manually, or we can use the handle returned by `diva.Events.subscribe`.
 
 For example, when subscribing, we could write:
 
-    var myHandle = diva.Events.subscribe("PageDidLoad", highlight)
+    var myHandle = diva.Events.subscribe("PageDidLoad", highlight);
 
 Then to unsubscribe from the same event:
 
-    diva.Events.unsubscribe(myHandle)
+    diva.Events.unsubscribe(myHandle);
 
-Use the `completely` parameter with caution - setting this to `true` will unsubscribe all listeners from the given event, including the default events included in the Diva core.
+Use the `completely` boolean parameter with caution - setting this to `true` will unsubscribe all subscribers from the given event, including the default events included in the Diva core. When `completely` is set to true, it will unsubscribe all subscribers for an event from the scope of the original `subscribe` call if you are using the handle it returned - so if `subscribe` was called with the `instanceID` parameter, it will only unsubscribe subscribers from that particular instance. If no instance ID was supplied, `unsubscribe` will wipe out subscribers to that event globally.
 
-(For further reference, the core of Diva's Events subsystem is located in `utils.js` on line 668.)
+(For more detailed code documentation, [see Diva's Events system in `utils.js` on line 668.](https://github.com/DDMAL/diva.js/blob/v4.0.0/source/js/utils.js#L660))
 
 ## Core Events ##
 These are the Events that Diva publishes so far. The arguments in brackets are passed to subscribed functions.<br />Subscribe to these in your plugin, and/or fork `diva.js/develop` and add more!
