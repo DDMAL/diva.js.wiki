@@ -57,7 +57,7 @@ Calling `unsubscribeAll` without any ID argument removes all subscribers from al
 These are the Events that Diva publishes so far. The arguments in brackets are passed to subscribed functions.<br />Subscribe to these in your plugin, and/or fork `diva.js/develop` and add more!
 
 #### DocumentDidLoad [firstPageIndex, fileName]
-Fires when the entire document has finished loading. Passes the page index and filename of the first page to subscribing functions.
+Fires when Document or Book views have finished loading. Passes the page index and filename of the first page to subscribing functions.
 
 #### ViewerDidLoad [settings]
 Fires when the document viewer has finished loading. Passes the entire settings object to subscribed functions. Note that the settings object is also available from the diva instance by calling `$('#diva-wrapper').diva.getSettings();`.
