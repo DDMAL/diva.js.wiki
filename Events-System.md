@@ -1,6 +1,6 @@
 Diva has a publish/subscribe Events system that allows plugins or external applications to hook in at certain points in the document viewing process.
 
-If you are writing your own plugins, you will likely want to subscribe to Events to fire functions in your plugin at the appropriate points, and publish Events to allow Diva and other plugins to react to changes made by your plugin.
+If you are writing your own plugins, you will likely want to subscribe to Events to fire functions in your plugin at the appropriate points, and publish Events to allow Diva and other plugins/applications to react to changes made by your plugin.
 
 ## Using the Events System ##
 ### Publish
