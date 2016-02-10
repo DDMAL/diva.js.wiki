@@ -55,7 +55,7 @@ XMLHttpRequest cannot load http://example.com/demo/imagefiles.json. No 'Access-C
 
 This is a security precaution that all browsers use to prevent cross-site request forgeries. If you receive this message it is because your `objectData` parameter and the server used to serve the Diva page are not at the same server address.
 
-To fix this you must ensure that the HTML page within which Diva.js is embedded and the location pointed to by the `objectData` page are being served by the same server, or you must create an exception using the `Access-Control-Allow-Origin` header on your server to explicitly white-list the `objectData` location. See [http://enable-cors.org/] for more details.
+To fix this, ensure that the HTML page within which Diva.js is embedded and the location pointed to by the `objectData` page are being served by the same server, or you must create an exception using the `Access-Control-Allow-Origin` header on your server to explicitly white-list the `objectData` location. See [http://enable-cors.org/] for more details.
 
 ## Setting up IIIF
 
@@ -67,7 +67,7 @@ In order to use your own images with IIIF and Diva, you'll need two components: 
 
 ## Configuring the Diva.js viewer
 
-First, you must [download the release package](http://ddmal.github.io/diva.js/download/) or install using npm (`npm install diva.js`) or Bower (`bower install diva.js`).
+First, [download the release package](http://ddmal.github.io/diva.js/download/) or install using npm (`npm install diva.js`) or Bower (`bower install diva.js`).
 
 Or, you may skip downloading and include [jQuery 2.x](https://jquery.com/download/#using-jquery-with-a-cdn) and [`diva.min.js` and `diva.min.css` from CDNjs](https://cdnjs.com/libraries/diva.js/), replacing the local paths in the example configuration below with the paths on CDNjs.
 
