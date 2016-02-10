@@ -69,6 +69,8 @@ In order to use your own images with IIIF and Diva, you'll need two components: 
 
 First, you must [download the release package](http://ddmal.github.io/diva.js/download/) or install using npm (`npm install diva.js`) or Bower (`bower install diva.js`).
 
+Or, you may skip downloading and include [jQuery 2.x](https://jquery.com/download/#using-jquery-with-a-cdn) and [`diva.min.js` and `diva.min.css` from CDNjs](https://cdnjs.com/libraries/diva.js/), replacing the local paths in the example configuration below with the paths provided by the CDN.
+
 ### The HTML file
 
 Create an HTML file that will contain the document viewer. For an example, see [`demo/diva/single.html`](https://github.com/DDMAL/diva.js/blob/develop/demo/diva/single.html). 
@@ -77,7 +79,7 @@ The important elements in the head of your document are as follows. If you are u
 ```html
 <head>
     <link rel="stylesheet" href="/css/diva.min.css" />
-    <script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js" type="text/javascript"></script>
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js" type="text/javascript"></script>
     <script src="/js/diva.min.js" type="text/javascript"></script>
     <script>
     $(document).ready(function() {
@@ -85,7 +87,7 @@ The important elements in the head of your document are as follows. If you are u
             iipServerURL: "http://www.mydomain.com/fcgi-bin/iipsrv.fcgi",
             objectData: "http://www.mydomain.com/data/image_collection.json",
             imageDir: "/path/to/images/on/your/server"
-            // Other options can be set here as well - see the Settings page
+            // Other options can be set here as well - see the Settings wiki page
         });
     });
     </script>
