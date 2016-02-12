@@ -58,9 +58,11 @@ A quick overview of what happens when the user zooms:
 ### Releasing a new version
 
 1. Run `gulp release -v 5.0.0` to update the version in package.json and zip up the release package
-2. Create a new release/tag on Github (the version on CDNjs should be updated automatically), upload release packages to the release page
+2. Create a new release with tag on Github, upload release packages to the release page
 3. Update the website (see Website maintenance)
 4. Update the npm package (https://docs.npmjs.com/getting-started/publishing-npm-packages)
+
+The version on CDNjs will be updated automatically based on the git tag, but it will be necessary to change the links in readme.md and the Installation instructions.
 
 ### Website maintenance
 
