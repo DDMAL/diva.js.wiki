@@ -53,6 +53,10 @@ A quick overview of what happens when the user zooms:
 4. `preloadPages()` is called, which grabs the canvases from `settings.previousZoomLevelCanvases` and starts loading/drawing new images onto them
 5. `loadDocument()` is called, and the canvases from `preloadPages()` are placed into the DOM
 
+## Unit tests
+
+Unit tests are located in `tests/unit`. Currently we use PhantomJS to load the [jQuery QUnit](https://qunitjs.com/) test runner. The tests can also be run in the browser by pointing a web server at the root project directory and navigating the browser to the `tests` folder. (The unit tests assume a browser viewport size of 1000 x 800.)
+
 ## Internal details
 
 ### Releasing a new version
@@ -62,7 +66,7 @@ A quick overview of what happens when the user zooms:
 3. Update the website (see Website maintenance)
 4. Update the npm package (https://docs.npmjs.com/getting-started/publishing-npm-packages)
 
-The version on CDNjs will be updated automatically based on the git tag, but it will be necessary to change the links in readme.md and the Installation instructions.
+The version on CDNjs will be updated automatically based on the git tag, but it will be necessary to change the links in readme.md and in the Installation instructions.
 
 ### Website maintenance
 
