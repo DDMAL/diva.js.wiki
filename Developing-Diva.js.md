@@ -20,7 +20,7 @@ Some functions of interest:
 
 **Page loading/rendering** - `loadPage()` -> `loadPageTiles()` -> `loadTiles()`
 
-See the Code Documentation portion of the [wiki sidebar](https://github.com/DDMAL/diva.js/wiki) for more details about all functions and settings.
+See the Code Documentation portion of the wiki sidebar for more details about all functions and settings.
 
 ### Using the Diva object
 
