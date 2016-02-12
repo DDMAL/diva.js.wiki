@@ -3,7 +3,7 @@
     * [[Installation]]
         * [[Preparing Your Images]]
     * [[Integrating Diva]]
-* [How to use Diva|Usage Instructions]
+* [[How to use Diva|Usage Instructions]]
   * [[Using the Plugins]]
 * Code Documentation
     * [[Developing Diva.js]]
