@@ -55,7 +55,7 @@ A quick overview of what happens when the user zooms:
 
 ## Unit tests
 
-Unit tests are located in `tests/unit`. Currently we use PhantomJS to load the [jQuery QUnit](https://qunitjs.com/) test runner (`gulp develop:test`). The tests can also be run in the browser by pointing a web server at the root project directory and navigating the browser to the `tests` folder. (The unit tests assume a browser viewport size of 1000 x 800.)
+Unit tests are located in `tests/unit`. Currently we use PhantomJS to load the [jQuery QUnit](https://qunitjs.com/) test runner (this setup runs via the command `gulp develop:test`). The tests can also be run in the browser by pointing a web server at the root project directory and navigating the browser to the `tests` folder. (The unit tests assume a browser viewport size of 1000 x 800.)
 
 ## Internal details
 
