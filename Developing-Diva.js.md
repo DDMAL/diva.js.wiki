@@ -1,4 +1,4 @@
-This brief guide is meant as a supplement to the main wiki documentation and the other sections under 'Code Documentation'. The documentation covers general usage, as well as  non-core changes such as writing plugins or integrating Diva within the context of a web application (with Events).
+This brief guide is meant as a supplement to the main wiki documentation and the other sections under 'Code Documentation'. The main documentation covers general usage, as well as non-core changes such as writing plugins or integrating Diva within the context of a web application (with Events).
 
 ## Code structure
 
