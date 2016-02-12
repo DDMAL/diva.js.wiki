@@ -1,5 +1,3 @@
-# Developing Diva.js
-
 This brief guide is meant as a supplement to the [official user documentation](https://github.com/DDMAL/diva.js/wiki). The user documentation covers general usage, as well as  non-core changes such as writing plugins or integrating Diva within the context of a web application (with Events).
 
 ## Code structure
