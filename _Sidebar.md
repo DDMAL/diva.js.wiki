@@ -7,12 +7,12 @@
   * [[Using the Plugins]]
 * Code Documentation
     * [[Developing Diva.js]]
+        * [[Development Notes]]
     * [[The API and Plugins]]
         * [[Events System]]
     * [[Public Methods]]
     * [[Settings]]
     * [[Private Functions]]
-    * [[Development Notes]]
     * [[The Rendering Process]]
 * [[FAQ]]
 * [[Document Security]]
