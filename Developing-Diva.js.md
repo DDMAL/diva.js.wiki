@@ -47,11 +47,11 @@ Previously, zooming in on Diva resulted in clearing the viewer and reloading the
 
 A quick overview of what happens when the user zooms: 
 
-* User interaction (zoom buttons, touch gesture, or double-click)
-* handleZoom is called
-* Visible canvases are saved in `settings.previousZoomLevelCanvases[]`
-* `preloadPages()` is called, which grabs the canvases from `settings.previousZoomLevelCanvases` and starts loading/drawing new images onto them
-* `loadDocument()` is called, and the canvases from `preloadPages()` are placed into the DOM
+1. User interaction (zoom buttons, touch gesture, or double-click)
+2. handleZoom is called
+3. Visible canvases are saved in `settings.previousZoomLevelCanvases[]`
+4. `preloadPages()` is called, which grabs the canvases from `settings.previousZoomLevelCanvases` and starts loading/drawing new images onto them
+5. `loadDocument()` is called, and the canvases from `preloadPages()` are placed into the DOM
 
 ## Internal details
 
