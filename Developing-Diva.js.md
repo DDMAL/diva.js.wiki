@@ -73,7 +73,7 @@ The version on CDNjs will be updated automatically based on the git tag, but it 
 Generally, when a new version is released, the following must be modified to update the website on the `gh-pages` branch (shown by Github Pages on http://ddmal.github.io/diva.js/):
 
 * Swap in the built files into `/try/` (replace `js`, `css`, `demo` directories with those from the new release)
-* Update the page in `/download/` (find/replace all occurrences of the version number)
+* Update the configuration in `_data/release.json` (update the version number and download URLs)
 
 While modifying the website, use `jekyll serve -w --baseurl /` to run a local server that tracks changes.
 
