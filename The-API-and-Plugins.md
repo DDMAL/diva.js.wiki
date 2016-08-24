@@ -1,7 +1,7 @@
 <table><tr><td>
 <h5>Contents</h5>
 <ol>
-<li><a href="#existing-plugins">Existing plugins</a></li>
+<li><a href="#plugins">Plugins</a></li>
 <ol>
     <li><a href="#configuring-the-download-plugin">Configuring the download plugin</a></li>
     <li><a href="#configuring-the-canvas-plugin">Configuring the canvas plugin</a></li>
@@ -33,7 +33,7 @@ To enable or disable a given plugin, add `settings.enable[PLUGIN_NAME]: true` wh
 </script>
 ```
 
-# Existing plugins
+# Plugins
 
 ## Configuring the download plugin
 
