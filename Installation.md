@@ -112,7 +112,7 @@ If you load up the HTML document, you should see Diva loaded with your images! I
 
 At this point, you have completed the basic installation process. If you're having trouble, stop by our [Gitter chat](https://gitter.im/DDMAL/diva.js) or [open an issue](https://github.com/DDMAL/diva.js/issues). To see the other options that can be set in the `script` tag, see the [[Settings]] page and the wiki sidebar. Such options include adjusting formatting, adding custom actions to hook into viewer events, changing the location of the toolbar to fit within your existing website or application, and more.
 
-For deployment to your website, include `diva.min.js` to include all default plugins (see [[Using the Plugins]] and [[The API and Plugins]]). (If you wish to develop Diva or write plugins for it, you may wish to instead include `diva.js`, which consists of only the Diva core (for more on this, see the [[development notes|Development notes#debugging-setup]]))
+For deployment to your website, include the minified version of Diva: `diva.min.js`. If you wish to make changes to Diva or write plugins for it, you may wish to instead include `diva.js`.
 
 It is not recommended to use a DOCTYPE of strict for your HTML document, as that causes problems with support for Apple touch devices.
 
