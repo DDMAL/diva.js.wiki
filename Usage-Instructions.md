@@ -13,12 +13,12 @@ Go to a page with a document viewer serving up a specific document. For example,
   * To zoom out, simply hold the control-key while double-clicking, or pinch inwards.
   * The viewer will attempt to keep the clicked region under the cursor (this is not always possible when zooming out).
 
-* To go to a specific page, enter that page number in the text box in the upper right **(B)** and press "Go" or hit the enter key.
+* To go to a specific page, enter that page label (as specified in the image manifest) or page number in the text box in the upper right **(B)** and press "Go" or hit the enter key. Suggestions will appear and update while typing to show what page labels exist in the document.
 
 * To enter or leave fullscreen mode, click the fullscreen button in the far upper right corner **(E)**.
 
 * To change views, click the view icon in the top right of your screen **(C)**.
-  * The view icon changes depending on whether you are in **document**, **book**, or **grid** view. Choose a different view in the drop down menu. Document (the initial view) and Book View work similarly.
+  * The view icon changes depending on whether you are in **document**, **book**, or **grid** view. Choose a different view in the drop down menu. Document and Book View work similarly. The only difference is that the Book View displays two pages side by side.
   * In Grid view:
     * To adjust the number of pages that display in each row, press the +/- buttons. Plus (+) increases the number of pages per row, making each page smaller. Minus (-) decreases the number of pages per row, making them larger.
     * To leave grid view, either click the icon again or double-click on a specific page you would like to view.
