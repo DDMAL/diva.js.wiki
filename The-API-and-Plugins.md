@@ -18,7 +18,7 @@
 </ol>
 </td></tr></table>
 
-Despite being a jQuery plugin itself, Diva.js has a modular plugin system that allows developers to easily add page-level functionality. There are two included plugins, the download plugin and the canvas plugin, both of which are enabled by default in the single-viewer demo. This wiki page contains documentation on configuring or disabling the existing plugins as well as a tutorial on how to create a new plugin.
+Despite being a jQuery plugin itself, Diva.js has a modular plugin system that allows developers to easily add page-level functionality. There are two included plugins that are enabled by default: the download plugin and the canvas plugin. This wiki page contains documentation on configuring or disabling the existing plugins as well as a tutorial on how to create a new plugin.
 
 To enable or disable a given plugin, add `settings.enable[PLUGIN_NAME]: true` when instantiating Diva in your HTML. For example:
 ```html
@@ -43,7 +43,7 @@ The Javascript part of the plugin does not need any configuration.
 
 ## Configuring the canvas plugin
 
-This plugin allows users to adjust the settings for a page, namely its brightness, contrast, and rotation, in a popup pane that makes use of the HTML5 canvas element. Canvas support is lacking in some older browsers, most notably Internet Explorer 8.0 and lower, and so this functionality is simply not available to those using certain browsers.
+This plugin allows users to adjust the settings for a page, namely its brightness, contrast, and rotation, in a popup pane that makes use of the HTML5 canvas element.
 
 #### A note about `<canvas>` and cross-site data
 
@@ -91,9 +91,7 @@ First, you need to set `enableHighlight` when instantiating Diva:
         $('#diva-wrapper').diva({
             enableAutoHeight: true,
             fixedHeightGrid: false,
-            iipServerURL: "http://coltrane.music.mcgill.ca/fcgi-bin/iipsrv.fcgi",
-            objectData: "/demo/beromunster.json",
-            imageDir: "/mnt/images/beromunster",
+            objectData: "/demo/beromunster-iiif.json",
             enableHighlight: true
         });
     });
@@ -102,7 +100,7 @@ First, you need to set `enableHighlight` when instantiating Diva:
 
 Now, you can use the highlight plugin's methods on a Diva instance to highlight regions on a page. For example:
 ```javascript
-// Instantiate Diva
+// Get the Diva instance
 var diva = $('#diva-wrapper').data('diva');
 // Define a page region to be highlighted
 var region = {'width': 350, 'height': 100, 'ulx': 500, 'uly': 200, 'divID': highlight};
@@ -214,7 +212,7 @@ See source/js/plugins/pagealias.js for technical details of how this plugin work
 
 ## Disabling a plugin
 
-To temporarily disable a plugin for testing or because you have no need of that functionality for a particular instance of Diva, set `enablePluginName` to false when instantiating the viewer. For instance, to disable the download plugin, the viewer instantiation might look something like this:
+To temporarily disable a plugin for testing or because you have no need of that functionality for a particular instance of Diva, set `enable[PLUGIN_NAME]` to false when instantiating the viewer. For instance, to disable the download plugin, the viewer instantiation might look something like this:
 
 ```js
         $('#diva-wrapper').diva({
@@ -232,17 +230,17 @@ Additionally, if you have no need for a specific plugin for all instances of Div
 
 **The CSS**
 
-If you are using `diva.css`, the rules that are used for the included plugins are clearly demarcated with comments, so it suffices the remove the lines from `/* Begin [plugin name] plugin */` to the `/* End [plugin name] plugin */`. The minified file, `diva.min.css`, does not contain any comments, but it should still be easy to see which rules are used for which plugin; if not, refer to `diva.css`.
+If you are using `diva.css`, the rules that are used for the included plugins are clearly demarcated with comments, so it suffices the remove the lines from `/* Begin [PLUGIN_NAME] plugin */` to the `/* End [PLUGIN_NAME] plugin */`. The minified file, `diva.min.css`, does not contain any comments, but it should still be easy to see which rules are used for which plugin; if not, refer to `diva.css`.
 
-If you're compiling the CSS from the LESS files, delete the `[pluginname].less` file from `source/css/plugins/` and remove the import line in `source/css/imports.less`.
+If you're compiling the CSS from the LESS files, delete the `[PLUGIN_NAME].less` file from `source/css/plugins/` and remove the import line in `source/css/imports.less`.
 
 **The Javascript**
 
-If you're using the minified version, it's recommended that you re-minify from the source files rather than modifying `diva.min.js` directly. Simply exclude the relevant `source/js/plugins/pluginname.js` file from the compilation command, or, if you're using `gulp develop:compile`, just delete the Javascript file for the plugin.
+If you're using the minified version, it's recommended that you re-minify from the source files rather than modifying `diva.min.js` directly. Simply exclude the relevant plugin registrations and imports in the `source/js/register-builtin-plugins.js` file.
 
 **Images**
 
-The plugin icon should be found in `build/img/plugins/pluginname.png`, which can be safely deleted if you wish to remove that plugin. If the plugin comes with other images, they will be found under the `build/img/plugins/pluginname/` directory. The default plugins don't make use of any other images.
+The plugin icon should be found in `source/img/plugins/pluginname.png`, which can be safely deleted if you wish to remove that plugin. If the plugin comes with other images, they will be found under the `source/img/plugins/` directory. The default plugins don't make use of any other images.
 
 # Tutorial: Writing your own plugin
 
@@ -269,17 +267,17 @@ Optional attributes are:
 * `titleText`: The mouseover text for the plugin icon above each page, like this:
 
   ![Mouseover text screenshot](img/download-plugin.png "Also this")
-* `init`: a function executed near the beginning of the initialisation process, usually before the first AJAX request has completed. The Diva settings object is passed to this function automatically.
+* `init`: a function executed near the beginning of the initialisation process, usually before the first AJAX request has completed. The Diva settings object and diva instance are both passed to this function automatically.
 
 <a name="plugins-events"></a>
 You may wish to subscribe a function to the [`ObjectDidLoad`](https://github.com/DDMAL/diva.js/wiki/Events-System#objectdidload) event to run after the AJAX request to the URL specified in [`objectData`](https://github.com/DDMAL/diva.js/wiki/Settings#objectdata) has completed.
 
-The [`ViewerDidTerminate`](https://github.com/DDMAL/diva.js/wiki/Events-System#viewerdidterminate) event is triggered when the Diva instance's [destroy() method](https://github.com/DDMAL/diva.js/wiki/Public-Methods#destroy) is called. Every plugin should have a method subscribed to `ViewerDidTerminate` that cleans up any data or DOM elements introduced by the plugin.
+The `ViewerWillTerminate` event is triggered when the Diva instance's [destroy() method](https://github.com/DDMAL/diva.js/wiki/Public-Methods#destroy) is called. Every plugin should have a method subscribed to `ViewerWillTerminate` that cleans up any data or DOM elements introduced by the plugin.
 
-Now, to register the plugin with diva, we must add it to the `window.divaPlugins` array. This can be done using `window.divaPlugins.push()`. If we have a very simple plugin that does not require local variables, we could add the object directly, using object literal syntax:
+Now, to register the plugin with diva, we must pass the plugin object as an argument to `diva.registerPlugin`.  If we have a very simple plugin that does not require local variables, we could add the object directly, using object literal syntax:
 
 ```js
-window.divaPlugins.push({
+diva.registerPlugin({
     pluginName: 'info',
     handleClick: function(event) {
         // Get the page div and figure out the page's filename
@@ -297,7 +295,7 @@ window.divaPlugins.push({
 Now, although using the object literal syntax worked for the above case, it doesn't work for more complex scenarios where we might want to create a local variable in one function, say the `init` function, and use it in the `handleClick` function. For instance, if we wanted to send an AJAX request to a data server to GET data about this document, then use that data every time `handleClick` is called, we could do it like this:
 
 ```js
-window.divaPlugins.push((function () {
+diva.registerPlugin((function () {
     var documentData;
     var dataURL = "http://www.example.com/divadata.php";
 
@@ -373,8 +371,6 @@ Then we would simply need to compile the LESS (`lessc source/css/imports.less > 
 
 ## The images
 
-Save the page tool icon (the one that appears above each page) as `build/img/plugins/info.png`. It is suggested that the icon be approximately 20 by 20 pixels with a predominantly dark grey background (the default plugin icons use #424242).
+Save the page tool icon (the one that appears above each page) as `source/img/plugins/info.png`. It is suggested that the icon be approximately 20 by 20 pixels with a predominantly dark grey background (the default plugin icons use #424242). In order to minify the build size, the images are included in the CSS through `data-URI`s. To do so in LESS, use the data-uri() function to generate such links when building the source. In this case, the icon should be included in the CSS with `background: data-uri('../img/plugins/info.png');`.
 
 Here's an example of an info icon (feel free to use it for any purpose): ![Example info icon](img/info-icon.png)
-
-If other images are needed for this plugin, they should be placed in a directory called `info/` under `build/img/plugins`.
