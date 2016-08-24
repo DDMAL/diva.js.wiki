@@ -2,7 +2,7 @@ This brief guide is meant as a supplement to the main wiki documentation and the
 
 ## Code structure
 
-The main source file is located at `source/js/diva.js`. Utility libraries are located in `utils.js` and plugin source files in `plugins`.
+The main source file is located at `source/js/diva.js`. Utility libraries are located in the `source/js/utils/` folder and plugin source files in `source/js/plugins/`. The main object containing the state of the Diva viewer is located in `source/js/viewer-core.js`.
 
 ### The main source file
 
