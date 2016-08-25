@@ -1,3 +1,7 @@
+> ** Note: The documentation on this page is almost entirely legacy. It was last updated for Diva 4.1.0 **
+
+> Starting in Diva 5.0, private functions have been spread across multiple files and objects. In addition, a lot of those methods have been changed or removed in the great refactoring that happened between version 4 and 5.
+
 These functions are all local to the `Diva` function (which behaves like a
 class that can be instantiated). In other words, although they can be accessed
 _within_ the main diva.js code (within the outer `Diva` function), they cannot
