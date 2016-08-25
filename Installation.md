@@ -25,8 +25,8 @@ Read on below if you plan to use IIPImage. Otherwise, follow the installation in
 
 ## Setting up IIPImage
 
----
 ### Support for the older JSON format for Diva is being deprecated in the next release. We recommend migrating to [IIIF](https://iiif.io).
+---
 
 The packages you'll need to set up Diva.js with IIPImage are as follows:
 
