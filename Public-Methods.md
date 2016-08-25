@@ -162,13 +162,13 @@ Same as `getAliasForPageIndex` but uses the current page index automatically.
 **Returns:** An alias for the current page index
 
 ### getCurrentPageDimensionsAtCurrentZoomLevel
-Get the dimensions of the current page at the current zoom level
+Get the dimensions of the current page at the current zoom level. Note that this works in any view, including grid view.
 
 **Parameters:** none
 **Returns:** An object of format `{ width: w, height: h }`.
 
 ### getCurrentPageFilename
-Get the filename of the current page.
+Get the filename of the current page. If the manifest is a IIIF manifest, the URL of the image for that page is returned.
 
 **Parameters:** none
 **Returns:** A string containing the current page's filename.
@@ -180,6 +180,7 @@ Get the page index of the current (visible) page (with indexing starting at 0).
 **Returns:** An integer representing the current page number, 0-indexed.
 
 ### getCurrentPageNumber
+_**DEPRECATED:** Use `getCurrentPageIndex()` instead_
 Get the page number of the current page (indexed starting at 1).
 
 **Parameters:** none
@@ -292,7 +293,7 @@ Get the page index corresponding to a given set of page x/y values
 * int pageY - pageY value of (x, y) point to check
 
 **Returns:**
-* False if a diva-page element does not exist at the point (x, y)
+* -1 if a diva-page element does not exist at the point (x, y)
 * Page index (0-based) of diva-page element that exists at the point (x, y)
 
 ### getPageIndicesForAlias
@@ -314,7 +315,7 @@ Get the distance between the top-left corner of diva-inner and the top-left corn
 **Returns:** An object with two parameters (top, left) representing the offset. Similar to jQuery's `$(selector).offset()`.
 
 ### getSettings
-Gets on object representing the current values of each setting for this instance of the document viewer. For documentation on these settings, see [[Settings]].
+Gets on object representing the current values of each setting for this instance of the document viewer. For documentation on these settings, see [[Settings]]. Note that this object is read-only
 
 **Parameters:** none
 **Returns:** An object representing all settings of the document viewer instance.
@@ -384,6 +385,7 @@ Jumps to a page based on its filename.
 **Returns:** True if successful, false if the filename represents an invalid page.
 
 ### gotoPageByNumber
+_**DEPRECATED:** Use `gotoPageByIndex(pageIndex)` instead_
 Go to a particular page by its page number (1-indexed).
 
 **Parameters:**
@@ -420,7 +422,7 @@ Uses the `isVerticallyInViewport()` and `isHorizontallyInViewport` private funct
 
 **Parameters:**
 
-* int pageNumber - The page number the element is on (1-indexed).
+* int pageIndex - The page index the element is on (0-indexed).
 * int leftOffset - The x-offset of an element.
 * int topOffset - The y-offset of an element.
 * int width - The width of an element.
