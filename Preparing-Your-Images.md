@@ -1,3 +1,6 @@
+### Support for the older JSON format for Diva is being deprecated in the next release. We recommend migrating to [IIIF](https://iiif.io).
+---
+
 To prepare images for use with Diva, we have written `process.py`, a Python image processing script that streamlines the image conversion and scaling process. You can use it to convert images into JPEG2000 or Pyramid TIFF formats for use with IIP Image Server. The script is located at `build/processing/process.py`.
 
 ### Dependencies
