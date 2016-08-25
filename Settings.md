@@ -15,6 +15,12 @@ $('#diva-wrapper').diva({
 });
 ```
 
+To access settings from anywhere in the code:
+
+```javascript
+var settings = $('#diva-wrapper').data('data').getSettings();
+```
+
 Required settings:
 * [`objectData`](#objectdata)
 
@@ -34,17 +40,20 @@ Find the full list of such settings below.
 * [enableFilename](#enablefilename)
 * [enableFullscreen](#enablefullscreen)
 * [enableGotoPage](#enablegotopage)
+* [enableGotoSuggestions](#enablegotosuggestions)
 * [enableGridIcon](#enablegridicon)
 * [enableGridControls](#enablegridcontrols)
 * [enableKeyScroll](#enablekeyscroll)
-* [enableSpaceScroll](#enablespacescroll)
 * [enableLinkIcon](#enablelinkicon)
+* [enableNonPagedVisibilityIcon](#enablenonpagedvisibilityicon)
 * [enableSpaceScroll](#enablespacescroll)
 * [enableToolbar](#enabletoolbar)
 * [enableZoomControls](#enablezoomcontrols)
+* [fillParentHeight](#fillparentheight)
 * [fixedPadding](#fixedpadding)
 * [fixedHeightGrid](#fixedheightgrid)
 * [goDirectlyTo](#godirectlyto)
+* [hashParamSuffix](#hashparamsuffix)
 * [iipServerURL](#iipserverurl)
 * [inFullscreen](#infullscreen)
 * [inBookLayout](#inbooklayout)
@@ -54,9 +63,12 @@ Find the full list of such settings below.
 * [maxZoomLevel](#maxzoomlevel)
 * [minPagesPerRow](#minpagesperrow)
 * [minZoomLevel](#minzoomlevel)
+* [onGotoSubmit](#ongotosubmit)
+* [pageAliases](#pagealiases)
+* [pageAliasFunction](#pagealiasfunction)
 * [pageLoadTimeout](#pageloadtimeout)
 * [pagesPerRow](#pagesperrow)
-* [rowLoadTimeout](#rowloadtimeout)
+* [showNonPagedPages](#shownonpagedpages)
 * [throbberTimeout](#throbbertimeout)
 * [tileHeight](#tileheight)
 * [tileWidth](#tilewidth)
@@ -95,11 +107,12 @@ By default, users viewing the document from a touch device (e.g. an iPad) are un
 
 *   **Required:** Yes
 *   **Default value:** none
-*   **Comment (in the code):** URL to the JSON file that provides the object dimension data
+*   **Comment (in the code):** URL to the JSON file that provides the object dimension data or to the IIIF manifest.
 
 The address to the script serving up the JSON data. Note that this URL must be on the same domain (including subdomain and port) as the frontend. If the document viewer is located on a different server than the JSON file, the webserver serving the JSON should be configured for CORS. See more about this issue in our [[setup documentation|Installation#a-note-about-cross-site-requests]].
 
 `objectData` can be specified as either a relative or absolute path. There is ordinarily no need to include the domain name and port as they will be the same as the domain name and port of the document viewer page.
+Finally, `objectData` can be a JSON object. This is useful for performance improvements when you have multiple Diva viewers on the same page rendering the same document.
 
 [[See here|Development notes#data-received-through-ajax-request]] for more information about the JSON request.
 
@@ -108,7 +121,7 @@ Format:
 ```javascript
 $('#diva-wrapper').diva({
     // ...
-    objectData: '/diva.js/try/demo/beromunster.json',
+    objectData: '/diva.js/try/demo/beromunster-iiif.json',
     // ...
 });
 ```
@@ -195,6 +208,12 @@ Controls the presence of the link icon, in the top right corner. If set to false
 
 If set to true, the user can scroll down through the document by pressing the space key anywhere on the page. Set to false initially to prevent interference with search bars or input boxes.
 
+### enableNonPagedVisibilityIcon
+
+*   **Required:** No
+*   **Default value:** true
+*   **Comment (in the code):** Controls the visibility of the icon to toggle the visibility of non-paged pages. (Automatically hidden if no 'non-paged' pages)
+
 ### enableToolbar
 
 *   **Required:** No
@@ -210,6 +229,14 @@ When set to true, shows the toolbar.
 *   **Comment (in the code):** Specify controls for zooming in and out. Possible values: 'buttons' (+/-), 'slider'. Any other value disables the controls.
 
 Sets the type of (or deactivates) the zoom control in document view. Can be set to 'buttons' to display plus and minus buttons, 'slider' to display a zoom slider, or 'none' to not display any zoom control. If set to 'none', then the user can still zoom in and out, but can only do it through double-clicking (or pinch-zooming on a touch device).
+
+### fillParentHeight
+
+*   **Required:** No
+*   **Default value:** true
+*   **Comment (in the code):** Use a flexbox layout to allow Diva to fill its parent's height
+
+When set to true, Diva will use a flexbox layout to fill its parent's height. For wider browser support, it might be useful to disable this by setting this to `false`.
 
 ### fixedPadding
 
@@ -243,9 +270,17 @@ The alternative for this document would be to set it to true, resulting in the f
 
 This determines the first page that is shown when loading the document viewer. It is zero-indexed, so to load page number 10 (as seen in the page number label on Diva), set this to 9. Overridden by the `p` or `i` [[hash parameters|Public Methods#geturlhash]] (see [`settings.enableFilename`](#enablefilename)).
 
+### hashParamSuffix
+
+*   **Required:** No
+*   **Default value:** ''
+*   **Comment (in the code):** Used when there are multiple document viewers on a page
+
+Allows customization of the hash params used to generate a custom URL to recreate the current view. Useful when a single page application deletes and re-instantiates multiple Diva viewers.
+
 ### iipServerURL
 
-*   **Required:** Yes
+*   **Required:** Yes (For IIP manifests)
 *   **Default value:** 0
 *   **Comment (in the code):** The URL to the IIPImage installation, including the `?FIF=`
 
@@ -336,6 +371,36 @@ Controls the minimum number of pages per row to display in grid view. Should be 
 
 Controls the minimum zoom level in document view. This must be greater than or equal to 0 and less than [`settings.maxZoomLevel`](#maxzoomlevel) (or equal to it, if you wish to disable zooming entirely).
 
+### onGotoSubmit
+
+*   **Required:** No
+*   **Default value:** null (uses the function `gotoPageByLabel`)
+*   **Comment (in the code):** When set to a function that takes a string and returns a page index, this will override the default behaviour of the 'go to page' form submission
+
+Used to override the default behaviour of the 'go to page' form in the toolbar. Might be good to use in conjunction with the setting `enableGotoSuggestions`.
+
+### pageAliases
+
+*   **Required:** No
+*   **Default value:** {}
+*   **Comment (in the code):** An object mapping specific page indices to aliases (has priority over `pageAliasFunction`)
+
+Page aliases can be defined through this setting and the `pageAliasFunction` setting. The page aliases are shown in the toolbar instead of the page number, and can be used in public methods such as `gotoPageByAliasedNumber`.
+Specify page aliases in the following format:
+
+```javascript
+{0: 'i', 1: 'ii', 2: 'iii'}
+```
+It is not necessary to provide a mapping for all the pages in the document. If a page index does not match a mapping in this setting **and** the `pageAliasFunction` returns `false` when passed this page index, then the page number (1-indexed) is returned.
+
+### pageAliasFunction
+
+*   **Required:** No
+*   **Default value:** function(pageIndex) { return false; }
+*   **Comment (in the code):**  A function mapping page indices to an alias. If false is returned, default page number is displayed
+
+This function should accept a page index, and return a page alias (a string). If this method returns false, the default page number will be displayed in the toolbar and used as an alias. More info in the above setting `pageAliases`.
+
 ### pageLoadTimeout
 
 *   **Required:** No
@@ -354,13 +419,11 @@ A longer timeout results in fewer pages unnecessarily loaded, but can result in 
 
 The default number of pages to display per row in grid view. The width of each page in grid view is equal to the width of the document viewer's outer panel divided by `pagesPerRow`.
 
-### rowLoadTimeout
+### showNonPagedPages
 
 *   **Required:** No
-*   **Default value:** 50
-*   **Comment (in the code):** Number of milliseconds to wait before loading a row
-
-Similar to [`settings.pageLoadTimeout`](#pageloadtimeout), but for each row in grid view.
+*   **Default value:** false
+*   **Comment (in the code):** Whether pages tagged as 'non-paged' (in IIIF manifests only) should be visible after initial load
 
 ### throbberTimeout
 
@@ -434,92 +497,40 @@ The initial zoom level. If the zoom controls have been enabled, then this is the
 > ** Note: The documentation below this point is currently a work in progress. **
 
 # Other Settings
-These are members of the `settings` object that can't be changed when initialising a viewer. They can, however, be changed from within a plugin.
+These are members of the `settings` object that can't be changed when initialising a viewer. They can, however, be accessed from within a plugin.
 
-* [allTilesLoaded](#alltilesloaded)
-* [averageHeights](#averageheights)
-* [averageWidths](#averagewidths)
 * [currentPageIndex](#currentpageindex)
-* [divaIsFullWindow](#divaisfullwindow)
-* [doubleClickZoom](#doubleclickzoom)
-* [firstPageLoaded](#firstpageloaded)
-* [firstRowLoaded](#firstrowloaded)
-* [gridPageWidth](#gridpagewidth)
-* [hashParamSuffix](#hashparamsuffix)
 * [horizontalOffset](#horizontaloffset)
 * [horizontalPadding](#horizontalpadding)
 * [ID](#id)
-* [innerObject](#innerobject)
-* [itemTitle](#itemtitle)
-* [lastPageLoaded](#lastpageloaded)
-* [lastRowLoaded](#lastrowloaded)
-* [loaded](#loaded)
-* [maxWidths](#maxwidths)
-* [maxHeights](#maxheights)
-* [maxRatio](#maxratio)
-* [minHeight](#minheight)
-* [minRatio](#minratio)
-* [minWidth](#minwidth)
-* [mobileWebkit](#mobilewebkit)
-* [numPages](#numpages)
-* [numRows](#numrows)
-* [oldPagesPerRow](#oldpagesperrow)
-* [oldZoomLevel](#oldzoomlevel)
-* [orientationChange](#orientationchange)
-* [outerObject](#outerobject)
-* [pages](#pages)
-* [pageLeftOffsets](#pageleftoffsets)
-* [pageTopOffsets](#pagetopoffsets)
-* [pageTimeouts](#pagetimeouts)
-* [pageTools](#pagetools)
-* [panelHeight](#panelheight)
-* [panelWidth](#panelwidth)
-* [plugins](#plugins)
-* [previousLeftScroll](#previousleftscroll)
-* [previousTopScroll](#previoustopscroll)
-* [realMaxZoom](#realmaxzoom)
-* [resizeTimer](#resizetimer)
-* [rowHeight](#rowheight)
-* [scaleWait](#scalewait)
-* [scrollbarWidth](#scrollbarwidth)
-* [selector](#selector)
-* [singleClick](#singleclick)
-* [singleTap](#singletap)
 * [initialKeyScroll](#initialkeyscroll)
 * [initialSpaceScroll](#initialspacescroll)
+* [innerElement](#innerelement)
+* [innerObject](#innerobject)
+* [isActiveDiva](#isactivediva)
+* [isIIIF](#isiiif)
 * [isScrollable](#isscrollable)
+* [isZooming](#iszooming)
+* [loaded](#loaded)
+* [lastRowLoaded](#lastrowloaded)
+* [loaded](#loaded)
+* [manifest](#manifest)
+* [mobileWebkit](#mobilewebkit)
+* [numPages](#numpages)
+* [oldZoomLevel](#oldzoomlevel)
+* [outerElement](#outerelement)
+* [outerObject](#outerobject)
+* [pendingManifestRequest](#pendingmanifestrequest)
+* [plugins](#plugins)
+* [resizeTimer](#resizetimer)
+* [scrollbarWidth](#scrollbarwidth)
+* [selector](#selector)
 * [throbberTimeoutID](#throbbertimeoutid)
 * [toolbar](#toolbar)
-* [totalHeights](#totalheights)
-* [totalHeight](#totalheight)
-* [totalWidths](#totalwidths)
-* [totalWidth](#totalwidth)
-* [verticallyOriented](#verticallyoriented)
 * [verticalOffset](#verticaloffset)
 * [verticalPadding](#verticalpadding)
+* [viewport](#viewport)
 
-### allTilesLoaded
-
-*   **Initial value:** []
-*   **Comment (in the code):** A boolean for each page, indicating if all tiles have been loaded
-
-Used in [`loadPage`](#loadpage) for determining whether or not a page needs more tiles loaded.
-
-### averageHeights
-
-*   **Initial value:** []
-*   **Comment (in the code):** The average page height for each zoom level
-
-Used for calculating the vertical padding (stored in [`settings.verticalPadding`](#verticalpadding) if adaptive padding is enabled (i.e., if [`settings.adaptivePadding`](#adaptivepadding) is greater than 0). The vertical padding at a particular zoom level is then the product of the average height of each page at that zoom level and the adaptive padding.
-
-If adaptive padding is disabled, this setting is not used.
-
-### averageWidths
-
-*   **Initial value:** []
-*   **Comment (in the code):** The average page width for each zoom level
-
-Used for calculating the horizontal padding (stored in [`settings.horizontalPadding`](#horizontalpadding) if adaptive padding is enabled. See [`settings.averageHeights`](#averageheights).
 
 ### currentPageIndex
 
@@ -527,50 +538,6 @@ Used for calculating the horizontal padding (stored in [`settings.horizontalPadd
 *   **Comment (in the code):** The current page in the viewport (center-most page)
 
 This is used to store the number (with 0-based indexing) of the page considered the "current" page, so that it can be displayed to the user. If more than one page is visible at a given time, then the current page is determined according to the scroll direction; see [`setCurrentPage()`] for more information.
-
-### divaIsFullWindow
-
-*   **Initial value:** false
-*   **Comment (in the code):** Set to true when the parent of diva-wrapper is the body tag. Used for resizing.
-
-When [`enableAutoWidth`](#enableautowidth) or [`enableAutoHeight`](#enableautoheight) is enabled, this setting determines whether the automatic sizing is based off of the window or of the parent element. It is automatically set to true if there are no elements other than Diva's parent element in the DOM at load time.
-
-### doubleClickZoom
-
-*   **Initial value:** false
-*   **Comment (in the code):** Flag to determine whether handleZoom was called from a double-click
-
-Set in [`handleDocumentDoubleClick`](#handledocumentdoubleclick). Used by `handleZoom()` to determine whether it should zoom in centered to certain coordinates on the page (if set to true), or whether the zoom should use the center of the viewport (when false).
-
-### firstPageLoaded
-
-*   **Initial value:** -1
-*   **Comment (in the code):** The ID of the first page loaded (value set later)
-
-Used by `attemptPageShow()` and `attemptPageHide()` to determine the next page to load.
-
-### firstRowLoaded
-
-*   **Initial value:** -1
-*   **Comment (in the code):** The index of the first row loaded
-
-See [`firstPageLoaded`](#firstpageloaded), but applicable to grid view (called by `attemptRowShow()` and `attemptRowHide()`).
-
-### gridPageWidth
-
-*   **Initial value:** 0
-*   **Comment (in the code):** Holds the max width of each row in grid view. Calculated in `loadGrid()`
-
-Stores the page width of pages to be loaded in grid view.
-
-### hashParamSuffix
-
-*   **Initial value:** ''
-*   **Comment (in the code):** Used when there are multiple document viewers on a page
-
-If there is only one document viewer on the page, this will be empty, and you can set the [[hash parameters|Public Methods#geturlhash]] for the document viewer in the standard way (e.g. with `#z=2&f=true`). However, if there is more than one document viewer, then it becomes necessary to use a suffix for each parameter for all but the first document viewer. In this case, the first diva.js instance created will have no suffix; the second will have a suffix of '2', and the third will have a suffix of '3', etc. To target only the second document viewer, you can set the hash parameters using, e.g., `#z2=2&f2=true`.
-
-The generated link for each document viewer takes this into account, so there is no need to worry about this when using the [[`getCurrentURL`|Public Methods#getcurrenturl]] or [[`getURLHash`|Public Methods#geturlhash]] public methods (or the link icon).
 
 ### horizontalOffset
 
@@ -601,35 +568,47 @@ This is to ensure that all the elements have unique IDs (as is required for the 
 
 See also [`settings.selector`](#selector).
 
+### initialKeyScroll
+
+*   **Initial value:** false
+*   **Comment (in the code):** Holds the initial state of enableKeyScroll
+
+### initialSpaceScroll
+
+*   **Initial value:** false
+*   **Comment (in the code):** Holds the initial state of enableSpaceScroll
+
+### innerElement
+
+*   **Initial value:** null
+*   **Comment (in the code):** The native .diva-outer DOM object
+
 ### innerObject
 
-*   **Initial value:** ''
+*   **Initial value:** {}
 *   **Comment (in the code):** $(settings.ID + 'inner'), for selecting the .diva-inner element
 
 Used with jQuery: `settings.innerObject`.
 
-### itemTitle
+### isActiveDiva
 
-*   **Initial value:** ''
-*   **Comment (in the code):** The title of the document
+*   **Initial value:** true
+*   **Comment (in the code):** In the case that multiple diva panes exist on the same page, this should have events funneled to it.
 
-The title is determined from the name of the directory containing the images, with all dashes and underscores converted to spaces and title-case applied. For example, `some-folder` and `some_folder` would both become "Some Folder".
+### isIIIF
 
-If [`settings.enableAutoTitle`](#enableautotitle) is enabled, then this title is shown on the page within a div with class `.diva-title`. To prevent it from showing up, simply set `settings.enableAutoTitle` to false.
+*   **Initial value:** false
+*   **Comment (in the code):** Specifies whether objectData is in Diva native or IIIF Manifest format
 
-### lastPageLoaded
+### isScrollable
 
-*   **Initial value:** -1
-*   **Comment (in the code):** The ID of the last page loaded (value set later)
+*   **Initial value:** false
+*   **Comment (in the code):** Used in enable/disableScrollable public methods
 
-See [`firstPageLoaded`](#firstpageloaded).
+### isZooming
 
-### lastRowLoaded
-
-*   **Initial value:** -1
-*   **Comment (in the code):** The index of the last row loaded
-
-See [`firstPageLoaded`](#firstpageloaded), but applicable to grid view (called by `attemptRowShow()` and `attemptRowHide()`).
+*   **Initial value:** false
+*   **Comment (in the code):** Flag to keep track of whether zooming is still in progress, for handleZoom
 
 ### loaded
 
@@ -637,48 +616,6 @@ See [`firstPageLoaded`](#firstpageloaded), but applicable to grid view (called b
 *   **Comment (in the code):** A flag for when everything is loaded and ready to go.
 
 True once all initial viewer loading and setup is complete. Used by the [[`checkLoaded()`|Private functions#checkloaded]] function to prevent public functions from being called when there is not yet any corresponding data to return.
-
-### maxWidths
-
-*   **Initial value:** []
-*   **Comment (in the code):** The width of the widest page for each zoom level
-
-Used for determining the width of the `.diva-inner` element when the viewer is in [horizontal orientation](#verticallyoriented). At lower zoom levels, the widest page is usually less wide than the document viewer itself, in which case the width of the `.diva-inner` element will just be set to the width of the document viewer. Otherwise, the width of the widest page (plus the horizontal padding on either side, if any) will be the width of the inner element.
-
-### maxHeights
-
-*   **Initial value:** []
-*   **Comment (in the code):** The height of the tallest page for each zoom level
-
-Used for determining the height of the `.diva-inner` element when the viewer is in [vertical orientation](#verticallyoriented). At lower zoom levels, the tallest page is usually less tall than the document viewer itself, in which case the height of the `.diva-inner` element will just be set to the height of the document viewer. Otherwise, the height of the tallest page (plus the vertical padding above and below, if any) will be the height of the inner element.
-
-### maxRatio
-
-*   **Initial value:** 0
-*   **Comment (in the code):** The max height/width ratio (for grid view)
-
-This ratio is used only when [`settings.fixedHeightGrid`](#fixedheightgrid) is set to false; i.e., when all the pages are supposed to have the same width. In this case, the row height is calculated using this ratio (to accommodate the tallest page for a fixed page width).
-
-### minHeight
-
-*   **Initial value:** 0
-*   **Comment (in the code):** Minimum height of the .diva-outer element, as defined in the CSS
-
-If the `.diva-outer` element has a `min-height` attribute (as defined in the stylesheet, or programmatically using Javascript prior to the instantiation of the document viewer) then `settings.minHeight` will be set to that. The height of the document viewer cannot be made any smaller than this when the window is resized.
-
-### minRatio
-
-*   **Initial value:** 0
-*   **Comment (in the code):** The minimum height/width ratio for a page
-
-This ratio is used only when [`settings.fixedHeightGrid`](#fixedheightgrid) is set to true; i.e., when all the pages are supposed to have the same height in grid view. In this case, the row height is calculated using this ratio (to accommodate the widest page for a fixed page height).
-
-### minWidth
-
-*   **Initial value:** 0
-*   **Comment (in the code):** Minimum width of the .diva-outer element, as defined in the CSS
-
-If the `.diva-outer` element has a `min-width` attribute (as defined in the stylesheet, or programmatically using Javascript prior to the instantiation of the document viewer) then `settings.minWidth` will be set to that. The width of the document viewer cannot be made any smaller than this when the window is resized.
 
 ### mobileWebkit
 
@@ -694,29 +631,15 @@ This setting is determined by checking if `window.orientation` is defined. If so
 
 Taken from the generated JSON [`objectData`](#objectdata). The total number of pages in the document.
 
-### numRows
-
-*   **Initial value:** 0
-*   **Comment (in the code):** Number of rows
-
-Calculated in loadGrid. Equal to `settings.numPages / settings.pagesPerRow`.
-
-### oldPagesPerRow
-
-*   **Initial value:** 0
-*   **Comment (in the code):** Holds the previous number of pages per row after it is changed
-
 ### oldZoomLevel
 
 *   **Initial value:** -1
 *   **Comment (in the code):** Holds the previous zoom level after zooming in or out
 
-### orientationChange
+### outerElement
 
-*   **Initial value:** false
-*   **Comment (in the code):** For handling device orientation changes for touch devices
-
-Used in `adjustMobileWebkitDims()` to resize the window upon orientation change.
+*   **Initial value:** ''
+*   **Comment (in the code):** The native .diva-outer DOM object
 
 ### outerObject
 
@@ -724,59 +647,6 @@ Used in `adjustMobileWebkitDims()` to resize the window upon orientation change.
 *   **Comment (in the code):** $(settings.ID + 'outer'), for selecting the .diva-outer element
 
 Used with jQuery: `settings.outerObject`.
-
-### pages
-
-*   **Initial value:** []
-*   **Comment (in the code):** An array containing the data for all the pages
-
-The format of this array is identical to the format of the `pgs` array returned in [the `objectData` JSON response](#objectdata). The data for each page is stored in an object, and all the zoom-level-specific data is stored under the `d` key, with one object per zoom level. The `getPageData()` function is a shortcut for looking up an attribute in the `d` object of a given page at the current zoom level.
-
-The format is given below (only the first page is shown, and only the data for the first two zoom levels):
-
-```javascript
-[
-    {
-        "d": [
-            {
-                "c": 1,
-                "r": 2,
-                "h": 300,
-                "w": 200
-            },
-            {
-                "c": 2,
-                "r": 3,
-                "h": 600,
-                "w": 400
-            }
-        ],
-        "m": 5,
-        "f": "1.tif"
-    }
-]
-```
-
-### pageLeftOffsets
-
-*   **Initial value:** []
-*   **Comment (in the code):** Offset from the left side of the pane to the edge of the page
-
-Used for positioning pages (and tiles) in `loadPage()`, and for checking if a tile is horizontally in the viewport (`isTileVisible()`). Used to determine scroll amount in jumping to a page or zooming and for creating page elements in [horizontal orientation](#verticallyoriented). Consists of an array of `n` elements, where `n` is the number of pages in the document; each element is the width to the left of the corresponding page.
-
-### pageTopOffsets
-
-*   **Initial value:** []
-*   **Comment (in the code):** The height above each page at the current zoom level
-
-Used when determining the amount to scroll when jumping to a page or changing the zoom level when in document view in [vertical orientation](#verticallyoriented). Also used to determine the top offset when creating a page div (as they are absolutely-positioned). Consists of an array of `n` elements, where `n` is the number of pages in the document; each element is the height above the corresponding page.
-
-### pageTimeouts
-
-*   **Initial value:** []
-*   **Comment (in the code):** Stack to hold the loadPage timeouts
-
-This is useful because there may be more than one page load timeout (set using `setTimeout`) at any given time, and all these timeout IDs need to be stored so that they can be cleared if it becomes necessary to stop loading a page (for instance, if the zoom level changes).
 
 ### pageTools
 
@@ -793,25 +663,15 @@ For example, if exactly one plugin (called `info`) were enabled, then `settings.
 
 The above would be appended to each page div, immediately before the first tile div.
 
-### panelHeight
+### parentObject
 
-*   **Initial value:** 0
-*   **Comment (in the code):** Height of the document viewer pane
+*   **Initial value:** $(element)
+*   **Comment (in the code):** JQuery object referencing the parent element
 
-What exactly constitutes the "document viewer pane" is illustrated in the diagram below:
+### pendingManifestRequest
 
-![Screenshot](img/document-viewer-pane.png)
-
-In fullscreen mode, this is the entire screen, minus the vertical scrollbar on the right.
-
-The height and width of this pane are stored as a means of determining whether or not certain pages should be loaded. Pages outside the area delimited by `panelHeight` and `panelWidth` are not loaded until they are scrolled into view.
-
-### panelWidth
-
-*   **Initial value:** 0
-*   **Comment (in the code):** Width of the document viewer pane
-
-See [`settings.panelHeight`](#panelheight).
+*   **Initial value:** null
+*   **Comment (in the code):**  Reference to the xhr request retrieving the manifest. Used to cancel the request on destroy()
 
 ### plugins
 
@@ -820,47 +680,12 @@ See [`settings.panelHeight`](#panelheight).
 
 This array of objects holds all initialized plugins. Diva uses it to run plugins' `init` methods on the initial load, and to bind click event handlers to plugin buttons from a given plugin's `handleClick` function.
 
-### previousLeftScroll
-
-*   **Initial value:** 0
-*   **Comment (in the code):** Used to determine horizontal scroll direction
-
-Within `scrollFunction`, stores the horizontal scroll and is compared against the current scroll to determine whether the user is scrolling left or right, in order to eventually determine which pages/tiles should be loaded.
-
-### previousTopScroll
-
-*   **Initial value:** 0
-*   **Comment (in the code):** Used to determine vertical scroll direction
-
-Within `scrollFunction`, stores the vertical scroll and is compared against the current scroll to determine whether the user is scrolling up or down, in order to eventually determine which pages/tiles should be loaded.
-
-### realMaxZoom
-
-*   **Initial value:** -1
-*   **Comment (in the code):** To hold the true max zoom level of the document (needed for calculations)
-
-This is assigned the value of `max_zoom` as contained in the [`objectData`](#objectdata) JSON file. This is necessary in cases where [`settings.maxZoomLevel`](#maxzoomlevel) is set to something less than the true maximum zoom level of the document. In that case, the user should be limited to the maximum zoom level specified by the site administrator, but the true maximum zoom level of the document is still needed for calculating the zoom level to pass to IIPImage for each individual image.
-
 ### resizeTimer
 
 *   **Initial value:** -1
 *   **Comment (in the code):** Holds the ID of the timeout used when resizing the window (for clearing)
 
 Used for holding the timeout set before loading when the user resizes the window (resize timeout is set in `handleEvents()`).
-
-### rowHeight
-
-*   **Initial value:** 0
-*   **Comment (in the code):** Holds the max height of each row in grid view. Calculated in loadGrid()
-
-Used to determine the height of pages in grid view.
-
-### scaleWait
-
-*   **Initial value:** false
-*   **Comment (in the code):** For preventing double-zoom on touch devices (iPad, etc)
-
-Ensures that loading due to a scale event completes before another scale event is called.
 
 ### scrollbarWidth
 
@@ -878,39 +703,6 @@ For example, to select an element with ID `1-diva-foo`, and given that there is 
 
 See [`settings.ID`](#id).
 
-### singleClick
-
-*   **Initial value:** false
-*   **Comment (in the code):** Used for catching ctrl + double-click events in Firefox in Mac OS
-
-This is a workaround to get control + double-click events to work in Firefox on Macs. More information about the issue can be found in the issue tracker: [Ctrl + zooming doesn't work in Firefox on Mac](https://github.com/DDMAL/diva.js/issues/19).
-
-### singleTap
-
-*   **Initial value:** false
-*   **Comment (in the code):** Used for caching double-tap events in mobile browsers
-
-Used in `handleEvents()` in a timeout to determine whether a tap is the second in a quick succession of taps (for double-tap zooming).
-
-### initialKeyScroll:
-
-*   **Initial value:** false
-*   **Comment (in the code):** Holds the initial state of enableKeyScroll
-
-Used in `enableScrollable()` and `disableScrollable()` to ensure the `enableKeyScroll` setting is persistent.
-
-### initialSpaceScroll
-
-*   **Initial value:** false
-*   **Comment (in the code):** Holds the initial state of enableSpaceScroll
-
-Used in `enableScrollable()` and `disableScrollable()` to ensure the `enableSpaceScroll` setting is persistent.
-
-### isScrollable
-
-*   **Initial value:** true
-*   **Comment (in the code):** Used in enable/disableScrollable public methods
-
 ### throbberTimeoutID
 
 *   **Initial value:** -1
@@ -925,41 +717,6 @@ Used to clear the timeout (with `clearTimeout()`) if the request completes befor
 
 Holds functions for updating the toolbar display (see `createToolbar()`).
 
-### totalHeights
-
-*   **Initial value:** []
-*   **Comment (in the code):** The total height of all pages (stacked together) for each zoom level
-
-This is set to the value returned as `t_hei` in the [`objectData`](#objectdata) JSON response, so it does not include vertical padding.
-
-### totalHeight
-
-*   **Initial value:** 0
-*   **Comment (in the code):** The total height for the current zoom level (including padding)
-
-The value from the appropriate zoom level from [`totalHeights`](#totalheights).
-
-### totalWidths
-
-*   **Initial value:** []
-*   **Comment (in the code):** The total width of all pages (stacked together) for each zoom level
-
-This is set to the value returned as `t_hei` in the JSON response from the divaserve script, so it does not include vertical padding.
-
-### totalWidth
-
-*   **Initial value:** 0
-*   **Comment (in the code):** The total width for the current zoom level (including padding)
-
-The value from the appropriate zoom level from [`totalWidths`](#totalwidths).
-
-### verticallyOriented
-
-*   **Initial value:** 0
-*   **Comment (in the code):** Determines vertical vs. horizontal orientation
-
-When set to true, the viewer will be initialized with pages layed out vertically, i.e. the user scrolls down to view the next page. When false, pages are layed out horizontally from left to right, such that the user scrolls to the right to view the next page.
-
 ### verticalOffset
 
 *   **Initial value:** 0
@@ -973,3 +730,8 @@ See [`settings.horizontalOffset`](#horizontaloffset).
 *   **Comment (in the code):** Either the fixed padding or adaptive padding
 
 See [`settings.fixedPadding`](#fixedpadding) and [`settings.adaptivePadding`](#adaptivepadding) for details on how this is calculated.
+
+### viewport
+
+*   **Initial value:** null
+*   **Comment (in the code):** Object caching the viewport dimensions
