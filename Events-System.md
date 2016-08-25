@@ -51,7 +51,7 @@ Finally, it is possible to call `unsubscribeAll` without any handler:
 
 Calling `unsubscribeAll` without any ID argument removes all subscribers from all events on the webpage. Supplying it with an `instanceID` string that represents a particular Diva instance will unsubscribe all events within the scope of that instance. Instead of an ID, `'global'` may be supplied, which unsubscribes all events not subscribed to a particular instance.
 
-(For more detailed code documentation, [see Diva's Events system in `utils.js` on line 668.](https://github.com/DDMAL/diva.js/blob/v4.0.0/source/js/utils.js#L660))
+(For more detailed code documentation, [see Diva's Events system in `utils/events.js`](https://github.com/DDMAL/diva.js/blob/v5.0.0/source/js/utils/events.js))
 
 ## Core Events ##
 These are the Events that Diva publishes so far. The arguments in brackets are passed to subscribed functions.<br />Subscribe to these in your plugin, and/or fork `diva.js/develop` and add more!
@@ -61,6 +61,9 @@ Fires when Document or Book views have finished loading. Passes the page index a
 
 #### ViewerDidLoad [settings]
 Fires when the document viewer has finished loading. Passes the entire settings object to subscribed functions. Note that the settings object is also available from the diva instance by calling `$('#diva-wrapper').diva.getSettings();`.
+
+#### ManifestDidLoad [manifest]
+Fires when the IIIF manifest has been retrieved. Passes the manifest in JSON format to subscribed functions. Note that this event only fires when a IIIF manifest has loaded. Any other type of manifest does not trigger this event.
 
 #### PageWillLoad [pageIndex, filename, pageSelector]
 Fires when Diva starts preparing the next page to load.
@@ -107,8 +110,11 @@ Fires when the "Go to Page" box has been used. Passes the index of the requested
 #### PanelSizeDidChange
 Is up to the user to fire when the panel width/height changes on something that is not a full-window resize. Will automatically call [[updatePanelSize|Private-Functions#updatepanelsize]] to update internal variables.
 
+#### ViewerWillTerminate [settings]
+Fires at the start of the 'destroy' process after the [`destroy()`](https://github.com/DDMAL/diva.js/wiki/Public-Methods#destroy) method is called on a Diva instance. Passes the settings object to subscribers. Should be used to clean up and remove any data associated with the Diva instance.
+
 #### ViewerDidTerminate [settings]
-Fires when the [`destroy()`](https://github.com/DDMAL/diva.js/wiki/Public-Methods#destroy) method is called on a Diva instance. Passes the settings object to subscribers. Should be used to clean up and remove any data associated with the Diva instance.
+Fires at the very end of the 'destroy' process after  the [`destroy()`](https://github.com/DDMAL/diva.js/wiki/Public-Methods#destroy) method is called on a Diva instance. Passes the settings object to subscribers.
 
 ### plugins/highlight.js
 #### HighlightCompleted
