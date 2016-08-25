@@ -71,6 +71,7 @@ See below for a complete list of public methods.
 * [setZoomLevel](#setzoomlevel)
 * [showNonPagedPages](#shownonpagedpages)
 * [toggleFullscreenMode](#togglefullscreenmode)
+* [toggleGridView](#togglegridview)
 * [toggleNonPagedPagesVisibility](#togglenonpagedpagesvisibility)
 * [toggleOrientation](#toggleorientation)
 * [translateFromMaxZoomLevel](#translatefrommaxzoomlevel)
@@ -147,6 +148,18 @@ Enter grid view if currently not in grid view. Returns false if in grid view ini
 
 **Parameters:** none
 **Returns:** none
+
+### getAliasForPageIndex
+Returns the first of these three that resolves to boolean true (Else the function will return false): -Explicit alias as defined in pageAliases -Result of pageAliasFunction -originalPageIndex + 1 (to simulate the original mapping)
+
+**Parameters:** A page index
+**Returns:** An alias for that page index
+
+### getCurrentAliasedPageIndex
+Same as `getAliasForPageIndex` but uses the current page index automatically.
+
+**Parameters:** none
+**Returns:** An alias for the current page index
 
 ### getCurrentPageDimensionsAtCurrentZoomLevel
 Get the dimensions of the current page at the current zoom level
@@ -236,14 +249,12 @@ Gets the total number of pages in the document.
 **Parameters:** none
 **Returns:** False if the document view has not completed loading, otherwise an integer representing the number of pages.
 
-### getPageDimensionsAtCurrentGridLevel
-Get the dimensions of a specific page at the current amount of pages per row
+### getPageDimensionsAtCurrentZoomLevel
+Same as `getPageDimensionsAtZoomLevel` but automatically uses the current zoom level.
 
 **Parameters:**
 
 * int pageIndex
-
-**Returns:** An object of format `{ width: w, height: h }`.
 
 ### getPageDimensionsAtZoomLevel
 Gets the dimensions of a given page index at a given zoom level. If you want the dimensions for the current page, see [`getCurrentPageDimensionsAtCurrentZoomLevel`](#getcurrentpagedimensionsatcurrentzoomlevel). If the zoom level given is higher than maximum, returns the page dimensions at the maximum zoom level.
@@ -264,8 +275,16 @@ Get the page index (0-indexed) corresponding to a given filename.
 
 **Returns:** -1 if page index does not exist, otherwise an integer representing a page index.
 
+### getPageIndexForAlias
+Get the page index (0-indexed) corresponding to a given alias.
+
+**Parameters:**
+
+* string alias - The alias of the page whose index is to be retrieved.
+
+**Returns:** false if page alias does not exist, otherwise an integer representing a page index.
+
 ### getPageIndexForPageXYValues
-_Only available in develop branch as of 10/31/2014._
 Get the page index corresponding to a given set of page x/y values
 
 **Parameters:**
@@ -275,6 +294,15 @@ Get the page index corresponding to a given set of page x/y values
 **Returns:**
 * False if a diva-page element does not exist at the point (x, y)
 * Page index (0-based) of diva-page element that exists at the point (x, y)
+
+### getPageIndicesForAlias
+Get an array of page indices corresponding to a given alias. Useful in the case that multiple pages have the same alias.
+
+**Parameters:**
+
+* string alias - The alias of the page whose index is to be retrieved.
+
+**Returns:** empty array if page alias does not exist, otherwise an array of integers representing the page indices.
 
 ### getPageOffset
 Get the distance between the top-left corner of diva-inner and the top-left corner of the queried page.
@@ -330,6 +358,12 @@ Gets the current zoom level.
 **Parameters:** none
 **Returns:** An int representing the current zoom level.
 
+### gotoPageByAliasedNumber
+Jumps to the first page matching the given alias.
+
+**Parameters:** A page alias
+**Returns:** true if successful, false otherwise
+
 ### gotoPageByIndex
 Jumps to a particular page (0-indexed).
 
@@ -358,19 +392,11 @@ Go to a particular page by its page number (1-indexed).
 
 **Returns:** True if the page number is valid, false otherwise.
 
-### inViewport
+### hideNonPagedPages
+(For IIIF manifests only) If the manifest contains pages tagged as 'non-paged' in the 'viewing-hints', they will be hidden.
 
-Uses the `isVerticallyInViewport()` and `isHorizontallyInViewport` private functions, but the offset parameters are relative to a given page. Checks if any part of something (e.g. a highlight box on a particular page) is visible (i.e. its top, left, middle, right, or bottom falls within the current viewport).
-
-**Parameters:**
-
-* int pageNumber - The page number the element is on (1-indexed).
-* int leftOffset - The x-offset of an element.
-* int topOffset - The y-offset of an element.
-* int width - The width of an element.
-* int height - The height of an element.
-
-**Returns:** True if the entirety of the element is visible, false otherwise.
+**Parameters:** None
+**Returns:** None
 
 ### isPageInViewport
 
@@ -387,6 +413,20 @@ Checks whether the viewer is fully loaded and ready to use.
 
 **Parameters:** none
 **Returns:** True if the viewer has completed loading, false otherwise.
+
+### isRegionInViewport
+
+Uses the `isVerticallyInViewport()` and `isHorizontallyInViewport` private functions, but the offset parameters are relative to a given page. Checks if any part of something (e.g. a highlight box on a particular page) is visible (i.e. its top, left, middle, right, or bottom falls within the current viewport).
+
+**Parameters:**
+
+* int pageNumber - The page number the element is on (1-indexed).
+* int leftOffset - The x-offset of an element.
+* int topOffset - The y-offset of an element.
+* int width - The width of an element.
+* int height - The height of an element.
+
+**Returns:** True if the entirety of the element is visible, false otherwise.
 
 ### isVerticallyOriented
 
@@ -425,6 +465,12 @@ Set the zoom level of the document viewer.
 
 **Returns:** False if the zoom level is invalid, true otherwise.
 
+### showNonPagedPages
+(For IIIF manifests only) If the manifest contains pages tagged as 'non-paged' in the 'viewing-hints', they will be shown.
+
+**Parameters:** None
+**Returns:** None
+
 ### toggleFullscreenMode
 
 Toggles the viewer into and out of Fullscreen mode.
@@ -434,6 +480,12 @@ Toggles the viewer into and out of Fullscreen mode.
 
 ### toggleGridView
 Toggles the viewer into and out of Grid view.
+
+**Parameters:** none
+**Returns:** none
+
+### toggleNonPagedPagesVisibility
+Toggles the visibility of pages tagged as 'non-paged' in IIIF manifests.
 
 **Parameters:** none
 **Returns:** none
