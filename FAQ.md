@@ -21,4 +21,4 @@ We welcome contributions! If you want to hack away at Diva, the easiest way to d
 
 What browsers and platforms are supported?
 ------------------------------------------
-Diva.js has been tested on Chrome, Safari, Opera, and Firefox on Mac OS X. It has also been tested on Ubuntu 10.10, Windows 8, Android 4.2, and iPad. It does _not_ currently work on any version of Internet Explorer. This is something we are working on.
+Diva.js has been tested on Chrome, Safari, Opera, and Firefox on Mac OS X. It has also been tested on Ubuntu 10.10, Windows 8, Android 4.2, Internet Explorer 9+ and iPad.
