@@ -31,7 +31,26 @@ To enable or disable a given plugin, add `settings.enable[PLUGIN_NAME]: true` wh
     });
 </script>
 ```
-
+### Enabling Plugins in Diva 6
+Starting from Diva version 6, plugins are enabled in the following way in the `index.html` file:  
+First, start by declaring the path
+```
+<script src="build/plugins/download.js"></script>
+<script src="build/plugins/manipulation.js"></script>
+<script src="build/plugins/pixel.js"></script>
+```
+Then, add each plugin when instantiating Diva
+```
+<script>
+    document.addEventListener('DOMContentLoaded', function ()
+    {
+        var diva = new Diva('diva-wrapper', {
+            objectData: "https://images.simssa.ca/iiif/manuscripts/cdn-hsmu-m2149l4/manifest.json",
+            plugins: [Diva.DownloadPlugin, Diva.ManipulationPlugin, Diva.PixelPlugin]
+        });
+    }, false)
+</script>
+```
 # Plugins
 
 ## Configuring the download plugin
