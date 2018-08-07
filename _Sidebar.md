@@ -1,7 +1,6 @@
 * [[Home]]
 * Getting Started
     * [[Installation]]
-        * [[Preparing Your Images]]
     * [[Integrating Diva]]
 * [[How to use Diva.js|Usage Instructions]]
   * [[Using the Plugins]]
