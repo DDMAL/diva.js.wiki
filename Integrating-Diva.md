@@ -5,7 +5,7 @@ Generally, CSS **classes** control the base styles of all Diva instances at once
 
 ## Panel size adjustments
 
-If your web application makes any changes to the size of the document viewer pane separate from window resize events, fire the [[`PanelSizeDidChange` event|Events-System#panelsizedidchange]] to tell Diva about the change so that it can render properly. For more information about events, see the [[Events System]] page.
+If your web application makes any changes to the size of the document viewer pane separate from window resize events, fire the [[PanelSizeDidChange event|Events-System#panelsizedidchange]] to tell Diva about the change so that it can render properly. For more information about events, see the [[Events System]] page.
 
 ## Settings
 Here is a selection of settings that you may wish to change in order to fully integrate Diva with your website.
@@ -52,4 +52,4 @@ By default, the Diva viewer will fill its parent height. It achieves this by usi
 The easiest way to integrate Diva into your website is to add CSS styles after importing the existing Diva.js stylesheet (`build/css/diva.min.css`). If you would like to control the default styles, you may either edit the `build/css/diva.css` file, or [edit and build from the LESS source](#build-process) if you need more power and control.
 
 #### Build process
-The CSS for the document viewer is compiled from a [LESS](http://lesscss.org/) stylesheet, enabling nesting of styles and other features. If you wish to edit the LESS source, edit the stylesheets in `source/css`, then compile `imports.less` to `build/css/diva.css`. You can easily build the LESS styles and copy them to the `build` directory by running `gulp develop:styles` from the project root.
+The CSS for the document viewer is compiled from a [SASS](https://sass-lang.com/) stylesheet, enabling nesting of styles and other features. If you wish to edit the SASS source, edit the stylesheets in `source/css`, then compile `diva.scss` to `build/diva.css`. You can easily build the SASS styles and copy them to the `build` directory by running `npm run build:production` from the project root.
