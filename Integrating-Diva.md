@@ -1,7 +1,7 @@
 Here you will find information about how to integrate Diva into existing websites.
 # Layout
-## A note about Diva's CSS
-Generally, CSS **classes** control the base styles of all Diva instances at once, while **IDs** control different styles for each instance. If you look at the HTML in your browser's inspector, you'll notice that classes look like `.diva-outer`, while IDs look like `#diva-1-outer`. The ID prefix allows you to control the styles of each Diva instance separately if you have multiple instances on the same page.
+## A note about Diva IDs and selectors
+Generally, element **classes** control the base styles of all Diva instances at once, while element **IDs** control different styles for each instance. If you look at the HTML in your browser's inspector, you'll notice that classes look like `.diva-outer`, while IDs look like `#diva-1-outer`. The ID prefix allows you to control the styles of each Diva instance separately if you have multiple instances on the same page.
 
 ## Panel size adjustments
 
@@ -47,6 +47,3 @@ When set to true, pressing the spacebar scrolls the document viewer rather than 
 *   Default value: `true`
 
 By default, the Diva viewer will fill its parent height. It achieves this by using a flexbox layout, which might break the layout of your website in very particular cases or cause display issues in older browsers. It can thus be disabled by setting `fillParentHeight` to `false`, in which case the viewer will, by default, have a height of 700px. This can easily be changed by changing the CSS for the `.diva-outer` element.
-
-## CSS
-Diva uses SCSS as the source for its styles. The SCSS files are compiled to CSS automatically when running the Webpack dev server, or running either develop or production builds. If you wish to customize the core Diva styles you can edit the SCSS files and build a new version of the Diva CSS.
