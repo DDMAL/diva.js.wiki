@@ -49,7 +49,4 @@ When set to true, pressing the spacebar scrolls the document viewer rather than 
 By default, the Diva viewer will fill its parent height. It achieves this by using a flexbox layout, which might break the layout of your website in very particular cases or cause display issues in older browsers. It can thus be disabled by setting `fillParentHeight` to `false`, in which case the viewer will, by default, have a height of 700px. This can easily be changed by changing the CSS for the `.diva-outer` element.
 
 ## CSS
-The easiest way to integrate Diva into your website is to add CSS styles after importing the existing Diva.js stylesheet (`build/css/diva.min.css`). If you would like to control the default styles, you may either edit the `build/css/diva.css` file, or [edit and build from the LESS source](#build-process) if you need more power and control.
-
-#### Build process
-The CSS for the document viewer is compiled from a [SASS](https://sass-lang.com/) stylesheet, enabling nesting of styles and other features. If you wish to edit the SASS source, edit the stylesheets in `source/css`, then compile `diva.scss` to `build/diva.css`. You can easily build the SASS styles and copy them to the `build` directory by running `npm run build:production` from the project root.
+The easiest way to integrate Diva into your website is to add CSS styles after importing the existing Diva.js stylesheet (`build/css/diva.min.css`). If you would like to control the default styles, you may either edit the `build/css/diva.css` file, or [edit and build from the SCSS source](#build-process) if you need more control over your styles. The SCSS files are built automatically when running the Webpack dev server, or running either develop or production builds.
