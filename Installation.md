@@ -23,7 +23,7 @@ In order to use your own images with IIIF and Diva, you'll need two components: 
 
 ## Configuring the Diva.js viewer
 
-First, [download the release package](http://ddmal.github.io/diva.js/download/) or install using npm (`npm install diva.js`) or Bower (`bower install diva.js`).
+First, [download the release package](http://ddmal.github.io/diva.js/download/) or install using npm (`npm install diva.js`).
 
 Or, you may skip downloading and include [`diva.js` and `diva.css` from CDNJS](https://cdnjs.com/libraries/diva.js/), replacing the local paths in the example configuration below with the paths on CDNJS.
 
