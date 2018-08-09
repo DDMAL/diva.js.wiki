@@ -39,7 +39,7 @@ The important elements in the head of your document are as follows. Using IIIF, 
     <script>
     document.addEventListener('DOMContentLoaded', function ()
         {
-            diva = new Diva('diva-wrapper', {
+            let diva = new Diva('diva-wrapper', {
                 objectData: "url/to/manifest.json"
             });
         }, false)
