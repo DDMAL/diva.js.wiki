@@ -23,10 +23,7 @@ Go to a page with a document viewer serving up a specific document. For example,
     * To adjust the number of pages that display in each row, press the +/- buttons. Plus (+) increases the number of pages per row, making each page smaller. Minus (-) decreases the number of pages per row, making them larger.
     * To leave grid view, either click the icon again or double-click on a specific page you would like to view.
 
-* To obtain a link to the current page that you are viewing (including your exact position, zoom level, and fullscreen state), click the link icon in the top right of your screen **(D)**.
-  * Clicking on the text field will select the link. You can then copy and paste it to share with others.
-
-See [[Using the Plugins]] for instructions on how to use the Canvas and Download plugins (represented by the slider and download buttons above each page, if enabled in a particular instance of Diva.js.)
+See [[Using the Plugins]] for instructions on how to use the Manipulation, Download, and Metadata plugins (represented by the slider and download buttons above each page, if enabled in a particular instance of Diva.js.)
 
 ## Touch Devices
 
