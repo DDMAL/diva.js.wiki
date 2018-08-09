@@ -17,7 +17,7 @@ Setup and Installation
 ----------------------
 There are two main components to a Diva.js install:
 
-*   **[A IIIF Manifest](https://iiif.io/)** that will be displayed. 
+*   **[A IIIF-compatible image server](http://iiif.io/apps-demos/#image-servers)** to host the [IIIF](http://iiif.io/) manifests to be displayed. 
 *   The Diva.js viewer itself. Diva is embedded in your web page and displays the images.
 
 **Note**: Work on the wiki is still in progress!
