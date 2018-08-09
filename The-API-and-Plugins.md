@@ -10,9 +10,9 @@
 <li><a href="#disabling-a-plugin">Disabling a plugin</a></li>
 <li><a href="#tutorial-writing-your-own-plugin">Tutorial: Writing your own plugin</a></li>
 <ol>
-    <li><a href="#the-javascript">The Javascript</a></li>
-    <li><a href="#the-css">The CSS</a></li>
-    <li><a href="#the-images">The images</a></li>
+    <li><a href="#constructor">The Constructor</a></li>
+    <li><a href="#methods">The Methods</a></li>
+    <li><a href="#setup">The Setup</a></li>
 </ol>
 </ol>
 </td></tr></table>
@@ -180,3 +180,5 @@ The plugin can now be instantiated by including it as a Diva plugin:
 
 ### That's it!
 Depending on what type of plugin your tool is, you will now see the icon either on top of every page or in the toolbar, and clicking it will trigger the `handleClick()` method, which will be where the functionality of your plugin takes place.
+
+For a full example of a page tool plugin, see the [Download Plugin](https://github.com/DDMAL/diva.js/blob/develop/source/js/plugins/download.js). For a toolbar plugin, see the [Metadata Plugin](https://github.com/DDMAL/diva.js/blob/develop/source/js/plugins/metadata.js).
