@@ -2,7 +2,7 @@
 
 [[img/usage-buttons.jpg]]
 
-Go to a page with a document viewer serving up a specific document. For example, try [this demo instance](http://ddmal.github.io/diva.js/try/single.html).
+Go to a page with a document viewer serving up a specific document. For example, try [this demo instance](http://ddmal.github.io/diva.js/try/single.html). **WILL EVENTUALLY BE CHANGED**
 
 * To browse through the pages, simply scroll up or down, using the scrollbar or the scroll wheel on your mouse. 
     * You can also use the arrow or page up and page down keys. The 'Home' key jumps to the first page of the document, while 'End' jumps to the last page.
