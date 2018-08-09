@@ -11,58 +11,32 @@ This page contains information and notes on how some of the internal functions o
 
 ## Tools
 
-Starting with Diva.js 4.0, we're using [gulp](https://github.com/gulpjs/gulp) as our build system. See [[Installation#building-from-source]] for the commands available for common development tasks.
-Diva 5.0 brings with it [Webpack](https://webpack.github.io/) which is used on top of gulp to generate an AMD and CommonJS compatible object, as well as making the 'diva' object accessible as a global variable.
+Diva 5.0 brings with it [Webpack](https://webpack.github.io/) which is used to generate an AMD and CommonJS compatible object, as well as making the 'Diva' object accessible as a global variable.
+
+**As of Diva 6, we are no longer using gulp as our build system**. See [[Installation#building-from-source]] for the commands available for common development tasks, which run with `npm` scripts and Webpack.
+
 
 ## Debugging setup
 
-Also starting with 4.0, we've included source maps so that when the compiled Javascript (via [UglifyJS](https://github.com/mishoo/UglifyJS)) and CSS (via [LESS](http://lesscss.org/)) are loaded into a browser with debugging capabilities, the original source is displayed in the elements panel and console.
-
-Sometimes, it is still necessary to work with the original source (i.e. when one wishes to evaluate functions by their full name in the console when paused on a breakpoint.) Since the build process compiles several source files into `diva.min.js`, you'll need to include more than just `diva.js` in your `<head>`.
-
-In order to do this, you may wish to create a new HTML file based off of [`demo/diva/single.html`](https://github.com/DDMAL/diva.js/blob/develop/demo/diva/single.html). To include the full sources, the head of your HTML file should look like this:
-
-```html
-<head>
-    <meta charset="utf-8" />
-    <title>Diva.js Demo Page</title>
-    <link rel="stylesheet" href="/css/diva.css" />
-    <!--[if IE]>
-    <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
-    <script src="/js/diva.js"></script>
-</head>
-```
-Critically, we've replaced `diva.min.js` with `diva.js`. For CSS debugging, we've replaced `diva.min.css` with `diva.css`.
-
-Once you have the source files included as above, you can run `gulp develop` and a webserver that auto-reloads the minified code upon changes will be started at `http://localhost:9001`.
-
-Now, since the unminified source is included, errors and `console.log` statements will print out with the correct line numbers in the console, and you can click on the line number to explore the source code or set breakpoints using the debugging tools.
+We've included source maps so that when the compiled Javascript and CSS are loaded into a browser with debugging capabilities, the original source is displayed in the elements panel and console.
 
 ## Container IDs
 
-In order to allow more than one document viewer on a single page, we use the `$.generateId` plugin (included in `diva.js`) to generate a prefix for the IDs of the elements of the document viewer. The first document viewer instantiated on the page will have an ID prefix of `diva-1`, the second `diva-2`, and so on.
+In order to allow more than one document viewer on a single page, we generate different prefixes for the IDs of the elements of each document viewer instance. The first document viewer instantiated on the page will have an ID prefix of `diva-1`, the second `diva-2`, and so on.
 
-To target all instances of a specific type of element using CSS, you can use `$=` (i.e., ends with). For example, to make the text within all title elements grey, you could do something like this:
+To target all instances of a specific type of element using CSS, you can target elements using their classes. For example, to make the text within all title elements grey, you could do something like this:
 
 ```css
-div[id$=diva-title] {
+.diva-title {
     color: #CCC;
 }
 ```
 
-A better alternative, however, would be to use target elements using their classes. In the example above, the class name would be `.diva-title`.
-
 ## Data received through AJAX request
 
-The following data is returned through each AJAX request for [[`objectData`|Settings#objectdata]] (or shimmed from a IIIF manifest if you are using IIIF):
+The following data is returned through each AJAX request for the [[objectData|Settings#objectdata]] IIIF manifest:
 
-*    `item_title`: The title of the document, as derived from the image directory name. The title is derived by substituting spaces for hyphens and then applying title case. For example,
-```
-this-is-an-image-directory-name
-```
-would result in a title of `This Is An Image Directory Name`.
+*    `item_title`: The title of the document, as given by the `label` key. 
 
 *    `dims`: An array holding information related to the dimensions of the document. Contains the following information:
     *    `a_hei`: The average height of all the images. This is used for calculating the vertical padding if [[`settings.adaptivePadding`|Settings#adaptivepadding]] is enabled.
