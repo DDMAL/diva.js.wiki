@@ -22,6 +22,15 @@ To enable a given plugin, add `plugins: []` as a setting when instantiating Diva
 Additionally, site administrators can create custom plugins. More information
 on that is available [here](https://github.com/DDMAL/diva.js/wiki/The-API-and-Plugins#tutorial-writing-your-own-plugin).
 
+## The Download plugin
+
+[[img/download-icon.png]]
+
+This plugin allows you to download an image for the page, at the current zoom
+level, in JPEG format. Click on the icon and a new tab or window will be
+opened to a page containing only the image. To download it to your computer,
+right-click the image and save it.
+
 ## The Manipulation plugin
 
 [[img/manipulation-icon.png]]
@@ -36,15 +45,6 @@ slider, the larger image will be updated immediately.
 You can see a screenshot of this feature in action below.
 
 [[img/manipulation-demo.png]]
-
-## The Download plugin
-
-[[img/download-icon.png]]
-
-This plugin allows you to download an image for the page, at the current zoom
-level, in JPEG format. Click on the icon and a new tab or window will be
-opened to a page containing only the image. To download it to your computer,
-right-click the image and save it.
 
 ## The IIIF Metadata plugin
 
