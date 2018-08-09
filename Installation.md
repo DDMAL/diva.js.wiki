@@ -57,6 +57,18 @@ The `body` element should contain a block-level element, generally a `div`, with
 </body>
 ```
 
+### The JavaScript
+If you wish to include the Diva viewer component into your own JavaScript app, this can be done easily by just importing Diva beforehand.
+```javascript
+import Diva from './path/to/source/diva.js';
+
+let diva = new Diva('diva-wrapper', {
+    objectData: "url/to/manifest.json"
+    // possible settings
+});
+```
+There are a large number of settings that can be enabled/disabled for any Diva instance. See [[Settings]] for a comprehensive list.
+
 If you load up the HTML document, you should see Diva loaded with your images! If not, try opening your browser's Javascript console to display any errors.
 
 At this point, you have completed the basic installation process. If you're having trouble, [open an issue](https://github.com/DDMAL/diva.js/issues). To see the other options that can be set in the `script` tag, see the [[Settings]] page and the wiki sidebar. Such options include adjusting formatting, adding custom actions to hook into viewer events, changing the location of the toolbar to fit within your existing website or application, and more.
