@@ -6,14 +6,18 @@ These icons are for the download, manipulation, and metadata plugins respectivel
 
 Note that one or both may be disabled for a particular document viewer, or could be configured with different settings. Instructions on configuring the default plugins is available [here](https://github.com/DDMAL/diva.js/wiki/The-API-and-Plugins#existing-plugins). 
 
-To enable a given plugin, add `plugins: []` as a setting when instantiating Diva in your HTML, and add the given plugin (such as `Diva.DownloadPlugin`) to this list. For example:
+To enable a given plugin, first include that plugin's source file in the HTML:
+```html
+<script src='build/plugins/download.js'></script>
+```
+Then, add `plugins: []` as a setting when instantiating Diva in your HTML, and add the given plugin (such as `Diva.DownloadPlugin`) to this list:
 ```html
 <script type="text/javascript">
     document.addEventListener('DOMContentLoaded', function ()
     {
         diva = new Diva('diva-wrapper', {
             objectData: "url/to/manifest.json",
-            plugins: [Diva.DownloadPlugin, Diva.ManipulationPlugin, Diva.MetadataPlugin]
+            plugins: [Diva.DownloadPlugin]
         });
     }, false)
 </script>
