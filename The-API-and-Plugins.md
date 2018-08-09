@@ -60,135 +60,123 @@ To temporarily disable a plugin for testing or because you have no need of that 
 
 # Tutorial: Writing your own plugin
 
+As of Diva 6, a plugin can either be instantiated as a **page tool** or as a **toolbar tool**. Determine which of these two your plugin would fit best as - does it integrate with each individual page, or rather with the entire Diva instance? 
 
+Plugins should be created as ES6 classes.
 
-For this tutorial, we will write a simple "info" plugin. This plugin is left as a tutorial instead of being included in the codebase because it's highly dependent on what is being served, etc. (depends on the needs of the user).
+### Constructor
+Plugin constructors should take one argument called `core`, which is an instance of a ViewerCore object. 
 
-## The Javascript
+Page tool plugins must have an attribute called `pageToolsIcon`, while toolbar icons must have an attribute called `toolbarIcon`. These will define the icon that is displayed by the viewer, and should be set to the return value of the `createIcon()` method (see below). Additionally, toolbar plugins must have the `toolbarSide` attribute, a string which can be either 'left' or 'right'. This indicates which side of the toolbar the plugin will be rendered at.
+```javascript
+constructor (core) {
+    this.core = core;
 
-First, we create a file named `info.js` under `source/js/plugins`. At the top of the file, we add a multi-line comment giving a brief description of the plugin:
+    // page tool
+    this.pageToolsIcon = this.createIcon();
 
-```js
-/*
-Custom info plugin for diva.js
-Opens a window with more information about the page.
-*/
+    // toolbar tool
+    this.toolbarIcon = this.createIcon();
+    this.toolbarSide = 'right';
+}
 ```
 
-The plugin object we're about to create must contain, at a minimum, the following attributes:
+### Methods
+Plugins should have a minimum of two methods, the `handleClick()` method and the `createIcon()` method.
 
-* `pluginName`: the name of the plugin
-* `handleClick`: a function executed whenever the plugin icon above each page is clicked. Within this function, `$(this)` can be used to refer to the icon that was clicked, and `$(this).parent().parent()` to refer to the page div (the one with class `page` which contains all the tile images). Takes in the event object and the (current) settings object as arguments
-
-Optional attributes are:
-
-* `titleText`: The mouseover text for the plugin icon above each page, like this:
-
-  ![Mouseover text screenshot](img/download-plugin.png "Also this")
-* `init`: a function executed near the beginning of the initialisation process, usually before the first AJAX request has completed. The Diva settings object and diva instance are both passed to this function automatically.
-
-<a name="plugins-events"></a>
-You may wish to subscribe a function to the [`ObjectDidLoad`](https://github.com/DDMAL/diva.js/wiki/Events-System#objectdidload) event to run after the AJAX request to the URL specified in [`objectData`](https://github.com/DDMAL/diva.js/wiki/Settings#objectdata) has completed.
-
-The `ViewerWillTerminate` event is triggered when the Diva instance's [destroy() method](https://github.com/DDMAL/diva.js/wiki/Public-Methods#destroy) is called. Every plugin should have a method subscribed to `ViewerWillTerminate` that cleans up any data or DOM elements introduced by the plugin.
-
-Now, to register the plugin with diva, we must pass the plugin object as an argument to `diva.registerPlugin`.  If we have a very simple plugin that does not require local variables, we could add the object directly, using object literal syntax:
-
-```js
-diva.registerPlugin({
-    pluginName: 'info',
-    handleClick: function(event) {
-        // Get the page div and figure out the page's filename
-        var pageDiv = $(this).parent().parent();
-        var filename = $(pageDiv).attr('data-filename');
-
-        // Show an alert box containing the filename
-        alert("This page's filename is: " + filename);
+#### handleClick(event, settings, publicInstance, pageIndex) - Page Tool Plugin
+This method will determine the behaviour of the plugin when the plugin icon is clicked. It takes in as arguments:
+- `event`: The click event
+- `settings`: The ViewerCore settings
+  - eg. `settings.objectData`, `settings.inGrid`
+- `publicInstance`: The Diva instance
+- `pageIndex`: The page index at which this plugin was called
+ 
+Here is an example from the Download plugin:
+```javascript
+handleClick (event, settings, publicInstance, pageIndex)
+    {
+        let width = publicInstance.getPageDimensions(pageIndex).width;
+        let url = publicInstance.getPageImageURL(pageIndex, { width: width });
+        window.open(url);
     }
-});
 ```
 
-(Note the lack of semicolon after the `handleClick` attribute. This is because extra semicolons can cause problems in Internet Explorer. Also, using `data('filename')` instead of `attr('data-filename')` would also have worked, but the former attempts to convert the string to a Javascript value, which didn't seem necessary in this case.)
+#### handleClick() - Toolbar Plugin
+For toolbar plugins, the `handleClick()` method should take in no arguments. It is sufficient to interact with the `this.core` attribute.
 
-Now, although using the object literal syntax worked for the above case, it doesn't work for more complex scenarios where we might want to create a local variable in one function, say the `init` function, and use it in the `handleClick` function. For instance, if we wanted to send an AJAX request to a data server to GET data about this document, then use that data every time `handleClick` is called, we could do it like this:
+#### createIcon()
+This method creates the div that represents the icon, and should be implemented using SVG. It must return the div, and should be assigned to either `pageToolsIcon` or `toolbarIcon` (as shown in the constructor above).
 
-```js
-diva.registerPlugin((function () {
-    var documentData;
-    var dataURL = "http://www.example.com/divadata.php";
+Here is an example from the Download plugin:
+```javascript
+createIcon ()
+    {
+        /*
+        * See img/download.svg for the standalone source code for this.
+        * */
 
-    return {
-        pluginName: 'info',
-        init: function(settings) {
-            // Send off an AJAX request to retrieve data for this document
-            $.ajax({
-                url: dataURL,
-                data: {
-                    d: settings.imageDir
-                },
-                success: function(data) {
-                    documentData = data;
-                }
-            });
+        const pageToolsIcon = document.createElement('div');
+        pageToolsIcon.classList.add('diva-download-icon');
 
-            // Create an empty but visible div to use as the info pane
-            // We don't need to use settings.ID as we only need one info pane per page
-            $('body').prepend('<div id="diva-info-pane"><h2>Info pane</h2><div id="diva-info-content"></div></div>');
-        },
-        handleClick: function(event, settings) {
-            // Get the page div and figure out the page's filename
-            var pageDiv = $(this).parent().parent();
-            var filename = $(pageDiv).attr('data-filename');
+        let root = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        root.setAttribute("x", "0px");
+        root.setAttribute("y", "0px");
+        root.setAttribute("viewBox", "0 0 25 25");
+        root.id = `${this.core.settings.selector}download-icon`;
 
-            // Look up the relevant data and display it in the info pane
-            // (Assuming `pageData` holds the HTML that is meant to be displayed)
-            var pageData = documentData[filename];
-            $('#diva-info-content').html(pageData);
-        }
-    };
-})());
+        let g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.id = `${this.core.settings.selector}download-icon-glyph`;
+        g.setAttribute("transform", "matrix(1, 0, 0, 1, -11.5, -11.5)");
+        g.setAttribute("class", "diva-pagetool-icon");
+
+        let path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", "M36.25,24c0,6.755-5.495,12.25-12.25,12.25S11.75,30.755,11.75,24S17.245,11.75,24,11.75S36.25,17.245,36.25,24z M33,24c0-4.963-4.037-9-9-9s-9,4.037-9,9s4.037,9,9,9S33,28.963,33,24z M29.823,23.414l-5.647,7.428c-0.118,0.152-0.311,0.117-0.428-0.035L18.1,23.433C17.982,23.28,18.043,23,18.235,23H21v-4.469c0-0.275,0.225-0.5,0.5-0.5h5c0.275,0,0.5,0.225,0.5,0.5V23h2.688C29.879,23,29.941,23.263,29.823,23.414z");
+
+        g.appendChild(path);
+        root.appendChild(g);
+
+        pageToolsIcon.appendChild(root);
+
+        return pageToolsIcon;
+    }
 ```
 
-An anonymous function was used in this case, with a function that returns the plugin object defined and called immediately afterwards. This allows the local variable `documentData` to be truly local, as Javascript uses function scope for local variables.
-
-### To enable your plugin
-When the Diva instance is initialized, Diva only loads plugins for which there is a corresponding `enable[PluginName]` setting. To load your new plugin, you should include this setting. For example, if we wish to use the download plugin, our [Diva initialization block](https://github.com/DDMAL/diva.js/wiki/Installation#the-html-file) should contain `enableDownload: true` in the options section.
-
-## The CSS
-
-We'll continue with the last example involving the `#diva-info-pane` div. Let's say we want a small window on the bottom right of the screen to be visible. First, we would create a LESS file called `info.less` under `source/css/plugins/`, with the following content:
-
-```css
-/* Begin info plugin */
-.info-icon {
-    .plugin-icon("info");
+### Setup
+The following must be added at the end of every plugin (outside the class).
+```javascript
+export default class MyPlugin 
+{
+    // constructor
+    // methods
 }
 
-#diva-info-pane {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    .frame(@toolsFrame);
-    background: @toolsBg;
-    .pretty-shadow;
-    height: 50px;
-    width: 200px;
-    padding: 10px;
-    z-index: 9050; // So it'll work even in fullscreen mode
-}
-/* End info plugin */
+MyPlugin.prototype.pluginName = "name of my plugin";
+MyPlugin.prototype.isPageTool = true || false; // set to false if this is a toolbar plugin
+
+/**
+ * Make this plugin available in the global context
+ * as part of the 'Diva' namespace.
+ **/
+(function (global)
+{
+    global.Diva.MyPlugin = MyPlugin;
+})(window);
 ```
 
-Then, we add this line to `source/css/imports.less`, to the end of the file:
-
-```css
-@import "plugins/info.less";
+### Instantiating
+The plugin can now be instantiated by including it as a Diva plugin:
+```html
+<script>
+    document.addEventListener('DOMContentLoaded', function ()
+    {
+        let diva = new Diva('diva-wrapper', {
+            objectData: "manifest.json",
+            plugins: [Diva.MyPlugin]
+        });
+    }, false)
+</script>
 ```
 
-Then we would simply need to compile the LESS (`lessc source/css/imports.less > build/css/diva.css`, with the optional `-x` flag for minifying, or just `gulp develop:styles`). One of the benefits of writing in LESS rather than CSS is that you can use any of the mixins and variables defined for other components of Diva (the `.pretty-shadow` mixin used above is one example).
-
-## The images
-
-Save the page tool icon (the one that appears above each page) as `source/img/plugins/info.png`. It is suggested that the icon be approximately 20 by 20 pixels with a predominantly dark grey background (the default plugin icons use #424242). In order to minify the build size, the images are included in the CSS through `data-URI`s. To do so in LESS, use the data-uri() function to generate such links when building the source. In this case, the icon should be included in the CSS with `background: data-uri('../img/plugins/info.png');`.
-
-Here's an example of an info icon (feel free to use it for any purpose): ![Example info icon](img/info-icon.png)
+### That's it!
+Depending on what type of plugin your tool is, you will now see the icon either on top of every page or in the toolbar, and clicking it will trigger the `handleClick()` method, which will be where the functionality of your plugin takes place.
