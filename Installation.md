@@ -30,7 +30,7 @@ Or, you may skip downloading and include [`diva.js` and `diva.css` from CDNJS](h
 ### The HTML file
 
 Create an HTML file that will contain the document viewer. For an example, see [`index.html`](https://github.com/DDMAL/diva.js/blob/develop/index.html). 
-The important elements in the head of your document are as follows. Using IIIF, only the `objectData` setting is required, and should point to your IIIF manifest JSON file. 
+Only the `objectData` setting is required, and should point to your IIIF manifest JSON file. 
 
 ```html
 <head>
