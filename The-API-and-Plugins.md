@@ -3,9 +3,9 @@
 <ol>
 <li><a href="#plugins">Plugins</a></li>
 <ol>
-    <li><a href="#configuring-the-download-plugin">Configuring the download plugin</a></li>
-    <li><a href="#configuring-the-canvas-plugin">Configuring the canvas plugin</a></li>
-    <li><a href="#using-the-highlight-plugin">Using the highlight plugin</a></li>
+    <li><a href="#the-download-plugin">The download plugin</a></li>
+    <li><a href="#the-canvas-plugin">The canvas plugin</a></li>
+    <li><a href="#the-metadata-plugin">The metadata plugin</a></li>
 </ol>
 <li><a href="#disabling-a-plugin">Disabling a plugin</a></li>
 <li><a href="#tutorial-writing-your-own-plugin">Tutorial: Writing your own plugin</a></li>
@@ -17,204 +17,50 @@
 </ol>
 </td></tr></table>
 
-Despite being a jQuery plugin itself, Diva.js has a modular plugin system that allows developers to easily add page-level functionality. There are two included plugins that are enabled by default: the download plugin and the canvas plugin. This wiki page contains documentation on configuring or disabling the existing plugins as well as a tutorial on how to create a new plugin.
+Diva.js has a modular plugin system that allows developers to easily add page (and now instance) level functionality. There are three included plugins that are enabled by default: the download plugin, the manipulation plugin, and the metadata plugin. This wiki page contains documentation on configuring or disabling the existing plugins as well as a tutorial on how to create a new plugin.
 
-To enable or disable a given plugin, add `settings.enable[PLUGIN_NAME]: true` when instantiating Diva in your HTML. For example:
-```html
-<script type="text/javascript">
-    $(document).ready(function() {
-        $('#diva-wrapper').diva({
-            // ... other settings ...
-            enableCanvas: true,
-            enableDownload: true
-        });
-    });
-</script>
-```
-### Enabling Plugins in Diva 6
 Starting from Diva version 6, plugins are enabled in the following way in the `index.html` file:  
 First, start by declaring the path
 ```
 <script src="build/plugins/download.js"></script>
 <script src="build/plugins/manipulation.js"></script>
-<script src="build/plugins/pixel.js"></script>
+<script src="build/plugins/metadata.js"></script>
 ```
 Then, add each plugin when instantiating Diva
 ```
 <script>
     document.addEventListener('DOMContentLoaded', function ()
     {
-        var diva = new Diva('diva-wrapper', {
-            objectData: "https://images.simssa.ca/iiif/manuscripts/cdn-hsmu-m2149l4/manifest.json",
-            plugins: [Diva.DownloadPlugin, Diva.ManipulationPlugin, Diva.PixelPlugin]
+        let diva = new Diva('diva-wrapper', {
+            objectData: "manifest.json",
+            plugins: [Diva.DownloadPlugin, Diva.ManipulationPlugin, Diva.MetadataPlugin]
         });
     }, false)
 </script>
 ```
 # Plugins
 
-## Configuring the download plugin
+## The download plugin
 
 This plugin allows users to download the image for a page, in JPEG format, at the current resolution. The most basic version results in a new tab or window opened containing the image rather than the image actually being downloaded, due to limitations in client-side scripts. It is, however, possible to route it through another service, for instance a PHP script, which can send the `Content-disposition` header. This header tells the browser to download the file rather than displaying it, i.e. `Content-Disposition: attachment; filename="<image.jpg>`.
 
 The Javascript part of the plugin does not need any configuration.
 
-## Configuring the canvas plugin
+## The manipulation plugin
 
-This plugin allows users to adjust the settings for a page, namely its brightness, contrast, and rotation, in a popup pane that makes use of the HTML5 canvas element.
+This plugin allows users to adjust the settings for a page by applying and altering varying image filters, such as brightness and contrast, in a popup pane.
 
-#### A note about `<canvas>` and cross-site data
+## The metadata plugin
 
-There are security features built into modern browsers (the "Same-origin policy") that prevent image data from a server other than that serving the HTML to be loaded into a `<canvas>` element (as used by the canvas plugin). These features prevent the possibility of an attacker hijacking a page and serving users malicious image data. They also prevent legitimate cross-site data (such as images requested from a separate IIPImage Server by Diva) from passing through. For further details, see http://en.wikipedia.org/wiki/Cross-origin_resource_sharing and http://enable-cors.org/
-
-The best solution is to configure your webserver to send `Access-Control-Allow-Origin` along with HTTP headers as below:
-
-For the nginx webserver, a configuration block that would allow you to use the canvas plugin cross-origin with IIPImage looks like this (notice the `add_header` line) (source: https://gist.github.com/michiel/1064640):
-
-```
-location /fcgi-bin/iipserver.fcgi {
-    fastcgi_pass    iip;
-    fastcgi_param   PATH_INFO $fastcgi_script_name;
-    fastcgi_param   REQUEST_METHOD $request_method;
-    fastcgi_param   QUERY_STRING $query_string;
-    fastcgi_param   CONTENT_TYPE $content_type;
-    fastcgi_param   CONTENT_LENGTH $content_length;
-    add_header 'Access-Control-Allow-Origin' '*';
-}
-```
-
-Here is a Cross-Origin image configuration for Apache (see https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_enabled_image for full details):
-
-```
-<IfModule mod_setenvif.c>
-    <IfModule mod_headers.c>
-        <FilesMatch "\.(cur|gif|ico|jpe?g|png|svgz?|webp)$">
-            SetEnvIf Origin ":" IS_CORS
-            Header set Access-Control-Allow-Origin "*" env=IS_CORS
-        </FilesMatch>
-    </IfModule>
-</IfModule>
-```
-
-Once you have changed your server configuration, the canvas plugin should be able to manipulate images properly.
-
-## Using the highlight plugin
-
-The highlight plugin allows you to highlight regions on a page. This is useful for annotating certain parts of a document, or for displaying search results with specific regions in mind.
-
-First, you need to set `enableHighlight` when instantiating Diva:
-```html
-<script type="text/javascript">
-    $(document).ready(function() {
-        $('#diva-wrapper').diva({
-            enableAutoHeight: true,
-            fixedHeightGrid: false,
-            objectData: "/demo/beromunster-iiif.json",
-            enableHighlight: true
-        });
-    });
-</script>
-```
-
-Now, you can use the highlight plugin's methods on a Diva instance to highlight regions on a page. For example:
-```javascript
-// Get the Diva instance
-var diva = $('#diva-wrapper').data('diva');
-// Define a page region to be highlighted
-var region = {'width': 350, 'height': 100, 'ulx': 500, 'uly': 200, 'divID': highlight};
-// Apply the highlight to the first page
-diva.highlightOnPage(0, [region]);
-```
-
-The available methods you can use to highlight using the highlight plugin are as follows:
-
-##### highlightOnPage (pageIndex, regions, colour, divClass, callback)
-
-parameters:
-* `pageIndex` - The page index of the page to be highlighted
-* `regions` - An array of regions to highlight on the page. Each region is specified as an object of the following format:
-```javascript
-{
-    'width': 350,
-    'height': 100,
-    'ulx': 500,
-    'uly': 200,
-    'divID': 'highlight'
-}
-```
-
-The `divID` attribute of the regions object is useful, as it can be passed into the `goToHighlight` function to navigate to a particular highlight.
-
-Where 'ulx' is the x-coordinate of the upper-left corner of the box to be highlighted, and 'uly' is the y-coordinate. This example would highlight a box of width 350 pixels and height 100 pixels, starting at the coordinate (500, 200). The coordinates, width, and height of highlights are specified at the maximum zoom level (original size of the images).
-* `colour` (optional) - A colour for the highlighted boxes, specified in RGBA CSS format (i.e. `(255, 0, 0, 0.5)` for 50% transparent red)
-* `divClass` (optional)- The CSS class name that will be applied to new highlight boxes
-
-##### highlightOnPages (pageIndexes, regions, colour, divClass)
-parameters:
-* `pageIndexes` - An array of the page indexes to be highlighted
-* `regions` - An array of regions to be highlighted
-* `colour` (optional) - A colour for the highlighted boxes, specified in RGBA CSS format (i.e. `(255, 0, 0, 0.5)` for 50% transparent red)
-* `divClass` (optional)- The CSS class name that will be applied to new highlight boxes
-
-Highlights regions on multiple pages. See `highlightOnPage()`.
-
-##### removeHighlightsOnPage (pageIndex)
-
-Resets the highlights for a single page. Note that page index refers to the 0-indexed page number, so that page index is one less than the page number visible in Diva.
-
-##### gotoHighlight (divID)
-parameters:
-* `divID` - The ID of the highlight div to jump to. This ID must be attached to the div using .highlightOnPage(s) as the highlight may not be currently appended to the DOM.
-
-Jumps to an existing highlight in the document and centres the viewer pane on the highlight. The `divID` should be added to highlights upon their creation using the regions object parameter of `highlightOnPage()`.
-
-##### gotoNextHighlight()
-
-Jumps to the next highlight in the document and centres the viewer pane on the highlight.
-
-##### gotoPreviousHighlight()
-
-Jumps to the previous highlight in the document and centres the viewer pane on the highlight.
-
-##### resetHighlights()
-
-Reset the highlights object and removes all highlights from the document.
-
-See `source/js/plugins/highlight.js` for technical details of how and when the highlights are drawn.
+This plugin allows users to see the metadata of a IIIF manifest, by displaying it in a modal on top of the viewer. The modal can be dragged around to prevent it from obstructing the viewer while being open. 
 
 ## Disabling a plugin
 
-To temporarily disable a plugin for testing or because you have no need of that functionality for a particular instance of Diva, set `enable[PLUGIN_NAME]` to false when instantiating the viewer. For instance, to disable the download plugin, the viewer instantiation might look something like this:
-
-```js
-        $('#diva-wrapper').diva({
-            // ...
-            enableDownload: false,
-            // ...
-        });
-```
-
-For the canvas plugin, set `enableCanvas` to false. For custom plugins, if the plugin's name is `something`, the relevant setting would be `enableSomething` (note the camelCase).
-
-### Removing a plugin
-
-Additionally, if you have no need for a specific plugin for all instances of Diva and don't anticipate ever needing it, you can remove all components related to that plugin to reduce bandwidth use. There are three things you should look at:
-
-**The CSS**
-
-If you are using `diva.css`, the rules that are used for the included plugins are clearly demarcated with comments, so it suffices the remove the lines from `/* Begin [PLUGIN_NAME] plugin */` to the `/* End [PLUGIN_NAME] plugin */`. The minified file, `diva.min.css`, does not contain any comments, but it should still be easy to see which rules are used for which plugin; if not, refer to `diva.css`.
-
-If you're compiling the CSS from the LESS files, delete the `[PLUGIN_NAME].less` file from `source/css/plugins/` and remove the import line in `source/css/imports.less`.
-
-**The Javascript**
-
-If you're using the minified version, it's recommended that you re-minify from the source files rather than modifying `diva.min.js` directly. Simply exclude the relevant plugin registrations and imports in the `source/js/register-builtin-plugins.js` file.
-
-**Images**
-
-The plugin icon should be found in `source/img/plugins/pluginname.png`, which can be safely deleted if you wish to remove that plugin. If the plugin comes with other images, they will be found under the `source/img/plugins/` directory. The default plugins don't make use of any other images.
+To temporarily disable a plugin for testing or because you have no need of that functionality for a particular instance of Diva, simply exclude it from the list of plugins under the `plugins` setting when instantiating Diva.  
 
 # Tutorial: Writing your own plugin
+
+
 
 For this tutorial, we will write a simple "info" plugin. This plugin is left as a tutorial instead of being included in the codebase because it's highly dependent on what is being served, etc. (depends on the needs of the user).
 
