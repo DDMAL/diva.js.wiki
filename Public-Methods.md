@@ -221,7 +221,7 @@ Get the number of grid pages per row in grid mode.
 **Returns:** An integer representing the number of grid pages per row.
 
 ### getInstanceId
-Gets the instance ID -- essentially the selector without the leading '#' (i.e. "diva-1-"). (See [`getInstanceSelector`](#getinstanceselector)).
+Gets the instance ID -- essentially the selector without the leading '#' (i.e. "diva-1-"). (See [getInstanceSelector](#getinstanceselector)).
 
 **Parameters:** none\
 **Returns:** A string representing the instance ID.
@@ -285,7 +285,8 @@ Gets the dimensions of a given page index at a given zoom level. If you want the
 
 **Parameters:**
 * {int} pageIndex - The 0-based page index.
-* {int} zoomLevel - The zoom level for the desired page dimensions.\
+* {int} zoomLevel - The zoom level for the desired page dimensions.
+
 **Returns:** An object of format `{ width: w, height: h }`.
 
 ### getPageImageURL
@@ -293,7 +294,8 @@ Gets the URL for the image of the page at the given index. The optional size par
 
 **Parameters:**
 * {string} pageIndex - The filename of the page whose index is to be retrieved.
-* {object} size - An object of format `{ width: w, height: h }`.\
+* {object} size - An object of format `{ width: w, height: h }`.
+
 **Returns:** A string of the IIIF URL for the desired page at the optional size.
 
 ### getPageIndexForPageXYValues
@@ -301,7 +303,8 @@ Get the page index corresponding to a given set of page x/y values
 
 **Parameters:**
 * {int} pageX - pageX value of (x, y) point to check
-* {int} pageY - pageY value of (x, y) point to check\
+* {int} pageY - pageY value of (x, y) point to check
+
 **Returns:** An integer representing the 0-based page index of the diva page-element that exists at the point (x, y), -1 if not found.
 
 ### getPageOffset
@@ -317,7 +320,7 @@ Gets on object representing the current values of each setting for this instance
 **Returns:** An object representing all settings of the document viewer instance.
 
 ### getState
-Get an object representing the state of this diva instance. This object can be supplied as an argument to `setState`.
+Get an object representing the state of this diva instance. This object can be supplied as an argument to [setState()](#setstate).
 
 The object format is as follows:
 
@@ -349,7 +352,8 @@ Jumps to a particular page (0-indexed).
 **Parameters:**
 * {int} pageIndex - The index of the page to jump to.
 * {string} xAnchor - Optional. The horizontal anchor for the desired page. May be either 'left', 'right', or (default if not provided) 'center'.
-* {string} yAnchor - Optional. The vertical anchor for the desired page. May be either 'top', 'bottom', or (default if not provided) 'center'.\
+* {string} yAnchor - Optional. The vertical anchor for the desired page. May be either 'top', 'bottom', or (default if not provided) 'center'.
+
 **Returns:** True if the page index represents a valid page, false otherwise.
 
 ### gotoPageByLabel
@@ -358,7 +362,8 @@ Given a canvas label, will attempt to go to that page. If no label was found, th
 **Parameters:**
 * {string} label - The label to search on.
 * {string} xAnchor - Optional. The horizontal anchor for the desired page. May be either 'left', 'right', or (default if not provided) 'center'.
-* {string} yAnchor - Optional. The vertical anchor for the desired page. May be either 'top', 'bottom', or (default if not provided) 'center'.\
+* {string} yAnchor - Optional. The vertical anchor for the desired page. May be either 'top', 'bottom', or (default if not provided) 'center'.
+
 **Returns:** True if successful, false if the label cannot be found and cannot be matched against an index.
 
 ### gotoPageByName
@@ -367,7 +372,8 @@ Jumps to a page based on its filename. Will be deprecated in the next version of
 **Parameters:**
 * {string} filename - The filename of the image to jump to.
 * {string} xAnchor - Optional. The horizontal anchor for the desired page. May be either 'left', 'right', or (default if not provided) 'center'.
-* {string} yAnchor - Optional. The vertical anchor for the desired page. May be either 'top', 'bottom', or (default if not provided) 'center'.\
+* {string} yAnchor - Optional. The vertical anchor for the desired page. May be either 'top', 'bottom', or (default if not provided) 'center'.
+
 **Returns:** True if successful, false if the filename cannot be found.
 
 ### gotoPageByURI
@@ -376,13 +382,14 @@ Jumps to a page based on its URI.
 **Parameters:**
 * {string} URI - The URI of the image to jump to.
 * {string} xAnchor - Optional. The horizontal anchor for the desired page. May be either 'left', 'right', or (default if not provided) 'center'.
-* {string} yAnchor - Optional. The vertical anchor for the desired page. May be either 'top', 'bottom', or (default if not provided) 'center'.\
+* {string} yAnchor - Optional. The vertical anchor for the desired page. May be either 'top', 'bottom', or (default if not provided) 'center'.
+
 **Returns:** True if successful, false if the URI cannot be found.
 
 ### hasOtherImages
 Whether the page canvas has other images to display.
 
-**Parameters:** {int} pageIndex - The 0-based page index.
+**Parameters:** {int} pageIndex - The 0-based page index.\
 **Returns:** True if the page has other images to display, false otherwise.
 
 ### hideNonPagedPages
@@ -423,7 +430,8 @@ Checks if any part of something (e.g. a highlight box on a particular page) is v
 * {int} leftOffset - The x-offset of an element.
 * {int} topOffset - The y-offset of an element.
 * {int} width - The width of an element.
-* {int} height - The height of an element.\
+* {int} height - The height of an element.
+
 **Returns:** True if the element is in the viewport, false otherwise.
 
 ### isVerticallyOriented
@@ -451,9 +459,9 @@ Set the number of grid pages per row.
 **Returns:** True if the operation was successful, false otherwise.
 
 ### setState
-Align this Diva instance with a state object (as returned by [`getState()`](#getstate)).
+Align this Diva instance with a state object (as returned by [getState()](#getstate)).
 
-**Parameters:** {object} state - See [`getState()`](#getstate) for object format.\
+**Parameters:** {object} state - See [getState()](#getstate) for object format.\
 **Returns:** True if the operation was successful.
 
 ### setZoomLevel
