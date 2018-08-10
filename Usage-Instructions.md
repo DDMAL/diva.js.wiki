@@ -20,8 +20,10 @@ Go to a page with a document viewer serving up a specific document. For example,
 * To change views, click the view icon in the top right of your screen **(C)**.
   * The view icon changes depending on whether you are in **document**, **book**, or **grid** view. Choose a different view in the drop down menu. Document and Book View work similarly. The only difference is that the Book View displays two pages side by side.
   * In Grid view:
-    * To adjust the number of pages that display in each row, use the grid buttons (fewer and larger).
+    * To adjust the number of pages that display in each row, use the grid buttons (fewer and more).
+
         [[img/grid-buttons.png]]
+
         The left button (fewer) decreases the number of pages per row, making each page larger. The right button (more) increases the number of pages per row, making them smaller.
     * To leave grid view, either click the icon again or double-click on a specific page you would like to view.
 
