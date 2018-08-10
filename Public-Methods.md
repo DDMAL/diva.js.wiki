@@ -23,22 +23,24 @@ See below for a complete list of public methods.
 * [activate](#activate)
 * [changeObject](#changeobject)
 * [changeView](#changeview)
-* [closePopups](#closepopups)
 * [deactivate](#deactivate)
 * [destroy](#destroy)
 * [disableScrollable](#disablescrollable)
 * [enableScrollable](#enablescrollable)
+* [disableDragScrollable](#disableDragScrollable)
+* [enableDragScrollable](#enableDragScrollable)
 * [enterFullscreenMode](#enterfullscreenmode)
 * [enterGridView](#entergridview)
-* [getAliasForPageIndex](#getaliasforpageindex)
-* [getCurrentAliasedPageIndex](#getcurrentaliasedpageindex)
+* [getAllPageURIs](#getallpageuris)
+* [getCurrentCanvas](#getcurrentcanvas)
 * [getCurrentPageDimensionsAtCurrentZoomLevel](#getcurrentpagedimensionsatcurrentzoomlevel)
 * [getCurrentPageFilename](#getcurrentpagefilename)
 * [getCurrentPageIndex](#getcurrentpageindex)
-* [getCurrentPageNumber](#getcurrentpagenumber)
 * [getCurrentPageOffset](#getcurrentpageoffset)
+* [getCurrentPageURI](#getcurrentpageuri)
 * [getCurrentURL](#getcurrenturl)
 * [getFilenames](#getfilenames)
+* [getGridPagesPerRow](#getgridpagesperrow)
 * [getInstanceId](#getinstanceid)
 * [getInstanceSelector](#getinstanceselector)
 * [getItemTitle](#getitemtitle)
@@ -46,22 +48,23 @@ See below for a complete list of public methods.
 * [getMaxZoomLevelForPage](#getmaxzoomlevelforpage)
 * [getMinZoomLevel](#getminzoomlevel)
 * [getNumberOfPages](#getnumberofpages)
+* [getOtherImages](#getotherimages)
+* [getPageDimensions](#getpagedimensions)
 * [getPageDimensionsAtCurrentZoomLevel](#getpagedimensionsatcurrentzoomlevel)
 * [getPageDimensionsAtZoomLevel](#getpagedimensionsatzoomlevel)
-* [getPageIndex](#getpageindex)
-* [getPageIndexForAlias](#getpageindexforalias)
+* [getPageImageURL](#getpageimageurl)
 * [getPageIndexForPageXYValues](#getpageindexforpagexyvalues)
-* [getPageIndicesForAlias](#getpageindicesforalias)
 * [getPageOffset](#getpageoffset)
 * [getSettings](#getsettings)
 * [getState](#getstate)
-* [getURLHash](#geturlhash)
 * [getZoomLevel](#getzoomlevel)
-* [gotoPageByAliasedNumber](#gotopagebyaliasednumber)
 * [gotoPageByIndex](#gotopagebyindex)
+* [gotoPageByLabel](#gotopagebylabel)
 * [gotoPageByName](#gotopagebyname)
-* [gotoPageByNumber](#gotopagebynumber)
+* [gotoPageByURI](#gotopagebyuri)
+* [hasOtherImages](#hasotherimages)
 * [hideNonPagedPages](#hidenonpagedpages)
+* [isInFullscreen](#isinfullscreen)
 * [isPageIndexValid](#ispageindexvalid)
 * [isPageInViewport](#ispageinviewport)
 * [isReady](#isready)
@@ -69,11 +72,11 @@ See below for a complete list of public methods.
 * [isVerticallyOriented](#isverticallyoriented)
 * [leaveFullscreenMode](#leavefullscreenmode)
 * [leaveGridView](#leavegridview)
+* [setGridPagesPerRow](#setgridpagesperrow)
 * [setState](#setstate)
 * [setZoomLevel](#setzoomlevel)
 * [showNonPagedPages](#shownonpagedpages)
 * [toggleFullscreenMode](#togglefullscreenmode)
-* [toggleGridView](#togglegridview)
 * [toggleNonPagedPagesVisibility](#togglenonpagedpagesvisibility)
 * [toggleOrientation](#toggleorientation)
 * [translateFromMaxZoomLevel](#translatefrommaxzoomlevel)
@@ -102,13 +105,6 @@ Allows for changing the document the user is viewing without having to destroy a
 Switches the document viewer to the specified view.
 
 **Parameters:** {String} destinationView - 'document', 'book', or 'grid'
-**Returns:** none
-
-### closePopups
-
-Hides all elements with the class 'diva-popup', i.e. Diva popups.
-
-**Parameters:** none
 **Returns:** none
 
 ### deactivate
