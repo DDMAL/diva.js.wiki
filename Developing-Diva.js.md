@@ -47,7 +47,10 @@ We use [Karma](https://karma-runner.github.io/2.0/index.html) with [karma-chrome
 
 The tests can also be debugged in the browser by running `karma start --single-run=false`, and navigating to `localhost:9876/debug.html`. The tests will run visibly in the browser, and each component will log its output to the browser console.
 
-Note that the tests depend on the `build/` directory existing, since it relies on the CSS files' styling for certain test suites. If the directory doesn't exist prior to testing, then run `npm run build:develop` to create it. 
+Note that the tests depend on the `build/` directory existing, since it relies on the CSS files' styling for certain test suites. If the directory doesn't exist prior to testing, then to create it just run
+```
+npm run build:develop
+```
 
 ## Internal details
 
