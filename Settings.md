@@ -2,36 +2,39 @@ Diva.js uses a number of variables that behave like instance variables but are i
 
 These settings are all referenced in the form `settings.variableName` within the actual code. For instance, to access or change the fixedPadding while in diva.js (or from a plugin), use `settings.fixedPadding` (or `this.core.settings.fixedPadding`, respectively).
 
-These are settings that can be specified by the user when creating the diva.js instance. They are found in the `defaults` array. All of them have values that they default to if they are not specified by the user; however, some settings need to be configured for the document viewer to function properly.
+These are settings that can be specified by the user when creating the diva.js instance. They are found in the `options` array. All of them have values that they default to if they are not specified by the user; however, some settings need to be configured for the document viewer to function properly.
 
 These settings can be set upon instantiating the document viewer, in the following format:
 
 ```javascript
-$('#diva-wrapper').diva({
-    // ...
-    settingName: 'Some string',
+let diva = new Diva('diva-wrapper', {
+    objectData: "manifest.json",
+    settingName: "some string",
     anotherSettingName: false,
+    anotherNotherSettingName: 0.05,
     // ...
 });
 ```
 
-To access settings from anywhere in the code:
+These settings can be accessed through the `core` object for plugins, or directly through the Diva instance (if provided).
 
 ```javascript
-var settings = $('#diva-wrapper').data('data').getSettings();
+// plugins
+let settings = this.core.settings;
+// in diva.js
+this.settings;
+// in viewer-core.js
+this.publicInstance.settings;
 ```
 
 Required settings:
 * [`objectData`](#objectdata)
 
-Required if using IIPImage and not IIIF:
-* [`iipServerURL`](#iipserverurl)
-* [`imageDir`](#imagedir)
-
 Find the full list of such settings below.
 
 # User-configurable Settings
 
+* [acceptHeader](#acceptheader)
 * [adaptivePadding](#adaptivepadding)
 * [arrowScrollAmount](#arrowscrollamount)
 * [blockMobileMove](#blockmobilemove)
@@ -43,6 +46,7 @@ Find the full list of such settings below.
 * [enableGotoSuggestions](#enablegotosuggestions)
 * [enableGridIcon](#enablegridicon)
 * [enableGridControls](#enablegridcontrols)
+* [enableImageTitles](#enableimagetitles)
 * [enableKeyScroll](#enablekeyscroll)
 * [enableLinkIcon](#enablelinkicon)
 * [enableNonPagedVisibilityIcon](#enablenonpagedvisibilityicon)
@@ -54,11 +58,9 @@ Find the full list of such settings below.
 * [fixedHeightGrid](#fixedheightgrid)
 * [goDirectlyTo](#godirectlyto)
 * [hashParamSuffix](#hashparamsuffix)
-* [iipServerURL](#iipserverurl)
 * [inFullscreen](#infullscreen)
 * [inBookLayout](#inbooklayout)
 * [inGrid](#ingrid)
-* [imageDir](#imagedir)
 * [maxPagesPerRow](#maxpagesperrow)
 * [maxZoomLevel](#maxzoomlevel)
 * [minPagesPerRow](#minpagesperrow)
@@ -76,6 +78,14 @@ Find the full list of such settings below.
 * [verticallyOriented](#verticallyoriented)
 * [viewportMargin](#viewportmargin)
 * [zoomLevel](#zoomlevel)
+
+### acceptHeader
+
+*   **Required:** No
+*   **Default value:** "application/json"
+*   **Comment (in the code):** The header to send off to the server in content negotiation
+
+A string which specifies what header to send off to the server in content negotiation (for IIIF manifests).
 
 ### adaptivePadding
 
@@ -107,22 +117,19 @@ By default, users viewing the document from a touch device (e.g. an iPad) are un
 
 *   **Required:** Yes
 *   **Default value:** none
-*   **Comment (in the code):** URL to the JSON file that provides the object dimension data or to the IIIF manifest.
+*   **Comment (in the code):** URL to the IIIF manifest.
 
-The address to the script serving up the JSON data. Note that this URL must be on the same domain (including subdomain and port) as the frontend. If the document viewer is located on a different server than the JSON file, the webserver serving the JSON should be configured for CORS. See more about this issue in our [[setup documentation|Installation#a-note-about-cross-site-requests]].
+The URL to the IIIF manifest.
 
-`objectData` can be specified as either a relative or absolute path. There is ordinarily no need to include the domain name and port as they will be the same as the domain name and port of the document viewer page.
-Finally, `objectData` can be a JSON object. This is useful for performance improvements when you have multiple Diva viewers on the same page rendering the same document.
-
-[[See here|Development notes#data-received-through-ajax-request]] for more information about the JSON request.
+`objectData` can be a JSON object instead of a URL to a IIIF manifest; you can write your own JSON manifests and have `objectData` point to this file.
 
 Format:
 
 ```javascript
-$('#diva-wrapper').diva({
-    // ...
-    objectData: '/diva.js/try/demo/beromunster-iiif.json',
-    // ...
+let diva = new Diva('diva-wrapper', {
+    objectData: "http://example.com/manifest.json"
+    // or
+    objectData: "path/to/manifest.json"
 });
 ```
 
@@ -166,7 +173,7 @@ When true, a "Go to page" input field is displayed in the upper right corner. It
 *   **Default value:** true
 *   **Comment (in the code):** A grid view of all the pages
 
-Set to true if you want to enable the icon for toggling grid view. If this is set to false, the icon will not appear but it will still be possible to toggle grid view using the [[public functions|Public Methods#togglegridview]] and the `g` [[hash parameter|Public Methods#geturlhash]].
+**_Not available in Diva 6._** Set to true if you want to enable the icon for toggling grid view. If this is set to false, the icon will not appear but it will still be possible to toggle grid view using the [[public functions|Public Methods#togglegridview]] and the `g` [[hash parameter|Public Methods#geturlhash]].
 
 ### enableGridControls
 
@@ -174,7 +181,15 @@ Set to true if you want to enable the icon for toggling grid view. If this is se
 *   **Default value:** 'buttons'
 *   **Comment (in the code):** Specify control of pages per grid row in Grid view. Possible values: 'buttons' (+/-), 'slider'. Any other value disables the controls.
 
-Sets the type of (or deactivates) the "pages per row" control in grid view. Can be set to 'buttons' to display plus and minus buttons, 'slider' to display a pages-per-row slider, or 'none' to not display any control. If set to 'none', then it's not possible to change the number of pages per row except through the `n` [[hash parameter|Public Methods#geturlhash]].
+**_Not available in Diva 6._** Sets the type of (or deactivates) the "pages per row" control in grid view. Can be set to 'buttons' to display plus and minus buttons, 'slider' to display a pages-per-row slider, or 'none' to not display any control. If set to 'none', then it's not possible to change the number of pages per row except through the `n` [[hash parameter|Public Methods#geturlhash]].
+
+### enableImageTitles
+
+*   **Required:** No
+*   **Default value:** true
+*   **Comment (in the code):** Adds "Page {n}" title to page images if true
+
+**_Not available in Diva 6._** If set to true, will enable a numbering based page title above each page image.
 
 ### enableKeyScroll
 
@@ -198,7 +213,7 @@ When set to true, pressing the spacebar scrolls the document viewer rather than 
 *   **Default value:** true
 *   **Comment (in the code):** Controls the visibility of the link icon
 
-Controls the presence of the link icon, in the top right corner. If set to false, the icon will no longer appear but the [[hash parameters|Public Methods#geturlhash]] will still work.
+**_Not available in Diva 6._** Controls the presence of the link icon, in the top right corner. If set to false, the icon will no longer appear but the [[hash parameters|Public Methods#geturlhash]] will still work.
 
 ### enableSpaceScroll
 
@@ -214,13 +229,15 @@ If set to true, the user can scroll down through the document by pressing the sp
 *   **Default value:** true
 *   **Comment (in the code):** Controls the visibility of the icon to toggle the visibility of non-paged pages. (Automatically hidden if no 'non-paged' pages)
 
+**_Not available in Diva 6._** 
+
 ### enableToolbar
 
 *   **Required:** No
 *   **Default value:** true
 *   **Comment (in the code):** Enables the toolbar. Note that disabling this means you have to handle all controls yourself by using Diva's [Public Methods].
 
-When set to true, shows the toolbar.
+**_Not available in Diva 6._** When set to true, shows the toolbar.
 
 ### enableZoomControls
 
@@ -228,7 +245,7 @@ When set to true, shows the toolbar.
 *   **Default value:** 'buttons'
 *   **Comment (in the code):** Specify controls for zooming in and out. Possible values: 'buttons' (+/-), 'slider'. Any other value disables the controls.
 
-Sets the type of (or deactivates) the zoom control in document view. Can be set to 'buttons' to display plus and minus buttons, 'slider' to display a zoom slider, or 'none' to not display any zoom control. If set to 'none', then the user can still zoom in and out, but can only do it through double-clicking (or pinch-zooming on a touch device).
+**_Not available in Diva 6._** Sets the type of (or deactivates) the zoom control in document view. Can be set to 'buttons' to display plus and minus buttons, 'slider' to display a zoom slider, or 'none' to not display any zoom control. If set to 'none', then the user can still zoom in and out, but can only do it through double-clicking (or pinch-zooming on a touch device).
 
 ### fillParentHeight
 
@@ -278,22 +295,6 @@ This determines the first page that is shown when loading the document viewer. I
 
 Allows customization of the hash params used to generate a custom URL to recreate the current view. Useful when a single page application deletes and re-instantiates multiple Diva viewers.
 
-### iipServerURL
-
-*   **Required:** Yes (For IIP manifests)
-*   **Default value:** 0
-*   **Comment (in the code):** The URL to the IIPImage installation, including the `?FIF=`
-
-The address to the IIPImage server script serving the image. Example:
-
-```javascript
-$('#diva-wrapper').diva({
-    // ...
-    iipServerURL: "http://www.example.com/fcgi-bin/iipsrv.fcgi",
-    // ...
-});
-```
-
 See [[our documentation on setting up IIP Image Server|Installation#setting-up-the-backend-iipimage]].
 
 ### inFullscreen
@@ -319,25 +320,6 @@ Set to true to enter book layout view initially (upon page load). Can be overrid
 *   **Comment (in the code):** Set to true to load grid view initially
 
 Set to true to enter grid view initially (upon page load). Can be overridden if the `v` [[hash parameter|Public Methods#geturlhash]] is set to something other than `g`.
-
-### imageDir
-
-*   **Required:** Yes (only if using IIPImage and not IIIF)
-*   **Default value:** null
-
-The absolute path of the directory that contains the images on the IIP Image Server if you don't have the `FILESYSTEM_PREFIX` variable set for IIP; otherwise, the path of the images relative to `FILESYSTEM_PREFIX`.
-
-Example:
-
-```javascript
-$('#diva-wrapper').diva({
-    // ...
-    imageDir: "/mnt/images/beromunster",
-    // ...
-});
-```
-
-> Compatibility note: Previous versions of Diva appended this to the end of the `iipImageServer` setting. As of 2.2.1 this is a separate setting.
 
 ### maxPagesPerRow
 
@@ -385,7 +367,7 @@ Used to override the default behaviour of the 'go to page' form in the toolbar. 
 *   **Default value:** {}
 *   **Comment (in the code):** An object mapping specific page indices to aliases (has priority over `pageAliasFunction`)
 
-Page aliases can be defined through this setting and the `pageAliasFunction` setting. The page aliases are shown in the toolbar instead of the page number, and can be used in public methods such as `gotoPageByAliasedNumber`.
+**_Not available in Diva 6._** Page aliases can be defined through this setting and the `pageAliasFunction` setting. The page aliases are shown in the toolbar instead of the page number, and can be used in public methods such as `gotoPageByAliasedNumber`.
 Specify page aliases in the following format:
 
 ```javascript
@@ -399,7 +381,7 @@ It is not necessary to provide a mapping for all the pages in the document. If a
 *   **Default value:** function(pageIndex) { return false; }
 *   **Comment (in the code):**  A function mapping page indices to an alias. If false is returned, default page number is displayed
 
-This function should accept a page index, and return a page alias (a string). If this method returns false, the default page number will be displayed in the toolbar and used as an alias. More info in the above setting `pageAliases`.
+**_Not available in Diva 6._** This function should accept a page index, and return a page alias (a string). If this method returns false, the default page number will be displayed in the toolbar and used as an alias. More info in the above setting `pageAliases`.
 
 ### pageLoadTimeout
 
@@ -460,12 +442,12 @@ The width of the tiles, in pixels. See [`settings.tileHeight`](#tileheight).
 
 The toolbar parent object. If you wish the toolbar to be located in a separate element from the document viewer, set this value to the desired element. If set to `null`, it defaults to the primary Diva element.
 
-This must be a jQuery object. Format:
+Format:
 
 ```javascript
-$('#diva-wrapper').diva({
+let diva = new Diva({
     // ...
-    toolbarParentObject: $('#myToolbarDiv'),
+    toolbarParentObject: DOMElement,
     // ...
 });
 ```
@@ -494,7 +476,6 @@ The distance beyond the edge of the viewport to be counted as "within for the vi
 
 The initial zoom level. If the zoom controls have been enabled, then this is the value the controls label will show. If this value does not lie between [`settings.minZoomLevel`](#minzoomlevel) and [`settings.maxZoomLevel`](#maxzoomlevel), then `settings.minZoomLevel` will be used for the initial zoom level.
 
-> ** Note: The documentation below this point is currently a work in progress. **
 
 # Other Settings
 These are members of the `settings` object that can't be changed when initialising a viewer. They can, however, be accessed from within a plugin.
@@ -586,9 +567,7 @@ See also [`settings.selector`](#selector).
 ### innerObject
 
 *   **Initial value:** {}
-*   **Comment (in the code):** $(settings.ID + 'inner'), for selecting the .diva-inner element
-
-Used with jQuery: `settings.innerObject`.
+*   **Comment (in the code):** document.getElementById(settings.ID + 'inner'), for selecting the .diva-inner element
 
 ### isActiveDiva
 
@@ -644,9 +623,7 @@ Taken from the generated JSON [`objectData`](#objectdata). The total number of p
 ### outerObject
 
 *   **Initial value:** ''
-*   **Comment (in the code):** $(settings.ID + 'outer'), for selecting the .diva-outer element
-
-Used with jQuery: `settings.outerObject`.
+*   **Comment (in the code):** document.getElementById(settings.ID + 'outer'), for selecting the .diva-outer element
 
 ### pageTools
 
@@ -665,8 +642,8 @@ The above would be appended to each page div, immediately before the first tile 
 
 ### parentObject
 
-*   **Initial value:** $(element)
-*   **Comment (in the code):** JQuery object referencing the parent element
+*   **Initial value:** DOMElement
+*   **Comment (in the code):** DOM object referencing the parent element
 
 ### pendingManifestRequest
 
@@ -699,7 +676,7 @@ Stores the scrollbar width to be used in viewer pane size calculations.
 *   **Initial value:** ''
 *   **Comment (in the code):** Uses the generated ID prefix to easily select elements
 
-For example, to select an element with ID `1-diva-foo`, and given that there is only one document viewer on the page, one would do `$(settings.selector + 'foo')`.
+For example, to select an element with ID `1-diva-foo`, and given that there is only one document viewer on the page, one would do `document.getElementById(settings.selector + 'foo')`.
 
 See [`settings.ID`](#id).
 
