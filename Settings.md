@@ -139,7 +139,7 @@ let diva = new Diva('diva-wrapper', {
 *   **Default value:** true
 *   **Comment (in the code):** Shows the title within a div of id diva-title
 
-If set to true, Diva displays the title (the name of the unprocessed input image directory) above the document viewer. The title is a div element with id `?-diva-title` (where ? is the number of the document viewer, 1-indexed). This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the `getItemTitle()` method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting the 'diva-title' class.
+If set to true, Diva displays the title (the manifest label) above the document viewer. The title is a div element with id `diva-?-title` (where ? is the number of the document viewer, 1-indexed). This probably only needs to be set to false if you don't want the title to appear at all, or want it to appear somewhere completely different in the document, or want to add something before or after the title; for the latter cases, you can get the title of the document using the `getItemTitle()` method. If you just want to change the appearance of the title you can easily do so through CSS, by targeting the 'diva-title' class.
 
 ### enableFilename
 
@@ -155,7 +155,7 @@ If set to true, the `p` hash parameter will be disabled and the viewer will inst
 *   **Default value:** true
 *   **Comment (in the code):** Enable or disable fullscreen icon (mode still available)
 
-Enable or disable the appearance of the fullscreen icon, which toggles fullscreen mode. If set to false, the icon will not appear, but it will still be possible to toggle fullscreen mode through the [[public functions|Public Methods#togglefullscreenmode) and the `f` [[hash parameter|Public Methods#geturlhash]].
+Enable or disable the appearance of the fullscreen icon, which toggles fullscreen mode. If set to false, the icon will not appear, but it will still be possible to toggle fullscreen mode through the [[public functions|Public Methods#togglefullscreenmode]] and the `f` hash parameter.
 
 ### enableGotoPage
 
@@ -165,7 +165,7 @@ Enable or disable the appearance of the fullscreen icon, which toggles fullscree
 
 When true, a "Go to page" input field is displayed in the upper right corner. It can be used can enter a page number to jump to (shown in the screenshot below):
 
-![img/jumping-to-a-page.png]
+![Screenshot](img/jumping-to-a-page.png)
 
 ### enableGridIcon
 
@@ -173,7 +173,7 @@ When true, a "Go to page" input field is displayed in the upper right corner. It
 *   **Default value:** true
 *   **Comment (in the code):** A grid view of all the pages
 
-**_Not available in Diva 6._** Set to true if you want to enable the icon for toggling grid view. If this is set to false, the icon will not appear but it will still be possible to toggle grid view using the [[public functions|Public Methods#togglegridview]] and the `g` [[hash parameter|Public Methods#geturlhash]].
+**_Not functional in Diva 6._** Set to true if you want to enable the icon for toggling grid view. If this is set to false, the icon will not appear but it will still be possible to toggle grid view using the [[public functions|Public Methods]] and the `g` hash.
 
 ### enableGridControls
 
@@ -181,7 +181,7 @@ When true, a "Go to page" input field is displayed in the upper right corner. It
 *   **Default value:** 'buttons'
 *   **Comment (in the code):** Specify control of pages per grid row in Grid view. Possible values: 'buttons' (+/-), 'slider'. Any other value disables the controls.
 
-**_Not available in Diva 6._** Sets the type of (or deactivates) the "pages per row" control in grid view. Can be set to 'buttons' to display plus and minus buttons, 'slider' to display a pages-per-row slider, or 'none' to not display any control. If set to 'none', then it's not possible to change the number of pages per row except through the `n` [[hash parameter|Public Methods#geturlhash]].
+**_Not functional in Diva 6._** Sets the type of (or deactivates) the "pages per row" control in grid view. Can be set to 'buttons' to display plus and minus buttons, 'slider' to display a pages-per-row slider, or 'none' to not display any control. If set to 'none', then it's not possible to change the number of pages per row except through the `n` [[hash parameter|Public Methods#geturlhash]].
 
 ### enableImageTitles
 
@@ -189,7 +189,7 @@ When true, a "Go to page" input field is displayed in the upper right corner. It
 *   **Default value:** true
 *   **Comment (in the code):** Adds "Page {n}" title to page images if true
 
-**_Not available in Diva 6._** If set to true, will enable a numbering based page title above each page image.
+**_Not functional in Diva 6._** If set to true, will enable a numbering based page title above each page image.
 
 ### enableKeyScroll
 
@@ -213,15 +213,7 @@ When set to true, pressing the spacebar scrolls the document viewer rather than 
 *   **Default value:** true
 *   **Comment (in the code):** Controls the visibility of the link icon
 
-**_Not available in Diva 6._** Controls the presence of the link icon, in the top right corner. If set to false, the icon will no longer appear but the [[hash parameters|Public Methods#geturlhash]] will still work.
-
-### enableSpaceScroll
-
-*   **Required:** No
-*   **Default value:** false
-*   **Comment (in the code):** Scrolling down by pressing the space key
-
-If set to true, the user can scroll down through the document by pressing the space key anywhere on the page. Set to false initially to prevent interference with search bars or input boxes.
+**_Not functional in Diva 6._** Controls the presence of the link icon, in the top right corner. If set to false, the icon will no longer appear but the hash parameters will still work.
 
 ### enableNonPagedVisibilityIcon
 
@@ -229,7 +221,7 @@ If set to true, the user can scroll down through the document by pressing the sp
 *   **Default value:** true
 *   **Comment (in the code):** Controls the visibility of the icon to toggle the visibility of non-paged pages. (Automatically hidden if no 'non-paged' pages)
 
-**_Not available in Diva 6._** 
+**_Not functional in Diva 6._** 
 
 ### enableToolbar
 
@@ -237,7 +229,7 @@ If set to true, the user can scroll down through the document by pressing the sp
 *   **Default value:** true
 *   **Comment (in the code):** Enables the toolbar. Note that disabling this means you have to handle all controls yourself by using Diva's [Public Methods].
 
-**_Not available in Diva 6._** When set to true, shows the toolbar.
+**_Not functional in Diva 6._** When set to true, shows the toolbar.
 
 ### enableZoomControls
 
@@ -245,7 +237,7 @@ If set to true, the user can scroll down through the document by pressing the sp
 *   **Default value:** 'buttons'
 *   **Comment (in the code):** Specify controls for zooming in and out. Possible values: 'buttons' (+/-), 'slider'. Any other value disables the controls.
 
-**_Not available in Diva 6._** Sets the type of (or deactivates) the zoom control in document view. Can be set to 'buttons' to display plus and minus buttons, 'slider' to display a zoom slider, or 'none' to not display any zoom control. If set to 'none', then the user can still zoom in and out, but can only do it through double-clicking (or pinch-zooming on a touch device).
+**_Not functional in Diva 6._** Sets the type of (or deactivates) the zoom control in document view. Can be set to 'buttons' to display plus and minus buttons, 'slider' to display a zoom slider, or 'none' to not display any zoom control. If set to 'none', then the user can still zoom in and out, but can only do it through double-clicking (or pinch-zooming on a touch device).
 
 ### fillParentHeight
 
@@ -285,7 +277,7 @@ The alternative for this document would be to set it to true, resulting in the f
 *   **Default value:** 0
 *   **Comment (in the code):** Default initial page to show (0-indexed)
 
-This determines the first page that is shown when loading the document viewer. It is zero-indexed, so to load page number 10 (as seen in the page number label on Diva), set this to 9. Overridden by the `p` or `i` [[hash parameters|Public Methods#geturlhash]] (see [`settings.enableFilename`](#enablefilename)).
+This determines the first page that is shown when loading the document viewer. It is zero-indexed, so to load page number 10 (as seen in the page number label on Diva), set this to 9. Overridden by the `p` or `i` hash parameters (see [`settings.enableFilename`](#enablefilename)).
 
 ### hashParamSuffix
 
@@ -295,15 +287,13 @@ This determines the first page that is shown when loading the document viewer. I
 
 Allows customization of the hash params used to generate a custom URL to recreate the current view. Useful when a single page application deletes and re-instantiates multiple Diva viewers.
 
-See [[our documentation on setting up IIP Image Server|Installation#setting-up-the-backend-iipimage]].
-
 ### inFullscreen
 
 *   **Required:** No
 *   **Default value:** false
 *   **Comment (in the code):** Set to true to load fullscreen mode initially
 
-Set to true to enter fullscreen mode initially (upon page load). Can be overridden if the `f` [[hash parameter|Public Methods#geturlhash]] is set to false.
+Set to true to enter fullscreen mode initially (upon page load). Can be overridden if the `f` hash parameter is set to false.
 
 ### inBookLayout
 
@@ -311,7 +301,7 @@ Set to true to enter fullscreen mode initially (upon page load). Can be overridd
 *   **Default value:** false
 *   **Comment (in the code):** Set to true to load book view initially
 
-Set to true to enter book layout view initially (upon page load). Can be overridden if the `v` [[hash parameter|Public Methods#geturlhash]] is set to something other than `b`.
+Set to true to enter book layout view initially (upon page load). Can be overridden if the `v` hash parameter is set to something other than `b`.
 
 ### inGrid
 
@@ -319,7 +309,7 @@ Set to true to enter book layout view initially (upon page load). Can be overrid
 *   **Default value:** false
 *   **Comment (in the code):** Set to true to load grid view initially
 
-Set to true to enter grid view initially (upon page load). Can be overridden if the `v` [[hash parameter|Public Methods#geturlhash]] is set to something other than `g`.
+Set to true to enter grid view initially (upon page load). Can be overridden if the `v` hash parameter is set to something other than `g`.
 
 ### maxPagesPerRow
 
@@ -335,7 +325,7 @@ Controls the maximum number of pages per row to display in grid view. Should be 
 *   **Default value:** -1
 *   **Comment (in the code):** Optional; defaults to the max zoom returned in the JSON response
 
-Controls the maximum zoom level in document view. Should be equal to or less than the actual largest zoom level of the document as determined by IIP Image Server. If it is not, it will be set to this level. This value is used by the zoom controls and when validating the `z` [[hash parameter|Public Methods#geturlhash]].
+Controls the maximum zoom level in document view. Should be equal to or less than the actual largest zoom level of the document. If it is not, it will be set to this level. This value is used by the zoom controls and when validating the `z` hash parameter.
 
 ### minPagesPerRow
 
@@ -343,7 +333,7 @@ Controls the maximum zoom level in document view. Should be equal to or less tha
 *   **Default value:** 2
 *   **Comment (in the code):** 2 for the spread view. Recommended to leave it
 
-Controls the minimum number of pages per row to display in grid view. Should be at least 2 (if not, will be set to 2). This value is used by the pages-per-row control in grid view and when validating the `n` [[hash parameter|Public Methods#geturlhash]].
+Controls the minimum number of pages per row to display in grid view. Should be at least 2 (if not, will be set to 2). This value is used by the pages-per-row control in grid view and when validating the `n` hash parameter.
 
 ### minZoomLevel
 
@@ -367,7 +357,7 @@ Used to override the default behaviour of the 'go to page' form in the toolbar. 
 *   **Default value:** {}
 *   **Comment (in the code):** An object mapping specific page indices to aliases (has priority over `pageAliasFunction`)
 
-**_Not available in Diva 6._** Page aliases can be defined through this setting and the `pageAliasFunction` setting. The page aliases are shown in the toolbar instead of the page number, and can be used in public methods such as `gotoPageByAliasedNumber`.
+**_Not functional in Diva 6._** Page aliases can be defined through this setting and the `pageAliasFunction` setting. The page aliases are shown in the toolbar instead of the page number, and can be used in public methods such as `gotoPageByAliasedNumber`.
 Specify page aliases in the following format:
 
 ```javascript
@@ -381,7 +371,7 @@ It is not necessary to provide a mapping for all the pages in the document. If a
 *   **Default value:** function(pageIndex) { return false; }
 *   **Comment (in the code):**  A function mapping page indices to an alias. If false is returned, default page number is displayed
 
-**_Not available in Diva 6._** This function should accept a page index, and return a page alias (a string). If this method returns false, the default page number will be displayed in the toolbar and used as an alias. More info in the above setting `pageAliases`.
+**_Not functional in Diva 6._** This function should accept a page index, and return a page alias (a string). If this method returns false, the default page number will be displayed in the toolbar and used as an alias. More info in the above setting `pageAliases`.
 
 ### pageLoadTimeout
 
@@ -389,7 +379,7 @@ It is not necessary to provide a mapping for all the pages in the document. If a
 *   **Default value:** 200
 *   **Comment (in the code):** Number of milliseconds to wait before loading pages
 
-The number of milliseconds to wait before loading a page after first determining that the page should be loaded. This timeout is useful in preventing unnecessary page loads, such as when a user is scrolling quickly through a document and doesn't wish to load all the intermediate pages that are being scrolled past.
+**_Not functional in Diva 6._** The number of milliseconds to wait before loading a page after first determining that the page should be loaded. This timeout is useful in preventing unnecessary page loads, such as when a user is scrolling quickly through a document and doesn't wish to load all the intermediate pages that are being scrolled past.
 
 A longer timeout results in fewer pages unnecessarily loaded, but can result in scrolling that feels less smooth and pages taking longer to load (from the user's point of view). A shorter timeout results in pages loading more immediately, but scrolling through the document can lead to many more images being downloaded than is necessary. Since the downloads are enqueued, subsequent page loads can be significantly slower. The default value has been tested on faster connections and seems to be a good middle ground, but it may not be optimal for slower connections, or for particular documents; in that case, you may wish to play around with the value until you can find one that is optimal.
 
