@@ -5,7 +5,7 @@ Generally, element **classes** control the base styles of all Diva instances at 
 
 ## Panel size adjustments
 
-If your web application makes any changes to the size of the document viewer pane separate from window resize events, fire the [[PanelSizeDidChange event|Events-System#panelsizedidchange]] to tell Diva about the change so that it can render properly. For more information about events, see the [[Events System]] page.
+If your web application makes any changes to the size of the document viewer pane separate from window resize events, fire the [[PanelSizeDidChange event|Events-System#panelsizedidchange]] to tell Diva about the change so that it can render properly. For more information about events and how to fire one, see the [[Events System]] page.
 
 ## Settings
 Here is a selection of settings that you may wish to change in order to fully integrate Diva with your website.
