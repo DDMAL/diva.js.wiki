@@ -1,9 +1,11 @@
 Public methods can be called from anywhere on an instance of Diva.
 
-An easy way to grab an instance of Diva is to select its container element using jQuery and store the reference in a variable like so:
+An easy way to grab an instance of Diva is to make the `diva` variable global when creating it in the HTML (by removing the `let` statement), then the `diva` object will exist for interaction. 
 
 ```javascript
-var diva = $('#diva-wrapper').data('diva');
+diva = new Diva('diva-wrapper', {
+    objectData: "manifest.json"
+});
 ```
 
 You can then call methods like so:
