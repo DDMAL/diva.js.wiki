@@ -17,7 +17,9 @@ This guide assumes that you already have a website set up, and that the images y
 
 ## Setting up IIIF
 
-In order to use your own images with IIIF and Diva, you'll need two components: **1. a IIIF-compatible image server** and **2. a IIIF Manifest**, or metadata in the form of a JSON file that describes the structure of your document. (If you are using an external IIIF repository, simply skip to [Configuring the Diva.js Viewer](#configuring-the-divajs-viewer).)
+In order to use your own images with IIIF and Diva, you'll need two components: 
+1. **a IIIF-compatible image server** 
+2. **a IIIF Manifest** (if you are using an external IIIF repository, simply skip to [Configuring the Diva.js Viewer](#configuring-the-divajs-viewer)).
 
 - If you are using a IIIF-compatible image server, follow its setup instructions to get your images displaying. See [this page](http://iiif.io/apps-demos/#image-servers) for a list of recommended servers.
 
@@ -40,14 +42,14 @@ Only the `objectData` setting is required, and should point to your IIIF manifes
     document.addEventListener('DOMContentLoaded', function ()
         {
             let diva = new Diva('diva-wrapper', {
-                objectData: "url/to/manifest.json"
+                objectData: "http://example.com/manifest.json"
             });
         }, false)
     </script>
 </head>
 ```
 
-**With IIIF** (with your own images or an existing external repository), just set `objectData` to the URL of the Manifest.
+**With IIIF** (with your own images or an existing external repository), you're only required to set `objectData` to the URL of the Manifest.
 
 The `body` element should contain a block-level element, generally a `div`, with the ID specified above (`diva-wrapper` in this case, although any unique ID is valid, as long as the same one is used within the script tags above). For instance:
 
@@ -63,7 +65,7 @@ If you wish to include the Diva viewer component into your own JavaScript app, t
 import Diva from './path/to/source/diva.js';
 
 let diva = new Diva('diva-wrapper', {
-    objectData: "url/to/manifest.json"
+    objectData: "http://example.com/manifest.json"
     // possible settings
 });
 ```
@@ -81,7 +83,7 @@ If you wish to style the document viewer you can hand-edit the `/build/diva.css`
 
 # Building From Source
 
-If you wish to install from source, you can check out the code from [our GitHub repository](http://github.com/DDMAL/diva.js) or use npm (`npm install diva.js`). npm automatically downloads and installs dependencies and is the preferred method of installation. 
+If you wish to install from source, you can check out the code from [our GitHub repository](http://github.com/DDMAL/diva.js) or use npm (`npm install diva.js`). 
 
 If you retrieved the code from our GitHub repository and already have [node.js](https://nodejs.org/) and npm installed, run `npm install` to fetch all dependencies. You can now run the following development tasks from the command-line:
 
@@ -93,4 +95,4 @@ npm test                 // Runs the unit tests and outputs a report to the cons
 npm run build:production // Builds the release package
 ```
 
-The full installation gives you access to the un-minified JavaScript source, the plugins, the documentation, and our unit-tests. See the Code Documentation section of the [wiki sidebar](#) for more information about developing Diva.
+The full installation gives you access to the un-minified JavaScript source, the plugins, the documentation, and our unit-tests. See the Code Documentation section of the wiki sidebar for more information about developing Diva.
