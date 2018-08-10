@@ -8,22 +8,24 @@ If you are writing your own plugins, you will likely want to subscribe to Events
 
 Any arguments (`args`) you supply will be passed to subscribers of the event. Arguments must be passed in as an array.
 
-The `scope` argument is optional, but when publishing an event from the main Diva instance should be `self`. This parameter will become the JavaScript `this` in any functions that are subscribed to the specific event; this allows the events to have access to the public Diva functions and settings. Supplying the `scope` argument also allows events to trigger only subscribers subscribed within the same Diva instance, which is useful if there are multiple Diva instances on the same page.
+The `scope` argument is optional, but when publishing an event from the main Diva instance should be `this`. This allows the events to have access to the public Diva functions and settings. Supplying the `scope` argument also allows events to trigger only subscribers subscribed within the same Diva instance, which is useful if there are multiple Diva instances on the same page.
 
-For example, we might want to create an Event for when a new page has loaded, and pass the new page index, filename, and selector (stored in the variables pageIndex, filename, and pageSelector respectively) to any subscribers:
+For example, we might want to create an Event for when the manifest object as been setup, and pass the ViewerCore `settings` to any subscribers:
 
-    diva.Events.publish("PageDidLoad", [pageIndex, filename, pageSelector], self)
+    // in the ViewerCore class
+    diva.Events.publish("ObjectDidLoad", this.settings, this);
 
 ### Subscribe
     diva.Events.subscribe(topic, callback, instanceID)
 
-In our PageDidLoad example, we might want to call a function every time a page has loaded:
+In our ObjectDidLoad example, we might want to call a function when the manifest object has been loaded, such as for plugins that depend on an existing manifest object (see [Metadata Plugin](https://github.com/DDMAL/diva.js/blob/develop/source/js/plugins/metadata.js)):
 
-    diva.Events.subscribe("PageDidLoad", highlight, self)
+    // in the MetadataPlugin class
+    diva.Events.subscribe("ObjectDidLoad", loadMetadata, this.core.settings.ID);
 
-In the example above, `highlight(pageIndex, filename, pageSelector)` will be called every time a page loads.  This is because the PageDidLoad event publishes `[pageIndex, filename, pageSelector]`. Within this function, accessing the JavaScript `this` will give access to all public methods and settings in the Diva object that published the event.
+In the example above, `loadMetadata(settings)` will be called when the manifest loads, where `settings` belongs to the ViewerCore instance.  This is because the ObjectDidLoad event in the ViewerCore class publishes `this.settings`. Within this function, accessing the JavaScript `this` will give access to all public methods and settings in the Diva object that published the event.
 
-When inside of a Diva instance, the `self` variable holds a reference to that instance. Specifying the current Diva instance stored in `self` as the `instanceID` argument tells the events system to only trigger the subscribed function when `publish` is called within the instance with the same ID. This way, if there are multiple Diva instances on the same page, `publish` calls within one instance will not affect events in other instances.
+When inside of a Diva instance, the `this` variable holds a reference to that instance. Specifying the current Diva instance stored in `this` as the `instanceID` argument tells the events system to only trigger the subscribed function when `publish` is called within the instance with the same ID. This way, if there are multiple Diva instances on the same page, `publish` calls within one instance will not affect events in other instances.
 
 If the `instanceID` argument is omitted, the subscribed function will be fired regardless of where the event originates on the webpage.
 
@@ -34,11 +36,11 @@ For a list of default events, when they occur, and the data they publish to subs
 ### Unsubscribe and Event Handlers
     diva.Events.unsubscribe(handle, completely);
 
-The `handle` argument is an array of the form `[topic, callback(, instanceID)]`. In our PageDidLoad example, this array would look like `["PageDidLoad", highlight]`. We can pass the handle in manually, or we can use the handle returned by `diva.Events.subscribe`.
+The `handle` argument is an array of the form `[topic, callback(, instanceID)]`. In our ObjectDidLoad example, this array would look like `["ObjectDidLoad", loadMetadata]`. We can pass the handle in manually, or we can use the handle returned by `diva.Events.subscribe`.
 
 For example, when subscribing, we could write:
 
-    var myHandle = diva.Events.subscribe("PageDidLoad", highlight);
+    var myHandle = diva.Events.subscribe("ObjectDidLoad", loadMetadata);
 
 Then to unsubscribe from the same event:
 
@@ -50,8 +52,6 @@ Finally, it is possible to call `unsubscribeAll` without any handler:
     diva.Events.unsubscribeAll(instanceID)
 
 Calling `unsubscribeAll` without any ID argument removes all subscribers from all events on the webpage. Supplying it with an `instanceID` string that represents a particular Diva instance will unsubscribe all events within the scope of that instance. Instead of an ID, `'global'` may be supplied, which unsubscribes all events not subscribed to a particular instance.
-
-(For more detailed code documentation, [see Diva's Events system in `utils/events.js`](https://github.com/DDMAL/diva.js/blob/v5.0.0/source/js/utils/events.js))
 
 ## Core Events ##
 These are the Events that Diva publishes so far. The arguments in brackets are passed to subscribed functions.<br />Subscribe to these in your plugin, and/or fork `diva.js/develop` and add more!
@@ -69,9 +69,6 @@ Fires when the IIIF manifest has been retrieved. Passes the manifest in JSON for
 Fires when Diva starts preparing the next page to load.
 As the next page is entering the Document Viewer Pane, Diva loads the necessary structures to display the page before loading the page itself. This event fires when a page container (a `div` in HTML) enters the DOM.
 Passes the page index, filename, and CSS selector of the `<div>` element of the page to be loaded.
-
-#### PageDidLoad [pageIndex, filename, pageSelector]
-Fires when a page has finished loading. Passes the page index, filename, and CSS selector of the `<div>` element of the page to be loaded. Subject to `settings.pageLoadTimeout` (Document view) or `settings.rowLoadTimeout` (Grid view), which wait for an interval to see if the user is scrolling past the current page or not.
 
 #### ModeDidSwitch [settings.inFullscreen]
 Fires when Diva switches in and out of fullscreen mode. Passes a boolean that is true if the viewer is entering fullscreen mode, and false if exiting fullscreen mode.
@@ -115,14 +112,3 @@ Fires at the start of the 'destroy' process after the [`destroy()`](https://gith
 
 #### ViewerDidTerminate [settings]
 Fires at the very end of the 'destroy' process after  the [`destroy()`](https://github.com/DDMAL/diva.js/wiki/Public-Methods#destroy) method is called on a Diva instance. Passes the settings object to subscribers.
-
-### plugins/highlight.js
-#### HighlightCompleted
-If the highlight plugin is loaded, this event fires when the highlight function has finished highlighting the current page. The highlight function is called every time the current page changes, regardless of whether there is anything to be highlighted on the current page (it is itself subscribed to the **PageWillLoad** event).
-
-### plugins/canvas.js
-#### CanvasViewDidHide
-If the canvas plugin is loaded, this event fires when the user closes Canvas view.
-
-#### CanvasViewDidActivate
-If the canvas plugin is loaded, this event fires when the user opens Canvas view.
