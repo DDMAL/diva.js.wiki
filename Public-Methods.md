@@ -281,7 +281,7 @@ Same as [getPageDimensions](#getpagedimensions), but also works in grid view.
 **Returns:** An object of the form `{ width: w, height: h }`.
 
 ### getPageDimensionsAtZoomLevel
-Gets the dimensions of a given page index at a given zoom level. If you want the dimensions for the current page, see [`getCurrentPageDimensionsAtCurrentZoomLevel`](#getcurrentpagedimensionsatcurrentzoomlevel). If the zoom level given is higher than maximum, returns the page dimensions at the maximum zoom level.
+Gets the dimensions of a given page index at a given zoom level. If you want the dimensions for the current page, see [getCurrentPageDimensionsAtCurrentZoomLevel](#getcurrentpagedimensionsatcurrentzoomlevel). If the zoom level given is higher than maximum, returns the page dimensions at the maximum zoom level.
 
 **Parameters:**
 * {int} pageIndex - The 0-based page index.
