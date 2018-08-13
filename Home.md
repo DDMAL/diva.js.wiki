@@ -5,11 +5,10 @@ Diva.js is an open-source document image viewer, especially suited for use in ar
 
 Version 6.0 contains many new features and improvements:
 
-- Compatibility with IIIF version 3 image manifests. 
-- Complete re-organization of the source code. Diva has been largely rewritten to ES6, utilizing its new class syntax. We also use WebPack, Karma, and Mocha (with Chai). The source code is more structured and clearly modularized, and code debugging is easier.
-- Complete removal of external dependencies, namely JQuery. 
-- The metadata plugin. 
-- New plugins can now be easily hooked as toolbar plugins, instead of just page-tool plugins.
+- Compatibility with IIIF Presentation API version 2.1 and 3. 
+- Small footprint, zero dependencies.  Can be deployed with just a JavaScript and a CSS file.
+- Rewritten in ES6 for compatibility with the new JavaScript module system.
+- New plugins: Metadata, Image Manipulation
 
 To browse through the pages within a document, simply scroll through the document panel using the scroll wheel, the scrollbar or the arrow keys. To zoom in, either click the plus button or double-click the page you are viewing. To zoom out, click the minus button or hold control while double-clicking the current page. Note that on a touch screen, the usual touch gestures will work to zoom-in, zoom-out and scroll. Change views and enter fullscreen mode by clicking the icons above the viewer pane on the upper right.
 
