@@ -11,7 +11,6 @@
         * [[Events System]]
     * [[Public Methods]]
     * [[Settings]]
-    * [[Private Functions]]
     * [[The Rendering Process]]
 * [[FAQ]]
 * [[Document Security]]
