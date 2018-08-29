@@ -57,7 +57,7 @@ npm run build:develop
 ### Releasing a new version
 
 1. Create the release package
-    - Run `npm build:production` to create the compiled source files (under `build/`), and zip them. 
+    - Run `npm run build:production` to create the compiled source files (under `build/`), and zip them. 
     - Update the Diva version in `package.json`.
 2. Create a new release with tag on Github, upload release packages to the release page
 3. Update the website (see Website maintenance)
