@@ -4,7 +4,7 @@
 <li><a href="#plugins">Plugins</a></li>
 <ol>
     <li><a href="#the-download-plugin">The download plugin</a></li>
-    <li><a href="#the-canvas-plugin">The canvas plugin</a></li>
+    <li><a href="#the-manipulation-plugin">The manipulation plugin</a></li>
     <li><a href="#the-metadata-plugin">The metadata plugin</a></li>
 </ol>
 <li><a href="#disabling-a-plugin">Disabling a plugin</a></li>
