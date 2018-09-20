@@ -11,7 +11,7 @@ diva = new Diva('diva-wrapper', {
 You can then call methods like so:
 
 ```javascript
-diva.goToPage(150);
+diva.gotoPageByIndex(150);
 ```
 
 See below for a complete list of public methods.
