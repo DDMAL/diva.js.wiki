@@ -31,11 +31,13 @@ See below for a complete list of public methods.
 * [enableDragScrollable](#enableDragScrollable)
 * [enterFullscreenMode](#enterfullscreenmode)
 * [enterGridView](#entergridview)
+* [getActivePageIndex](#getActivePageIndex)
 * [getAllPageURIs](#getallpageuris)
 * [getCurrentCanvas](#getcurrentcanvas)
+* [getCurrentPageFilename](#getcurrentpagefilename)
 * [getCurrentPageDimensionsAtCurrentZoomLevel](#getcurrentpagedimensionsatcurrentzoomlevel)
 * [getCurrentPageFilename](#getcurrentpagefilename)
-* [getCurrentPageIndex](#getcurrentpageindex)
+* [getCurrentPageIndices](#getcurrentpageindices)
 * [getCurrentPageOffset](#getcurrentpageoffset)
 * [getCurrentPageURI](#getcurrentpageuri)
 * [getCurrentURL](#getcurrenturl)
@@ -158,6 +160,12 @@ Enter grid view if currently not in grid view.
 **Parameters:** none\
 **Returns:** True if not in grid view initially, False otherwise.
 
+### getActivePageIndex
+Get the page index of the current active page (with indexing starting at 0). Active refers to page whose boundaries are most visible.
+
+**Parameters:** none\
+**Returns:** An integer representing the current active page number, 0-indexed.
+
 ### getAllPageURIs
 Gets all the page image URIs in the IIIF manifest.
 
@@ -182,11 +190,11 @@ Get the filename of the current page. Will be deprecated in the next version of 
 **Parameters:** none\
 **Returns:** A string containing the current page's filename.
 
-### getCurrentPageIndex
-Get the page index of the current (visible) page (with indexing starting at 0).
+### getCurrentPageIndices
+Get the page indices of the current (visible) pages (with indexing starting at 0).
 
 **Parameters:** none\
-**Returns:** An integer representing the current page number, 0-indexed.
+**Returns:** An array of integers representing the current visible page numbers, 0-indexed.
 
 ### getCurrentPageOffset
 
