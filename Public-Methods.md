@@ -31,7 +31,7 @@ See below for a complete list of public methods.
 * [enableDragScrollable](#enableDragScrollable)
 * [enterFullscreenMode](#enterfullscreenmode)
 * [enterGridView](#entergridview)
-* [getActivePageIndex](#getActivePageIndex)
+* [getActivePageIndex](#getactivepageindex)
 * [getAllPageURIs](#getallpageuris)
 * [getCurrentCanvas](#getcurrentcanvas)
 * [getCurrentPageFilename](#getcurrentpagefilename)
